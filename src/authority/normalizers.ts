@@ -79,6 +79,17 @@ const normalizeRoleProviderConfiguration = (
     case "access-list":
     case "kyc":
       return { kind };
+    case "kyc-policy":
+      return {
+        kind,
+        policyName: requiredProviderField(data.address, "policyName", data.policyName),
+        policyHash: requiredProviderField(data.address, "policyHash", data.policyHash),
+        attachmentEnabled: requiredProviderField(
+          data.address,
+          "attachmentEnabled",
+          data.attachmentEnabled
+        )
+      };
     case "merkle":
       return {
         kind,

@@ -1545,6 +1545,11 @@ describe("Market model routing metadata", () => {
     expect(kycMarket.roleProviders?.[0].kind).to.equal("kyc");
     expect(kycMarket.onboardingMode).to.equal(MarketOnboardingMode.Managed);
 
+    data.hooks!.providers[0].providerInstance.kind = SubgraphRoleProviderKind.KYC_POLICY;
+    const policyMarket = Market.fromSubgraphMarketData(SupportedChainId.Sepolia, provider, data);
+    expect(policyMarket.roleProviders?.[0].kind).to.equal("kyc-policy");
+    expect(policyMarket.onboardingMode).to.equal(MarketOnboardingMode.Managed);
+
     data.hooks!.providers = [];
     const managedMarket = Market.fromSubgraphMarketData(SupportedChainId.Sepolia, provider, data);
     expect(managedMarket.roleProviders).to.deep.equal([]);

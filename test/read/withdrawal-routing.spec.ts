@@ -289,6 +289,81 @@ describe("Withdrawal read routing", () => {
     expect(withdrawal.isExecutable).to.equal(true);
   });
 
+  it("keeps executed amounts and clamps paid and total lender shares independently", () => {
+    const chainId = constantsModule.SupportedChainId.Sepolia;
+    const market = Market.fromMarketDataV2(
+      chainId,
+      provider,
+      makeFactoryBackedMarketData(
+        constantsModule.getDeploymentAddress(chainId, "HooksFactoryStandard")
+      )
+    );
+    const lender = makeAddress(30);
+    const status = {
+      __typename: "LenderWithdrawalStatus" as const,
+      id: "claim",
+      account: { __typename: "LenderAccount" as const, address: lender },
+      requestsCount: 1,
+      executionsCount: 1,
+      totalNormalizedRequests: "10",
+      scaledAmount: "25",
+      normalizedAmountWithdrawn: "11",
+      isCompleted: true
+    };
+    for (const [total, burned, expected] of [
+      [40, 100, 0],
+      [64, 60, 5]
+    ] as const) {
+      const batch = WithdrawalBatch.fromWithdrawalBatchData(
+        market,
+        {
+          ...makeWithdrawalBatchData(),
+          scaledAmountBurned: BigNumber.from(burned),
+          normalizedTotalAmount: BigNumber.from(total)
+        },
+        true
+      );
+      const indexed = LenderWithdrawalStatus.fromSubgraphLenderWithdrawalStatus(
+        market,
+        batch,
+        status
+      );
+      const live = LenderWithdrawalStatus.fromWithdrawalBatchLenderStatus(market, batch, {
+        ...makeWithdrawalBatchLenderStatus(lender),
+        normalizedAmountWithdrawn: BigNumber.from(11),
+        normalizedAmountOwed: BigNumber.from(expected),
+        availableWithdrawalAmount: BigNumber.from(0)
+      });
+      for (const claim of [indexed, live]) {
+        expect(claim.availableWithdrawalAmount.raw).to.equal(0n);
+        expect(claim.normalizedAmountWithdrawn.raw).to.equal(11n);
+        expect(claim.normalizedAmountOwed.raw).to.equal(BigInt(expected));
+      }
+      expect(live.isCompleted).to.equal(burned === 100);
+    }
+    const empty = WithdrawalBatch.fromWithdrawalBatchData(
+      market,
+      {
+        ...makeWithdrawalBatchData(),
+        scaledTotalAmount: BigNumber.from(0),
+        scaledAmountBurned: BigNumber.from(0),
+        normalizedTotalAmount: BigNumber.from(0),
+        normalizedAmountPaid: BigNumber.from(0)
+      },
+      true
+    );
+    const absent = LenderWithdrawalStatus.fromSubgraphLenderWithdrawalStatus(market, empty, {
+      ...status,
+      scaledAmount: "0",
+      normalizedAmountWithdrawn: "0"
+    });
+    expect([
+      absent.normalizedAmountOwed.raw,
+      absent.availableWithdrawalAmount.raw,
+      absent.normalizedUnpaidAmount.raw
+    ]).to.deep.equal([0n, 0n, 0n]);
+  });
+
   it("treats fully claimed future-expiry batches as completed after market closure", () => {
     const hooksFactory = constantsModule.getDeploymentAddress(
       constantsModule.SupportedChainId.Sepolia,

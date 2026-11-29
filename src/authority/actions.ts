@@ -118,7 +118,7 @@ export const prepareCreateAccessListRoleProvider = (
     args: [inputs]
   });
 
-/** access-list and KYC providers use the same calls to add and remove members. */
+/** access-list providers and the v1 KYC pilot share these membership calls. */
 export const prepareAddRoleProviderMembers = (
   provider: string,
   members: string[]

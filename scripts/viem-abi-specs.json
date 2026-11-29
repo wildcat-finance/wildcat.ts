@@ -85,6 +85,21 @@
     "types": ["function", "event", "error"]
   },
   {
+    "exportName": "kycRegistryAbi",
+    "artifact": "artifacts/contracts/KYCRegistry.sol/KYCRegistry.json",
+    "types": ["function", "event", "error"]
+  },
+  {
+    "exportName": "kycRoleProviderV2Abi",
+    "artifact": "artifacts/contracts/KYCRoleProviderV2.sol/KYCRoleProviderV2.json",
+    "types": ["function", "event", "error"]
+  },
+  {
+    "exportName": "kycRoleProviderFactoryAbi",
+    "artifact": "artifacts/contracts/KYCRoleProviderFactory.sol/KYCRoleProviderFactory.json",
+    "types": ["function", "event", "error"]
+  },
+  {
     "exportName": "accessListRoleProviderFactoryAbi",
     "artifact": "artifacts/contracts/AccessListRoleProviderFactory.sol/AccessListRoleProviderFactory.json",
     "types": ["function", "event"]

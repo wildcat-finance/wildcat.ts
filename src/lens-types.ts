@@ -59,6 +59,8 @@ export type HooksConfigDataV2_5StructOutput = HooksConfigDataStructOutput & {
 };
 
 export type RoleProviderDataStructOutput = {
+  /** live hooks reads identify policies through the configured KYC factory. */
+  isKycPolicy?: boolean;
   timeToLive: Numeric;
   providerAddress: string;
   pullProviderIndex: Numeric;

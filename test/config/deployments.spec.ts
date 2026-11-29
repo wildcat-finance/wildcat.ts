@@ -39,21 +39,24 @@ const makeFactoryMetadata = (
 });
 
 describe("SDK deployment configuration", () => {
-  it("uses the Sepolia v2.5.9 deployment addresses", () => {
+  it("uses the Sepolia v2.5.10 deployment addresses", () => {
     expect(Deployments[SupportedChainId.Sepolia]).to.include({
-      HooksFactoryStandard: "0xE967A79399C3C4dE66F0d66B3B2656e1C63C8B47",
-      HooksFactoryRevolving: "0x9d3E40508f9c9148e8529fbd81fCA75Ed4dCf13e",
-      MarketLensV2_5: "0x9B7A460981C2d8f903D9D0ec66Ec3E0Ba0101073",
+      HooksFactoryStandard: "0xdE957747C5B2a6831C947ec0fB33031b09f9c1EA",
+      HooksFactoryRevolving: "0xbb18598f0dF5b1f039b236A6203aF640ca807893",
+      MarketLensV2_5: "0x1E33337c621e56B5e4FFEaC4b2D7221b6b445ebF",
       MockArchControllerOwner: "0x981f1Fb406bD7a8385f9373c08Ab4c832Ed0d508",
+      KYCRegistry: "0x14CF89a3AB6D624236fc10B6c8148e5a845861D2",
+      KYCRoleProviderFactory: "0xA658f9c41a93BE2B2e75C0C759c6ee42777515E8",
       KYCRoleProvider: "0x231ee08A700DdAe6FeD989D797BCa1e18f198aA8",
       AccessListRoleProviderFactory: "0xE6D5bDd5011568C46fAf257cf426Ea822bC4255F",
       WildcatBorrowerIdentityRegistry: "0xc2cF90781595203D1e75c28246b306C95d4b8b21",
-      Wildcat4626WrapperFactory: "0xF45bf6d89A34003226EbE388B0291798F534dE9F"
+      Wildcat4626WrapperFactory: "0x21017078c8f135b897D952d332FA4F29884dCccA"
     });
   });
 
-  it("supports only wrapper factories whose embedded implementation is current", () => {
+  it("supports the new wrapper factory and its v2.5.9 predecessor", () => {
     expect(getSupportedWrapperFactoryAddresses(SupportedChainId.Sepolia)).to.deep.equal([
+      "0x21017078c8f135b897D952d332FA4F29884dCccA",
       "0xF45bf6d89A34003226EbE388B0291798F534dE9F"
     ]);
     expect(getSupportedWrapperFactoryAddresses(SupportedChainId.PlasmaMainnet)).to.deep.equal([]);
@@ -84,6 +87,8 @@ describe("SDK deployment configuration", () => {
 
   it("does not retain displaced Sepolia factories as configured transaction targets", () => {
     const displacedFactories = [
+      "0xE967A79399C3C4dE66F0d66B3B2656e1C63C8B47",
+      "0x9d3E40508f9c9148e8529fbd81fCA75Ed4dCf13e",
       "0xbFbDaFc91977eE599a61B30D9e75788565Ad6d18",
       "0x190B42942fe9492df9CeA441dA5c43309840E93A",
       "0x89797b782cA5b4BBFC975146B98ba3941Fe26C56",

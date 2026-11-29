@@ -9,7 +9,9 @@ const targets = {
   HooksFactory: "HooksFactoryV2_5",
   HooksFactoryRevolving: "HooksFactoryRevolvingV2_5",
   WildcatMarket: "WildcatMarketV2_5",
-  KYCRoleProvider: "KYCRoleProvider"
+  KYCRegistry: "KYCRegistry",
+  KYCRoleProvider: "KYCRoleProviderV2",
+  KYCRoleProviderFactory: "KYCRoleProviderFactory"
 };
 
 for (const [source, target] of Object.entries(targets)) {

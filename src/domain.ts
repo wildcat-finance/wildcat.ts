@@ -90,6 +90,7 @@ export type ReadStateSource = "indexed" | "live";
 export type RoleProviderKind =
   | "access-list"
   | "kyc"
+  | "kyc-policy"
   | "merkle"
   | "erc20"
   | "erc4626-assets"
@@ -167,6 +168,8 @@ export const parseRoleProviderKind = (value: string | null | undefined): RolePro
       return "access-list";
     case "kyc":
       return "kyc";
+    case "kycpolicy":
+      return "kyc-policy";
     case "merkle":
       return "merkle";
     case "erc20":

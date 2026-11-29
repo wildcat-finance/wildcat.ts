@@ -1,4 +1,4 @@
-import { borrowerIdentityRegistryAbi, wildcatMarketV2Abi } from "../abi";
+import { borrowerIdentityRegistryAbi, wildcatMarketV2Abi, wildcatMarketV2_5Abi } from "../abi";
 import { PartialTransaction } from "../types";
 import { prepareTransaction } from "../utils";
 
@@ -25,6 +25,24 @@ export const prepareAcceptMarketBorrowerTransfer = (market: string): PartialTran
     to: market,
     abi: wildcatMarketV2Abi,
     functionName: "acceptBorrowerTransfer"
+  });
+
+export type BorrowerTransferLimits = {
+  maxAnnualInterestBips: number;
+  maxNetDebt: bigint;
+  maxTotalDebts: bigint;
+};
+
+/** accept a v2.5.10 market within the incoming borrower's APR and underlying debt limits. */
+export const prepareAcceptMarketBorrowerTransferWithLimits = (
+  market: string,
+  limits: BorrowerTransferLimits
+): PartialTransaction =>
+  prepareTransaction({
+    to: market,
+    abi: wildcatMarketV2_5Abi,
+    functionName: "acceptBorrowerTransferWithLimits",
+    args: [limits.maxAnnualInterestBips, limits.maxNetDebt, limits.maxTotalDebts]
   });
 
 export const prepareRequestBorrowerAccountPrincipalTransfer = (

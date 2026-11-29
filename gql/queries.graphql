@@ -1981,3 +1981,79 @@ query getMarketRepaymentHistory($market: ID!, $block: Block_height) {
   }
   _meta(block: $block) { block { number } }
 }
+
+query getKycPolicyCatalog(
+  $factory: String!
+  $first: Int = 100
+  $skip: Int = 0
+  $block: Block_height
+) {
+  roleProviderInstances(
+    where: { deploymentFactory: $factory, kind: KYC_POLICY }
+    first: $first
+    skip: $skip
+    orderBy: id
+    block: $block
+  ) {
+    id
+    address
+    policyName
+    policyHash
+    attachmentEnabled
+  }
+}
+
+query getKycPolicyBanks(
+  $provider: String!
+  $first: Int = 100
+  $skip: Int = 0
+  $block: Block_height
+) {
+  kycbankPolicies(
+    where: { provider: $provider }
+    first: $first
+    skip: $skip
+    orderBy: bank
+    block: $block
+  ) {
+    bank
+    requiredMask
+    forbiddenMask
+  }
+}
+
+query getKycAccountBank($account: ID!, $bank: ID!, $block: Block_height) {
+  kycaccount(id: $account, block: $block) {
+    account
+    registered
+  }
+  kycflagBank(id: $bank, block: $block) {
+    bank
+    flags
+    expiringMask
+    lastKeeper
+    lastSourceId
+    expiries(first: 256, orderBy: bit) {
+      bit
+      expiresAt
+    }
+  }
+}
+
+query getKycHooksEntitlement($borrower: ID!, $hooks: ID!, $block: Block_height) {
+  kycborrowerAllowance(id: $borrower, block: $block) {
+    borrower
+    allowance
+    usedSlots
+  }
+  kychooksAuthorization(id: $hooks, block: $block) {
+    hooksInstance
+    hooksFactory
+    borrower {
+      borrower
+    }
+    approvedMarketCount
+    reclaimedMarketCount
+    authorized
+  }
+}

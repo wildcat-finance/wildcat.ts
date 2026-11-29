@@ -9011,6 +9011,7 @@ enum HooksInstanceDeployed_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   hooks__abiFamily
@@ -9527,6 +9528,7 @@ enum HooksInstance_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   id
@@ -9761,6 +9763,7 @@ type HooksTemplate {
     where: HooksInstanceDeployed_filter
   ): [HooksInstanceDeployed!]!
   id: ID!
+  invalidatesDetachedCredentials: Boolean
   kind: HooksKind!
   registrations(
     first: Int = 100
@@ -9935,6 +9938,7 @@ enum HooksTemplateInitCodeHashRecord_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   id
@@ -10314,6 +10318,7 @@ enum HooksTemplateRegistrationEvent_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   id
@@ -10622,6 +10627,7 @@ enum HooksTemplateRegistration_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   id
@@ -10701,6 +10707,10 @@ input HooksTemplate_filter {
   id_lte: ID
   id_not: ID
   id_not_in: [ID!]
+  invalidatesDetachedCredentials: Boolean
+  invalidatesDetachedCredentials_in: [Boolean!]
+  invalidatesDetachedCredentials_not: Boolean
+  invalidatesDetachedCredentials_not_in: [Boolean!]
   kind: HooksKind
   kind_in: [HooksKind!]
   kind_not: HooksKind
@@ -10734,6 +10744,7 @@ enum HooksTemplate_orderBy {
   address
   deployedInstances
   id
+  invalidatesDetachedCredentials
   kind
   registrations
   version
@@ -11095,6 +11106,998 @@ enum IndexerDiagnostic_orderBy {
 8 bytes signed integer
 """
 scalar Int8
+
+type KYCAccount {
+  account: Bytes!
+  banks(
+    first: Int = 100
+    orderBy: KYCFlagBank_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCFlagBank_filter
+  ): [KYCFlagBank!]!
+  id: ID!
+  registered: Boolean!
+  registry: KYCRegistry!
+}
+
+input KYCAccount_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  account: Bytes
+  account_contains: Bytes
+  account_gt: Bytes
+  account_gte: Bytes
+  account_in: [Bytes!]
+  account_lt: Bytes
+  account_lte: Bytes
+  account_not: Bytes
+  account_not_contains: Bytes
+  account_not_in: [Bytes!]
+  and: [KYCAccount_filter]
+  banks_: KYCFlagBank_filter
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCAccount_filter]
+  registered: Boolean
+  registered_in: [Boolean!]
+  registered_not: Boolean
+  registered_not_in: [Boolean!]
+  registry: String
+  registry_: KYCRegistry_filter
+  registry_contains: String
+  registry_contains_nocase: String
+  registry_ends_with: String
+  registry_ends_with_nocase: String
+  registry_gt: String
+  registry_gte: String
+  registry_in: [String!]
+  registry_lt: String
+  registry_lte: String
+  registry_not: String
+  registry_not_contains: String
+  registry_not_contains_nocase: String
+  registry_not_ends_with: String
+  registry_not_ends_with_nocase: String
+  registry_not_in: [String!]
+  registry_not_starts_with: String
+  registry_not_starts_with_nocase: String
+  registry_starts_with: String
+  registry_starts_with_nocase: String
+}
+
+enum KYCAccount_orderBy {
+  account
+  banks
+  id
+  registered
+  registry
+  registry__administrator
+  registry__deployedAtBlock
+  registry__deployedAtTransaction
+  registry__id
+  registry__pendingAdministrator
+}
+
+type KYCBankPolicy {
+  bank: Int!
+  forbiddenMask: BigInt!
+  id: ID!
+  provider: RoleProviderInstance!
+  requiredMask: BigInt!
+}
+
+input KYCBankPolicy_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  and: [KYCBankPolicy_filter]
+  bank: Int
+  bank_gt: Int
+  bank_gte: Int
+  bank_in: [Int!]
+  bank_lt: Int
+  bank_lte: Int
+  bank_not: Int
+  bank_not_in: [Int!]
+  forbiddenMask: BigInt
+  forbiddenMask_gt: BigInt
+  forbiddenMask_gte: BigInt
+  forbiddenMask_in: [BigInt!]
+  forbiddenMask_lt: BigInt
+  forbiddenMask_lte: BigInt
+  forbiddenMask_not: BigInt
+  forbiddenMask_not_in: [BigInt!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCBankPolicy_filter]
+  provider: String
+  provider_: RoleProviderInstance_filter
+  provider_contains: String
+  provider_contains_nocase: String
+  provider_ends_with: String
+  provider_ends_with_nocase: String
+  provider_gt: String
+  provider_gte: String
+  provider_in: [String!]
+  provider_lt: String
+  provider_lte: String
+  provider_not: String
+  provider_not_contains: String
+  provider_not_contains_nocase: String
+  provider_not_ends_with: String
+  provider_not_ends_with_nocase: String
+  provider_not_in: [String!]
+  provider_not_starts_with: String
+  provider_not_starts_with_nocase: String
+  provider_starts_with: String
+  provider_starts_with_nocase: String
+  requiredMask: BigInt
+  requiredMask_gt: BigInt
+  requiredMask_gte: BigInt
+  requiredMask_in: [BigInt!]
+  requiredMask_lt: BigInt
+  requiredMask_lte: BigInt
+  requiredMask_not: BigInt
+  requiredMask_not_in: [BigInt!]
+}
+
+enum KYCBankPolicy_orderBy {
+  bank
+  forbiddenMask
+  id
+  provider
+  provider__address
+  provider__administrator
+  provider__attachmentEnabled
+  provider__deployedAtBlock
+  provider__deployedAtLogIndex
+  provider__deployedAtTimestamp
+  provider__deployedAtTransaction
+  provider__deployer
+  provider__id
+  provider__kind
+  provider__minAssets
+  provider__minBalance
+  provider__pendingAdministrator
+  provider__policyHash
+  provider__policyName
+  provider__root
+  provider__salt
+  provider__skipInterfaceCheck
+  provider__token
+  provider__tokenId
+  provider__vault
+  requiredMask
+}
+
+type KYCBitExpiry {
+  bit: Int!
+  expiresAt: BigInt!
+  flagBank: KYCFlagBank!
+  id: ID!
+}
+
+input KYCBitExpiry_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  and: [KYCBitExpiry_filter]
+  bit: Int
+  bit_gt: Int
+  bit_gte: Int
+  bit_in: [Int!]
+  bit_lt: Int
+  bit_lte: Int
+  bit_not: Int
+  bit_not_in: [Int!]
+  expiresAt: BigInt
+  expiresAt_gt: BigInt
+  expiresAt_gte: BigInt
+  expiresAt_in: [BigInt!]
+  expiresAt_lt: BigInt
+  expiresAt_lte: BigInt
+  expiresAt_not: BigInt
+  expiresAt_not_in: [BigInt!]
+  flagBank: String
+  flagBank_: KYCFlagBank_filter
+  flagBank_contains: String
+  flagBank_contains_nocase: String
+  flagBank_ends_with: String
+  flagBank_ends_with_nocase: String
+  flagBank_gt: String
+  flagBank_gte: String
+  flagBank_in: [String!]
+  flagBank_lt: String
+  flagBank_lte: String
+  flagBank_not: String
+  flagBank_not_contains: String
+  flagBank_not_contains_nocase: String
+  flagBank_not_ends_with: String
+  flagBank_not_ends_with_nocase: String
+  flagBank_not_in: [String!]
+  flagBank_not_starts_with: String
+  flagBank_not_starts_with_nocase: String
+  flagBank_starts_with: String
+  flagBank_starts_with_nocase: String
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCBitExpiry_filter]
+}
+
+enum KYCBitExpiry_orderBy {
+  bit
+  expiresAt
+  flagBank
+  flagBank__bank
+  flagBank__expiringMask
+  flagBank__flags
+  flagBank__id
+  flagBank__lastKeeper
+  flagBank__lastSourceId
+  id
+}
+
+type KYCBorrowerAllowance {
+  allowance: BigInt!
+  borrower: Bytes!
+  factory: RoleProviderFactory!
+  hooks(
+    first: Int = 100
+    orderBy: KYCHooksAuthorization_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCHooksAuthorization_filter
+  ): [KYCHooksAuthorization!]!
+  id: ID!
+  usedSlots: BigInt!
+}
+
+input KYCBorrowerAllowance_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  allowance: BigInt
+  allowance_gt: BigInt
+  allowance_gte: BigInt
+  allowance_in: [BigInt!]
+  allowance_lt: BigInt
+  allowance_lte: BigInt
+  allowance_not: BigInt
+  allowance_not_in: [BigInt!]
+  and: [KYCBorrowerAllowance_filter]
+  borrower: Bytes
+  borrower_contains: Bytes
+  borrower_gt: Bytes
+  borrower_gte: Bytes
+  borrower_in: [Bytes!]
+  borrower_lt: Bytes
+  borrower_lte: Bytes
+  borrower_not: Bytes
+  borrower_not_contains: Bytes
+  borrower_not_in: [Bytes!]
+  factory: String
+  factory_: RoleProviderFactory_filter
+  factory_contains: String
+  factory_contains_nocase: String
+  factory_ends_with: String
+  factory_ends_with_nocase: String
+  factory_gt: String
+  factory_gte: String
+  factory_in: [String!]
+  factory_lt: String
+  factory_lte: String
+  factory_not: String
+  factory_not_contains: String
+  factory_not_contains_nocase: String
+  factory_not_ends_with: String
+  factory_not_ends_with_nocase: String
+  factory_not_in: [String!]
+  factory_not_starts_with: String
+  factory_not_starts_with_nocase: String
+  factory_starts_with: String
+  factory_starts_with_nocase: String
+  hooks_: KYCHooksAuthorization_filter
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCBorrowerAllowance_filter]
+  usedSlots: BigInt
+  usedSlots_gt: BigInt
+  usedSlots_gte: BigInt
+  usedSlots_in: [BigInt!]
+  usedSlots_lt: BigInt
+  usedSlots_lte: BigInt
+  usedSlots_not: BigInt
+  usedSlots_not_in: [BigInt!]
+}
+
+enum KYCBorrowerAllowance_orderBy {
+  allowance
+  borrower
+  factory
+  factory__address
+  factory__administrator
+  factory__configured
+  factory__configuredStartBlock
+  factory__eventIndex
+  factory__generation
+  factory__id
+  factory__indexed
+  factory__kind
+  factory__label
+  factory__lifecycle
+  factory__pendingAdministrator
+  factory__slotReclamationEnabled
+  hooks
+  id
+  usedSlots
+}
+
+type KYCClosedMarketReclaim {
+  blockNumber: BigInt!
+  borrower: Bytes!
+  factory: RoleProviderFactory!
+  hooksInstance: Bytes!
+  id: ID!
+  logIndex: BigInt!
+  market: Bytes!
+  marketIndex: BigInt!
+  transactionHash: Bytes!
+}
+
+input KYCClosedMarketReclaim_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  and: [KYCClosedMarketReclaim_filter]
+  blockNumber: BigInt
+  blockNumber_gt: BigInt
+  blockNumber_gte: BigInt
+  blockNumber_in: [BigInt!]
+  blockNumber_lt: BigInt
+  blockNumber_lte: BigInt
+  blockNumber_not: BigInt
+  blockNumber_not_in: [BigInt!]
+  borrower: Bytes
+  borrower_contains: Bytes
+  borrower_gt: Bytes
+  borrower_gte: Bytes
+  borrower_in: [Bytes!]
+  borrower_lt: Bytes
+  borrower_lte: Bytes
+  borrower_not: Bytes
+  borrower_not_contains: Bytes
+  borrower_not_in: [Bytes!]
+  factory: String
+  factory_: RoleProviderFactory_filter
+  factory_contains: String
+  factory_contains_nocase: String
+  factory_ends_with: String
+  factory_ends_with_nocase: String
+  factory_gt: String
+  factory_gte: String
+  factory_in: [String!]
+  factory_lt: String
+  factory_lte: String
+  factory_not: String
+  factory_not_contains: String
+  factory_not_contains_nocase: String
+  factory_not_ends_with: String
+  factory_not_ends_with_nocase: String
+  factory_not_in: [String!]
+  factory_not_starts_with: String
+  factory_not_starts_with_nocase: String
+  factory_starts_with: String
+  factory_starts_with_nocase: String
+  hooksInstance: Bytes
+  hooksInstance_contains: Bytes
+  hooksInstance_gt: Bytes
+  hooksInstance_gte: Bytes
+  hooksInstance_in: [Bytes!]
+  hooksInstance_lt: Bytes
+  hooksInstance_lte: Bytes
+  hooksInstance_not: Bytes
+  hooksInstance_not_contains: Bytes
+  hooksInstance_not_in: [Bytes!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  logIndex: BigInt
+  logIndex_gt: BigInt
+  logIndex_gte: BigInt
+  logIndex_in: [BigInt!]
+  logIndex_lt: BigInt
+  logIndex_lte: BigInt
+  logIndex_not: BigInt
+  logIndex_not_in: [BigInt!]
+  market: Bytes
+  marketIndex: BigInt
+  marketIndex_gt: BigInt
+  marketIndex_gte: BigInt
+  marketIndex_in: [BigInt!]
+  marketIndex_lt: BigInt
+  marketIndex_lte: BigInt
+  marketIndex_not: BigInt
+  marketIndex_not_in: [BigInt!]
+  market_contains: Bytes
+  market_gt: Bytes
+  market_gte: Bytes
+  market_in: [Bytes!]
+  market_lt: Bytes
+  market_lte: Bytes
+  market_not: Bytes
+  market_not_contains: Bytes
+  market_not_in: [Bytes!]
+  or: [KYCClosedMarketReclaim_filter]
+  transactionHash: Bytes
+  transactionHash_contains: Bytes
+  transactionHash_gt: Bytes
+  transactionHash_gte: Bytes
+  transactionHash_in: [Bytes!]
+  transactionHash_lt: Bytes
+  transactionHash_lte: Bytes
+  transactionHash_not: Bytes
+  transactionHash_not_contains: Bytes
+  transactionHash_not_in: [Bytes!]
+}
+
+enum KYCClosedMarketReclaim_orderBy {
+  blockNumber
+  borrower
+  factory
+  factory__address
+  factory__administrator
+  factory__configured
+  factory__configuredStartBlock
+  factory__eventIndex
+  factory__generation
+  factory__id
+  factory__indexed
+  factory__kind
+  factory__label
+  factory__lifecycle
+  factory__pendingAdministrator
+  factory__slotReclamationEnabled
+  hooksInstance
+  id
+  logIndex
+  market
+  marketIndex
+  transactionHash
+}
+
+type KYCFlagBank {
+  account: KYCAccount!
+  bank: Int!
+  expiries(
+    first: Int = 100
+    orderBy: KYCBitExpiry_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCBitExpiry_filter
+  ): [KYCBitExpiry!]!
+  expiringMask: BigInt!
+  flags: BigInt!
+  id: ID!
+  lastKeeper: Bytes
+  lastSourceId: Int
+}
+
+input KYCFlagBank_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  account: String
+  account_: KYCAccount_filter
+  account_contains: String
+  account_contains_nocase: String
+  account_ends_with: String
+  account_ends_with_nocase: String
+  account_gt: String
+  account_gte: String
+  account_in: [String!]
+  account_lt: String
+  account_lte: String
+  account_not: String
+  account_not_contains: String
+  account_not_contains_nocase: String
+  account_not_ends_with: String
+  account_not_ends_with_nocase: String
+  account_not_in: [String!]
+  account_not_starts_with: String
+  account_not_starts_with_nocase: String
+  account_starts_with: String
+  account_starts_with_nocase: String
+  and: [KYCFlagBank_filter]
+  bank: Int
+  bank_gt: Int
+  bank_gte: Int
+  bank_in: [Int!]
+  bank_lt: Int
+  bank_lte: Int
+  bank_not: Int
+  bank_not_in: [Int!]
+  expiries_: KYCBitExpiry_filter
+  expiringMask: BigInt
+  expiringMask_gt: BigInt
+  expiringMask_gte: BigInt
+  expiringMask_in: [BigInt!]
+  expiringMask_lt: BigInt
+  expiringMask_lte: BigInt
+  expiringMask_not: BigInt
+  expiringMask_not_in: [BigInt!]
+  flags: BigInt
+  flags_gt: BigInt
+  flags_gte: BigInt
+  flags_in: [BigInt!]
+  flags_lt: BigInt
+  flags_lte: BigInt
+  flags_not: BigInt
+  flags_not_in: [BigInt!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  lastKeeper: Bytes
+  lastKeeper_contains: Bytes
+  lastKeeper_gt: Bytes
+  lastKeeper_gte: Bytes
+  lastKeeper_in: [Bytes!]
+  lastKeeper_lt: Bytes
+  lastKeeper_lte: Bytes
+  lastKeeper_not: Bytes
+  lastKeeper_not_contains: Bytes
+  lastKeeper_not_in: [Bytes!]
+  lastSourceId: Int
+  lastSourceId_gt: Int
+  lastSourceId_gte: Int
+  lastSourceId_in: [Int!]
+  lastSourceId_lt: Int
+  lastSourceId_lte: Int
+  lastSourceId_not: Int
+  lastSourceId_not_in: [Int!]
+  or: [KYCFlagBank_filter]
+}
+
+enum KYCFlagBank_orderBy {
+  account
+  account__account
+  account__id
+  account__registered
+  bank
+  expiries
+  expiringMask
+  flags
+  id
+  lastKeeper
+  lastSourceId
+}
+
+type KYCHooksAuthorization {
+  approvedMarketCount: BigInt!
+  authorized: Boolean!
+  borrower: KYCBorrowerAllowance!
+  factory: RoleProviderFactory!
+  hooksFactory: Bytes!
+  hooksInstance: Bytes!
+  id: ID!
+  reclaimedMarketCount: BigInt!
+}
+
+input KYCHooksAuthorization_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  and: [KYCHooksAuthorization_filter]
+  approvedMarketCount: BigInt
+  approvedMarketCount_gt: BigInt
+  approvedMarketCount_gte: BigInt
+  approvedMarketCount_in: [BigInt!]
+  approvedMarketCount_lt: BigInt
+  approvedMarketCount_lte: BigInt
+  approvedMarketCount_not: BigInt
+  approvedMarketCount_not_in: [BigInt!]
+  authorized: Boolean
+  authorized_in: [Boolean!]
+  authorized_not: Boolean
+  authorized_not_in: [Boolean!]
+  borrower: String
+  borrower_: KYCBorrowerAllowance_filter
+  borrower_contains: String
+  borrower_contains_nocase: String
+  borrower_ends_with: String
+  borrower_ends_with_nocase: String
+  borrower_gt: String
+  borrower_gte: String
+  borrower_in: [String!]
+  borrower_lt: String
+  borrower_lte: String
+  borrower_not: String
+  borrower_not_contains: String
+  borrower_not_contains_nocase: String
+  borrower_not_ends_with: String
+  borrower_not_ends_with_nocase: String
+  borrower_not_in: [String!]
+  borrower_not_starts_with: String
+  borrower_not_starts_with_nocase: String
+  borrower_starts_with: String
+  borrower_starts_with_nocase: String
+  factory: String
+  factory_: RoleProviderFactory_filter
+  factory_contains: String
+  factory_contains_nocase: String
+  factory_ends_with: String
+  factory_ends_with_nocase: String
+  factory_gt: String
+  factory_gte: String
+  factory_in: [String!]
+  factory_lt: String
+  factory_lte: String
+  factory_not: String
+  factory_not_contains: String
+  factory_not_contains_nocase: String
+  factory_not_ends_with: String
+  factory_not_ends_with_nocase: String
+  factory_not_in: [String!]
+  factory_not_starts_with: String
+  factory_not_starts_with_nocase: String
+  factory_starts_with: String
+  factory_starts_with_nocase: String
+  hooksFactory: Bytes
+  hooksFactory_contains: Bytes
+  hooksFactory_gt: Bytes
+  hooksFactory_gte: Bytes
+  hooksFactory_in: [Bytes!]
+  hooksFactory_lt: Bytes
+  hooksFactory_lte: Bytes
+  hooksFactory_not: Bytes
+  hooksFactory_not_contains: Bytes
+  hooksFactory_not_in: [Bytes!]
+  hooksInstance: Bytes
+  hooksInstance_contains: Bytes
+  hooksInstance_gt: Bytes
+  hooksInstance_gte: Bytes
+  hooksInstance_in: [Bytes!]
+  hooksInstance_lt: Bytes
+  hooksInstance_lte: Bytes
+  hooksInstance_not: Bytes
+  hooksInstance_not_contains: Bytes
+  hooksInstance_not_in: [Bytes!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCHooksAuthorization_filter]
+  reclaimedMarketCount: BigInt
+  reclaimedMarketCount_gt: BigInt
+  reclaimedMarketCount_gte: BigInt
+  reclaimedMarketCount_in: [BigInt!]
+  reclaimedMarketCount_lt: BigInt
+  reclaimedMarketCount_lte: BigInt
+  reclaimedMarketCount_not: BigInt
+  reclaimedMarketCount_not_in: [BigInt!]
+}
+
+enum KYCHooksAuthorization_orderBy {
+  approvedMarketCount
+  authorized
+  borrower
+  borrower__allowance
+  borrower__borrower
+  borrower__id
+  borrower__usedSlots
+  factory
+  factory__address
+  factory__administrator
+  factory__configured
+  factory__configuredStartBlock
+  factory__eventIndex
+  factory__generation
+  factory__id
+  factory__indexed
+  factory__kind
+  factory__label
+  factory__lifecycle
+  factory__pendingAdministrator
+  factory__slotReclamationEnabled
+  hooksFactory
+  hooksInstance
+  id
+  reclaimedMarketCount
+}
+
+type KYCHooksFactoryApproval {
+  allowed: Boolean!
+  factory: RoleProviderFactory!
+  hooksFactory: Bytes!
+  id: ID!
+}
+
+input KYCHooksFactoryApproval_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  allowed: Boolean
+  allowed_in: [Boolean!]
+  allowed_not: Boolean
+  allowed_not_in: [Boolean!]
+  and: [KYCHooksFactoryApproval_filter]
+  factory: String
+  factory_: RoleProviderFactory_filter
+  factory_contains: String
+  factory_contains_nocase: String
+  factory_ends_with: String
+  factory_ends_with_nocase: String
+  factory_gt: String
+  factory_gte: String
+  factory_in: [String!]
+  factory_lt: String
+  factory_lte: String
+  factory_not: String
+  factory_not_contains: String
+  factory_not_contains_nocase: String
+  factory_not_ends_with: String
+  factory_not_ends_with_nocase: String
+  factory_not_in: [String!]
+  factory_not_starts_with: String
+  factory_not_starts_with_nocase: String
+  factory_starts_with: String
+  factory_starts_with_nocase: String
+  hooksFactory: Bytes
+  hooksFactory_contains: Bytes
+  hooksFactory_gt: Bytes
+  hooksFactory_gte: Bytes
+  hooksFactory_in: [Bytes!]
+  hooksFactory_lt: Bytes
+  hooksFactory_lte: Bytes
+  hooksFactory_not: Bytes
+  hooksFactory_not_contains: Bytes
+  hooksFactory_not_in: [Bytes!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCHooksFactoryApproval_filter]
+}
+
+enum KYCHooksFactoryApproval_orderBy {
+  allowed
+  factory
+  factory__address
+  factory__administrator
+  factory__configured
+  factory__configuredStartBlock
+  factory__eventIndex
+  factory__generation
+  factory__id
+  factory__indexed
+  factory__kind
+  factory__label
+  factory__lifecycle
+  factory__pendingAdministrator
+  factory__slotReclamationEnabled
+  hooksFactory
+  id
+}
+
+type KYCKeeper {
+  account: Bytes!
+  allowed: Boolean!
+  id: ID!
+  registry: KYCRegistry!
+}
+
+input KYCKeeper_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  account: Bytes
+  account_contains: Bytes
+  account_gt: Bytes
+  account_gte: Bytes
+  account_in: [Bytes!]
+  account_lt: Bytes
+  account_lte: Bytes
+  account_not: Bytes
+  account_not_contains: Bytes
+  account_not_in: [Bytes!]
+  allowed: Boolean
+  allowed_in: [Boolean!]
+  allowed_not: Boolean
+  allowed_not_in: [Boolean!]
+  and: [KYCKeeper_filter]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  or: [KYCKeeper_filter]
+  registry: String
+  registry_: KYCRegistry_filter
+  registry_contains: String
+  registry_contains_nocase: String
+  registry_ends_with: String
+  registry_ends_with_nocase: String
+  registry_gt: String
+  registry_gte: String
+  registry_in: [String!]
+  registry_lt: String
+  registry_lte: String
+  registry_not: String
+  registry_not_contains: String
+  registry_not_contains_nocase: String
+  registry_not_ends_with: String
+  registry_not_ends_with_nocase: String
+  registry_not_in: [String!]
+  registry_not_starts_with: String
+  registry_not_starts_with_nocase: String
+  registry_starts_with: String
+  registry_starts_with_nocase: String
+}
+
+enum KYCKeeper_orderBy {
+  account
+  allowed
+  id
+  registry
+  registry__administrator
+  registry__deployedAtBlock
+  registry__deployedAtTransaction
+  registry__id
+  registry__pendingAdministrator
+}
+
+type KYCRegistry {
+  accounts(
+    first: Int = 100
+    orderBy: KYCAccount_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCAccount_filter
+  ): [KYCAccount!]!
+  administrator: Bytes!
+  deployedAtBlock: BigInt!
+  deployedAtTransaction: Bytes!
+  id: ID!
+  keepers(
+    first: Int = 100
+    orderBy: KYCKeeper_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCKeeper_filter
+  ): [KYCKeeper!]!
+  pendingAdministrator: Bytes
+  policyFactories(
+    first: Int = 100
+    orderBy: RoleProviderFactory_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: RoleProviderFactory_filter
+  ): [RoleProviderFactory!]!
+}
+
+input KYCRegistry_filter {
+  """
+  Filter for the block changed event.
+  """
+  _change_block: BlockChangedFilter
+  accounts_: KYCAccount_filter
+  administrator: Bytes
+  administrator_contains: Bytes
+  administrator_gt: Bytes
+  administrator_gte: Bytes
+  administrator_in: [Bytes!]
+  administrator_lt: Bytes
+  administrator_lte: Bytes
+  administrator_not: Bytes
+  administrator_not_contains: Bytes
+  administrator_not_in: [Bytes!]
+  and: [KYCRegistry_filter]
+  deployedAtBlock: BigInt
+  deployedAtBlock_gt: BigInt
+  deployedAtBlock_gte: BigInt
+  deployedAtBlock_in: [BigInt!]
+  deployedAtBlock_lt: BigInt
+  deployedAtBlock_lte: BigInt
+  deployedAtBlock_not: BigInt
+  deployedAtBlock_not_in: [BigInt!]
+  deployedAtTransaction: Bytes
+  deployedAtTransaction_contains: Bytes
+  deployedAtTransaction_gt: Bytes
+  deployedAtTransaction_gte: Bytes
+  deployedAtTransaction_in: [Bytes!]
+  deployedAtTransaction_lt: Bytes
+  deployedAtTransaction_lte: Bytes
+  deployedAtTransaction_not: Bytes
+  deployedAtTransaction_not_contains: Bytes
+  deployedAtTransaction_not_in: [Bytes!]
+  id: ID
+  id_gt: ID
+  id_gte: ID
+  id_in: [ID!]
+  id_lt: ID
+  id_lte: ID
+  id_not: ID
+  id_not_in: [ID!]
+  keepers_: KYCKeeper_filter
+  or: [KYCRegistry_filter]
+  pendingAdministrator: Bytes
+  pendingAdministrator_contains: Bytes
+  pendingAdministrator_gt: Bytes
+  pendingAdministrator_gte: Bytes
+  pendingAdministrator_in: [Bytes!]
+  pendingAdministrator_lt: Bytes
+  pendingAdministrator_lte: Bytes
+  pendingAdministrator_not: Bytes
+  pendingAdministrator_not_contains: Bytes
+  pendingAdministrator_not_in: [Bytes!]
+  policyFactories_: RoleProviderFactory_filter
+}
+
+enum KYCRegistry_orderBy {
+  accounts
+  administrator
+  deployedAtBlock
+  deployedAtTransaction
+  id
+  keepers
+  pendingAdministrator
+  policyFactories
+}
 
 type KnownLenderStatus {
   hooksAccess: LenderHooksAccess!
@@ -12307,6 +13310,7 @@ type LenderHooksAccess {
     where: KnownLenderStatus_filter
   ): [KnownLenderStatus!]!
   lastApprovalTimestamp: Int!
+  lastGrant: AccountAccessGranted
   lastProvider: RoleProvider
   lender: Bytes!
   marketAccounts(
@@ -12382,6 +13386,27 @@ input LenderHooksAccess_filter {
   lastApprovalTimestamp_lte: Int
   lastApprovalTimestamp_not: Int
   lastApprovalTimestamp_not_in: [Int!]
+  lastGrant: String
+  lastGrant_: AccountAccessGranted_filter
+  lastGrant_contains: String
+  lastGrant_contains_nocase: String
+  lastGrant_ends_with: String
+  lastGrant_ends_with_nocase: String
+  lastGrant_gt: String
+  lastGrant_gte: String
+  lastGrant_in: [String!]
+  lastGrant_lt: String
+  lastGrant_lte: String
+  lastGrant_not: String
+  lastGrant_not_contains: String
+  lastGrant_not_contains_nocase: String
+  lastGrant_not_ends_with: String
+  lastGrant_not_ends_with_nocase: String
+  lastGrant_not_in: [String!]
+  lastGrant_not_starts_with: String
+  lastGrant_not_starts_with_nocase: String
+  lastGrant_starts_with: String
+  lastGrant_starts_with_nocase: String
   lastProvider: String
   lastProvider_: RoleProvider_filter
   lastProvider_contains: String
@@ -12449,6 +13474,15 @@ enum LenderHooksAccess_orderBy {
   isBlockedFromDeposits
   knownLenderStatuses
   lastApprovalTimestamp
+  lastGrant
+  lastGrant__blockLogIndex
+  lastGrant__blockNumber
+  lastGrant__blockTimestamp
+  lastGrant__caller
+  lastGrant__credentialTimestamp
+  lastGrant__eventIndex
+  lastGrant__id
+  lastGrant__transactionHash
   lastProvider
   lastProvider__id
   lastProvider__isApproved
@@ -15372,6 +16406,7 @@ enum MarketDeployed_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   hooks__abiFamily
@@ -21731,6 +22766,7 @@ enum PendingMarketDeployment_orderBy {
   hooksTemplate__abiFamily
   hooksTemplate__address
   hooksTemplate__id
+  hooksTemplate__invalidatesDetachedCredentials
   hooksTemplate__kind
   hooksTemplate__version
   hooks__abiFamily
@@ -24473,6 +25509,266 @@ type Query {
     subgraphError: _SubgraphErrorPolicy_! = deny
     where: KnownLenderStatus_filter
   ): [KnownLenderStatus!]!
+  kycaccount(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCAccount
+  kycaccounts(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCAccount_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCAccount_filter
+  ): [KYCAccount!]!
+  kycbankPolicies(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCBankPolicy_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCBankPolicy_filter
+  ): [KYCBankPolicy!]!
+  kycbankPolicy(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCBankPolicy
+  kycbitExpiries(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCBitExpiry_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCBitExpiry_filter
+  ): [KYCBitExpiry!]!
+  kycbitExpiry(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCBitExpiry
+  kycborrowerAllowance(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCBorrowerAllowance
+  kycborrowerAllowances(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCBorrowerAllowance_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCBorrowerAllowance_filter
+  ): [KYCBorrowerAllowance!]!
+  kycclosedMarketReclaim(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCClosedMarketReclaim
+  kycclosedMarketReclaims(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCClosedMarketReclaim_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCClosedMarketReclaim_filter
+  ): [KYCClosedMarketReclaim!]!
+  kycflagBank(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCFlagBank
+  kycflagBanks(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCFlagBank_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCFlagBank_filter
+  ): [KYCFlagBank!]!
+  kychooksAuthorization(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCHooksAuthorization
+  kychooksAuthorizations(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCHooksAuthorization_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCHooksAuthorization_filter
+  ): [KYCHooksAuthorization!]!
+  kychooksFactoryApproval(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCHooksFactoryApproval
+  kychooksFactoryApprovals(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCHooksFactoryApproval_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCHooksFactoryApproval_filter
+  ): [KYCHooksFactoryApproval!]!
+  kyckeeper(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCKeeper
+  kyckeepers(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCKeeper_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCKeeper_filter
+  ): [KYCKeeper!]!
+  kycregistries(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    first: Int = 100
+    orderBy: KYCRegistry_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+    where: KYCRegistry_filter
+  ): [KYCRegistry!]!
+  kycregistry(
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
+    block: Block_height
+    id: ID!
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): KYCRegistry
   lenderAccount(
     """
     The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
@@ -27978,6 +29274,7 @@ enum RoleProviderAdministratorChange_orderBy {
   provider
   provider__address
   provider__administrator
+  provider__attachmentEnabled
   provider__deployedAtBlock
   provider__deployedAtLogIndex
   provider__deployedAtTimestamp
@@ -27988,6 +29285,8 @@ enum RoleProviderAdministratorChange_orderBy {
   provider__minAssets
   provider__minBalance
   provider__pendingAdministrator
+  provider__policyHash
+  provider__policyName
   provider__root
   provider__salt
   provider__skipInterfaceCheck
@@ -27999,6 +29298,7 @@ enum RoleProviderAdministratorChange_orderBy {
 
 type RoleProviderFactory {
   address: Bytes!
+  administrator: Bytes
   configured: Boolean!
   configuredStartBlock: BigInt!
   eventIndex: Int!
@@ -28008,6 +29308,7 @@ type RoleProviderFactory {
   kind: RoleProviderKind!
   label: String!
   lifecycle: FactoryLifecycle!
+  pendingAdministrator: Bytes
   providers(
     first: Int = 100
     orderBy: RoleProviderInstance_orderBy
@@ -28015,6 +29316,8 @@ type RoleProviderFactory {
     skip: Int = 0
     where: RoleProviderInstance_filter
   ): [RoleProviderInstance!]!
+  registry: KYCRegistry
+  slotReclamationEnabled: Boolean
 }
 
 input RoleProviderFactory_filter {
@@ -28032,6 +29335,16 @@ input RoleProviderFactory_filter {
   address_not: Bytes
   address_not_contains: Bytes
   address_not_in: [Bytes!]
+  administrator: Bytes
+  administrator_contains: Bytes
+  administrator_gt: Bytes
+  administrator_gte: Bytes
+  administrator_in: [Bytes!]
+  administrator_lt: Bytes
+  administrator_lte: Bytes
+  administrator_not: Bytes
+  administrator_not_contains: Bytes
+  administrator_not_in: [Bytes!]
   and: [RoleProviderFactory_filter]
   configured: Boolean
   configuredStartBlock: BigInt
@@ -28114,11 +29427,47 @@ input RoleProviderFactory_filter {
   lifecycle_not: FactoryLifecycle
   lifecycle_not_in: [FactoryLifecycle!]
   or: [RoleProviderFactory_filter]
+  pendingAdministrator: Bytes
+  pendingAdministrator_contains: Bytes
+  pendingAdministrator_gt: Bytes
+  pendingAdministrator_gte: Bytes
+  pendingAdministrator_in: [Bytes!]
+  pendingAdministrator_lt: Bytes
+  pendingAdministrator_lte: Bytes
+  pendingAdministrator_not: Bytes
+  pendingAdministrator_not_contains: Bytes
+  pendingAdministrator_not_in: [Bytes!]
   providers_: RoleProviderInstance_filter
+  registry: String
+  registry_: KYCRegistry_filter
+  registry_contains: String
+  registry_contains_nocase: String
+  registry_ends_with: String
+  registry_ends_with_nocase: String
+  registry_gt: String
+  registry_gte: String
+  registry_in: [String!]
+  registry_lt: String
+  registry_lte: String
+  registry_not: String
+  registry_not_contains: String
+  registry_not_contains_nocase: String
+  registry_not_ends_with: String
+  registry_not_ends_with_nocase: String
+  registry_not_in: [String!]
+  registry_not_starts_with: String
+  registry_not_starts_with_nocase: String
+  registry_starts_with: String
+  registry_starts_with_nocase: String
+  slotReclamationEnabled: Boolean
+  slotReclamationEnabled_in: [Boolean!]
+  slotReclamationEnabled_not: Boolean
+  slotReclamationEnabled_not_in: [Boolean!]
 }
 
 enum RoleProviderFactory_orderBy {
   address
+  administrator
   configured
   configuredStartBlock
   eventIndex
@@ -28128,7 +29477,15 @@ enum RoleProviderFactory_orderBy {
   kind
   label
   lifecycle
+  pendingAdministrator
   providers
+  registry
+  registry__administrator
+  registry__deployedAtBlock
+  registry__deployedAtTransaction
+  registry__id
+  registry__pendingAdministrator
+  slotReclamationEnabled
 }
 
 """
@@ -28144,6 +29501,7 @@ type RoleProviderInstance {
     skip: Int = 0
     where: RoleProviderAdministratorChange_filter
   ): [RoleProviderAdministratorChange!]!
+  attachmentEnabled: Boolean
   attachments(
     first: Int = 100
     orderBy: RoleProvider_orderBy
@@ -28151,6 +29509,13 @@ type RoleProviderInstance {
     skip: Int = 0
     where: RoleProvider_filter
   ): [RoleProvider!]!
+  bankPolicies(
+    first: Int = 100
+    orderBy: KYCBankPolicy_orderBy
+    orderDirection: OrderDirection
+    skip: Int = 0
+    where: KYCBankPolicy_filter
+  ): [KYCBankPolicy!]!
   deployedAtBlock: BigInt
   deployedAtLogIndex: BigInt
   deployedAtTimestamp: BigInt
@@ -28176,6 +29541,8 @@ type RoleProviderInstance {
   minAssets: BigInt
   minBalance: BigInt
   pendingAdministrator: Bytes
+  policyHash: Bytes
+  policyName: String
   root: Bytes
   rootChanges(
     first: Int = 100
@@ -28218,7 +29585,12 @@ input RoleProviderInstance_filter {
   administrator_not_contains: Bytes
   administrator_not_in: [Bytes!]
   and: [RoleProviderInstance_filter]
+  attachmentEnabled: Boolean
+  attachmentEnabled_in: [Boolean!]
+  attachmentEnabled_not: Boolean
+  attachmentEnabled_not_in: [Boolean!]
   attachments_: RoleProvider_filter
+  bankPolicies_: KYCBankPolicy_filter
   deployedAtBlock: BigInt
   deployedAtBlock_gt: BigInt
   deployedAtBlock_gte: BigInt
@@ -28325,6 +29697,36 @@ input RoleProviderInstance_filter {
   pendingAdministrator_not: Bytes
   pendingAdministrator_not_contains: Bytes
   pendingAdministrator_not_in: [Bytes!]
+  policyHash: Bytes
+  policyHash_contains: Bytes
+  policyHash_gt: Bytes
+  policyHash_gte: Bytes
+  policyHash_in: [Bytes!]
+  policyHash_lt: Bytes
+  policyHash_lte: Bytes
+  policyHash_not: Bytes
+  policyHash_not_contains: Bytes
+  policyHash_not_in: [Bytes!]
+  policyName: String
+  policyName_contains: String
+  policyName_contains_nocase: String
+  policyName_ends_with: String
+  policyName_ends_with_nocase: String
+  policyName_gt: String
+  policyName_gte: String
+  policyName_in: [String!]
+  policyName_lt: String
+  policyName_lte: String
+  policyName_not: String
+  policyName_not_contains: String
+  policyName_not_contains_nocase: String
+  policyName_not_ends_with: String
+  policyName_not_ends_with_nocase: String
+  policyName_not_in: [String!]
+  policyName_not_starts_with: String
+  policyName_not_starts_with_nocase: String
+  policyName_starts_with: String
+  policyName_starts_with_nocase: String
   root: Bytes
   rootChanges_: RoleProviderRootChange_filter
   root_contains: Bytes
@@ -28384,7 +29786,9 @@ enum RoleProviderInstance_orderBy {
   address
   administrator
   administratorChanges
+  attachmentEnabled
   attachments
+  bankPolicies
   deployedAtBlock
   deployedAtLogIndex
   deployedAtTimestamp
@@ -28392,6 +29796,7 @@ enum RoleProviderInstance_orderBy {
   deployer
   deploymentFactory
   deploymentFactory__address
+  deploymentFactory__administrator
   deploymentFactory__configured
   deploymentFactory__configuredStartBlock
   deploymentFactory__eventIndex
@@ -28401,6 +29806,8 @@ enum RoleProviderInstance_orderBy {
   deploymentFactory__kind
   deploymentFactory__label
   deploymentFactory__lifecycle
+  deploymentFactory__pendingAdministrator
+  deploymentFactory__slotReclamationEnabled
   id
   kind
   members
@@ -28408,6 +29815,8 @@ enum RoleProviderInstance_orderBy {
   minAssets
   minBalance
   pendingAdministrator
+  policyHash
+  policyName
   root
   rootChanges
   salt
@@ -28424,6 +29833,7 @@ enum RoleProviderKind {
   ERC1155
   ERC4626_ASSETS
   KYC
+  KYC_POLICY
   MERKLE
   UNKNOWN
 }
@@ -28541,6 +29951,7 @@ enum RoleProviderMember_orderBy {
   provider
   provider__address
   provider__administrator
+  provider__attachmentEnabled
   provider__deployedAtBlock
   provider__deployedAtLogIndex
   provider__deployedAtTimestamp
@@ -28551,6 +29962,8 @@ enum RoleProviderMember_orderBy {
   provider__minAssets
   provider__minBalance
   provider__pendingAdministrator
+  provider__policyHash
+  provider__policyName
   provider__root
   provider__salt
   provider__skipInterfaceCheck
@@ -28712,6 +30125,7 @@ enum RoleProviderMembershipChange_orderBy {
   provider
   provider__address
   provider__administrator
+  provider__attachmentEnabled
   provider__deployedAtBlock
   provider__deployedAtLogIndex
   provider__deployedAtTimestamp
@@ -28722,6 +30136,8 @@ enum RoleProviderMembershipChange_orderBy {
   provider__minAssets
   provider__minBalance
   provider__pendingAdministrator
+  provider__policyHash
+  provider__policyName
   provider__root
   provider__salt
   provider__skipInterfaceCheck
@@ -29049,6 +30465,7 @@ enum RoleProviderRootChange_orderBy {
   provider
   provider__address
   provider__administrator
+  provider__attachmentEnabled
   provider__deployedAtBlock
   provider__deployedAtLogIndex
   provider__deployedAtTimestamp
@@ -29059,6 +30476,8 @@ enum RoleProviderRootChange_orderBy {
   provider__minAssets
   provider__minBalance
   provider__pendingAdministrator
+  provider__policyHash
+  provider__policyName
   provider__root
   provider__salt
   provider__skipInterfaceCheck
@@ -29497,6 +30916,7 @@ enum RoleProvider_orderBy {
   providerInstance
   providerInstance__address
   providerInstance__administrator
+  providerInstance__attachmentEnabled
   providerInstance__deployedAtBlock
   providerInstance__deployedAtLogIndex
   providerInstance__deployedAtTimestamp
@@ -29507,6 +30927,8 @@ enum RoleProvider_orderBy {
   providerInstance__minAssets
   providerInstance__minBalance
   providerInstance__pendingAdministrator
+  providerInstance__policyHash
+  providerInstance__policyName
   providerInstance__root
   providerInstance__salt
   providerInstance__skipInterfaceCheck

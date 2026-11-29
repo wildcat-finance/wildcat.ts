@@ -29,8 +29,19 @@ fragment LenderHooksAccessData on LenderHooksAccess {
   id
   lender
   isBlockedFromDeposits
+  credentialHooks: hooks {
+    hooksTemplate {
+      invalidatesDetachedCredentials
+    }
+  }
+  lastGrant {
+    eventIndex
+  }
   lastProvider {
     ...RoleProviderData
+    removedEvent {
+      eventIndex
+    }
   }
   canRefresh
   lastApprovalTimestamp
@@ -969,6 +980,9 @@ fragment RoleProviderInstanceData on RoleProviderInstance {
   id
   address
   kind
+  policyName
+  policyHash
+  attachmentEnabled
   administrator
   pendingAdministrator
   deployer
