@@ -563,83 +563,84 @@ describe("WrapperFactory wrapper discovery", () => {
 });
 
 describe("WrapperFactory deployment routing", () => {
-  it("requires the hooks factory's approval to deploy a wrapper", async () => {
-    const market = "0x4000000000000000000000000000000000000004";
-    const configuredFactory = getDeploymentAddress(
-      SupportedChainId.Sepolia,
-      "Wildcat4626WrapperFactory"
-    );
-    const hooksFactory = "0x3000000000000000000000000000000000000003";
-    let approved = true;
-    const rpc = new FakeViemProvider((call) => {
-      if (call.to === hooksFactory) {
-        const { functionName, args } = decodeFunctionData({
-          abi: hooksFactoryV2_5Abi,
-          data: call.data!
-        });
-        expect(functionName).to.equal("isApprovedNukeProtectionFactory");
-        expect(args).to.deep.equal([configuredFactory]);
+  for (const configuredFactory of [
+    getDeploymentAddress(SupportedChainId.Sepolia, "Wildcat4626WrapperFactory"),
+    "0xF45bf6d89A34003226EbE388B0291798F534dE9F"
+  ]) {
+    it(`requires the hooks factory to approve the market's wrapper factory ${configuredFactory}`, async () => {
+      const market = "0x4000000000000000000000000000000000000004";
+      const hooksFactory = "0x3000000000000000000000000000000000000003";
+      let approved = true;
+      const rpc = new FakeViemProvider((call) => {
+        if (call.to === hooksFactory) {
+          const { functionName, args } = decodeFunctionData({
+            abi: hooksFactoryV2_5Abi,
+            data: call.data!
+          });
+          expect(functionName).to.equal("isApprovedNukeProtectionFactory");
+          expect(args).to.deep.equal([configuredFactory]);
+          return encodeFunctionResult({
+            abi: hooksFactoryV2_5Abi,
+            functionName: "isApprovedNukeProtectionFactory",
+            result: approved
+          });
+        }
+        expect(call.to).to.equal(market);
+        const decoded = decodeFunctionData({ abi: wildcatMarketV2_5Abi, data: call.data! });
+        if (decoded.functionName === "factory") {
+          return encodeFunctionResult({
+            abi: wildcatMarketV2_5Abi,
+            functionName: "factory",
+            result: hooksFactory
+          });
+        }
+        expect(decoded.functionName).to.equal("wrapperFactory");
         return encodeFunctionResult({
-          abi: hooksFactoryV2_5Abi,
-          functionName: "isApprovedNukeProtectionFactory",
-          result: approved
+          abi: wildcatMarketV2Abi as Abi,
+          functionName: "wrapperFactory",
+          result: configuredFactory
         });
-      }
-      expect(call.to).to.equal(market);
-      const decoded = decodeFunctionData({ abi: wildcatMarketV2_5Abi, data: call.data! });
-      if (decoded.functionName === "factory") {
-        return encodeFunctionResult({
-          abi: wildcatMarketV2_5Abi,
-          functionName: "factory",
-          result: hooksFactory
-        });
-      }
-      expect(decoded.functionName).to.equal("wrapperFactory");
-      return encodeFunctionResult({
-        abi: wildcatMarketV2Abi as Abi,
-        functionName: "wrapperFactory",
-        result: configuredFactory
       });
-    });
 
-    const capability = await WrapperFactory.getDeploymentCapability(
-      SupportedChainId.Sepolia,
-      rpc as unknown as providers.Provider,
-      market
-    );
-    expect(capability).to.deep.equal({
-      status: WrapperDeploymentStatus.Ready,
-      factoryAddress: configuredFactory,
-      routing: "market"
-    });
-
-    const transaction = await WrapperFactory.populateCreateWrapper(
-      SupportedChainId.Sepolia,
-      rpc as unknown as providers.Provider,
-      market
-    );
-    expect(transaction.to).to.equal(configuredFactory);
-    approved = false;
-    expect(
-      await WrapperFactory.getDeploymentCapability(
+      const capability = await WrapperFactory.getDeploymentCapability(
         SupportedChainId.Sepolia,
         rpc as unknown as providers.Provider,
         market
-      )
-    ).to.deep.equal({
-      status: WrapperDeploymentStatus.ProtectionNotApproved,
-      factoryAddress: configuredFactory,
-      hooksFactoryAddress: hooksFactory
-    });
-    await rejects(
-      WrapperFactory.populateCreateWrapper(
+      );
+      expect(capability).to.deep.equal({
+        status: WrapperDeploymentStatus.Ready,
+        factoryAddress: configuredFactory,
+        routing: "market"
+      });
+
+      const transaction = await WrapperFactory.populateCreateWrapper(
         SupportedChainId.Sepolia,
         rpc as unknown as providers.Provider,
         market
-      ),
-      /has not approved/
-    );
-  });
+      );
+      expect(transaction.to).to.equal(configuredFactory);
+      approved = false;
+      expect(
+        await WrapperFactory.getDeploymentCapability(
+          SupportedChainId.Sepolia,
+          rpc as unknown as providers.Provider,
+          market
+        )
+      ).to.deep.equal({
+        status: WrapperDeploymentStatus.ProtectionNotApproved,
+        factoryAddress: configuredFactory,
+        hooksFactoryAddress: hooksFactory
+      });
+      await rejects(
+        WrapperFactory.populateCreateWrapper(
+          SupportedChainId.Sepolia,
+          rpc as unknown as providers.Provider,
+          market
+        ),
+        /has not approved/
+      );
+    });
+  }
 
   it("uses the configured generation-routing facade for pre-V2.5 markets", async () => {
     const market = "0x4000000000000000000000000000000000000004";
@@ -717,7 +718,7 @@ describe("WrapperFactory deployment routing", () => {
     ).to.deep.equal({
       status: WrapperDeploymentStatus.UnsupportedFactory,
       marketFactoryAddress: marketFactory,
-      supportedFactoryAddresses: [configuredFactory]
+      supportedFactoryAddresses: [configuredFactory, "0xF45bf6d89A34003226EbE388B0291798F534dE9F"]
     });
 
     let failure: unknown;

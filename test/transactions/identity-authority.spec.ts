@@ -5,7 +5,8 @@ import {
   borrowerIdentityRegistryAbi,
   iOpenTermHooksAbi,
   kycRoleProviderAbi,
-  wildcatMarketV2Abi
+  wildcatMarketV2Abi,
+  wildcatMarketV2_5Abi
 } from "../../src/abi";
 import {
   encodeAccessListRoleProviderDeploymentInputs,
@@ -19,6 +20,7 @@ import {
 } from "../../src/authority";
 import {
   prepareAcceptMarketBorrowerTransfer,
+  prepareAcceptMarketBorrowerTransferWithLimits,
   prepareRequestBorrowerAccountPrincipalTransfer,
   prepareRequestMarketBorrowerTransfer
 } from "../../src/identity";
@@ -73,6 +75,19 @@ describe("v2.5 identity and authority transaction preparation", () => {
     ).to.deep.equal({
       functionName: "requestBorrowerAccountPrincipalTransfer",
       args: [account, principal]
+    });
+  });
+
+  it("encodes APR, net debt, and gross debt in the v2.5.10 acceptance order", () => {
+    const market = makeAddress(1);
+    const limits = { maxAnnualInterestBips: 950, maxNetDebt: 2n ** 75n, maxTotalDebts: 3n ** 78n };
+    const tx = prepareAcceptMarketBorrowerTransferWithLimits(market, limits);
+    expect(tx.to).to.equal(market);
+    expect(
+      decodeFunctionData({ abi: wildcatMarketV2_5Abi, data: tx.data as `0x${string}` })
+    ).to.deep.equal({
+      functionName: "acceptBorrowerTransferWithLimits",
+      args: [950, limits.maxNetDebt, limits.maxTotalDebts]
     });
   });
 

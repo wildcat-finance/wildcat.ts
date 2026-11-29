@@ -9105,6 +9105,7 @@ export enum SubgraphHooksInstanceDeployed_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   hooks__abiFamily = 'hooks__abiFamily',
@@ -9618,6 +9619,7 @@ export enum SubgraphHooksInstance_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   id = 'id',
@@ -9844,6 +9846,7 @@ export type SubgraphHooksTemplate = {
   address: Scalars['Bytes']['output'];
   deployedInstances: Array<SubgraphHooksInstanceDeployed>;
   id: Scalars['ID']['output'];
+  invalidatesDetachedCredentials?: Maybe<Scalars['Boolean']['output']>;
   kind: SubgraphHooksKind;
   registrations: Array<SubgraphHooksTemplateRegistration>;
   version: Scalars['String']['output'];
@@ -10031,6 +10034,7 @@ export enum SubgraphHooksTemplateInitCodeHashRecord_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   id = 'id',
@@ -10418,6 +10422,7 @@ export enum SubgraphHooksTemplateRegistrationEvent_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   id = 'id',
@@ -10724,6 +10729,7 @@ export enum SubgraphHooksTemplateRegistration_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   id = 'id',
@@ -10801,6 +10807,10 @@ export type SubgraphHooksTemplate_Filter = {
   id_lte?: InputMaybe<Scalars['ID']['input']>;
   id_not?: InputMaybe<Scalars['ID']['input']>;
   id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  invalidatesDetachedCredentials?: InputMaybe<Scalars['Boolean']['input']>;
+  invalidatesDetachedCredentials_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  invalidatesDetachedCredentials_not?: InputMaybe<Scalars['Boolean']['input']>;
+  invalidatesDetachedCredentials_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
   kind?: InputMaybe<SubgraphHooksKind>;
   kind_in?: InputMaybe<Array<SubgraphHooksKind>>;
   kind_not?: InputMaybe<SubgraphHooksKind>;
@@ -10834,6 +10844,7 @@ export enum SubgraphHooksTemplate_OrderBy {
   address = 'address',
   deployedInstances = 'deployedInstances',
   id = 'id',
+  invalidatesDetachedCredentials = 'invalidatesDetachedCredentials',
   kind = 'kind',
   registrations = 'registrations',
   version = 'version'
@@ -11183,6 +11194,1006 @@ export enum SubgraphIndexerDiagnostic_OrderBy {
   message = 'message',
   relatedAddress = 'relatedAddress',
   transactionHash = 'transactionHash'
+}
+
+export type SubgraphKycAccount = {
+  __typename: 'KYCAccount';
+  account: Scalars['Bytes']['output'];
+  banks: Array<SubgraphKycFlagBank>;
+  id: Scalars['ID']['output'];
+  registered: Scalars['Boolean']['output'];
+  registry: SubgraphKycRegistry;
+};
+
+
+export type SubgraphKycAccountBanksArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycFlagBank_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycFlagBank_Filter>;
+};
+
+export type SubgraphKycAccount_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars['Bytes']['input']>;
+  account_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  account_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  account_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  account_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  account_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  account_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycAccount_Filter>>>;
+  banks_?: InputMaybe<SubgraphKycFlagBank_Filter>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycAccount_Filter>>>;
+  registered?: InputMaybe<Scalars['Boolean']['input']>;
+  registered_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  registered_not?: InputMaybe<Scalars['Boolean']['input']>;
+  registered_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  registry?: InputMaybe<Scalars['String']['input']>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_gt?: InputMaybe<Scalars['String']['input']>;
+  registry_gte?: InputMaybe<Scalars['String']['input']>;
+  registry_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_lt?: InputMaybe<Scalars['String']['input']>;
+  registry_lte?: InputMaybe<Scalars['String']['input']>;
+  registry_not?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum SubgraphKycAccount_OrderBy {
+  account = 'account',
+  banks = 'banks',
+  id = 'id',
+  registered = 'registered',
+  registry = 'registry',
+  registry__administrator = 'registry__administrator',
+  registry__deployedAtBlock = 'registry__deployedAtBlock',
+  registry__deployedAtTransaction = 'registry__deployedAtTransaction',
+  registry__id = 'registry__id',
+  registry__pendingAdministrator = 'registry__pendingAdministrator'
+}
+
+export type SubgraphKycBankPolicy = {
+  __typename: 'KYCBankPolicy';
+  bank: Scalars['Int']['output'];
+  forbiddenMask: Scalars['BigInt']['output'];
+  id: Scalars['ID']['output'];
+  provider: SubgraphRoleProviderInstance;
+  requiredMask: Scalars['BigInt']['output'];
+};
+
+export type SubgraphKycBankPolicy_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBankPolicy_Filter>>>;
+  bank?: InputMaybe<Scalars['Int']['input']>;
+  bank_gt?: InputMaybe<Scalars['Int']['input']>;
+  bank_gte?: InputMaybe<Scalars['Int']['input']>;
+  bank_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  bank_lt?: InputMaybe<Scalars['Int']['input']>;
+  bank_lte?: InputMaybe<Scalars['Int']['input']>;
+  bank_not?: InputMaybe<Scalars['Int']['input']>;
+  bank_not_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  forbiddenMask?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  forbiddenMask_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_not?: InputMaybe<Scalars['BigInt']['input']>;
+  forbiddenMask_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBankPolicy_Filter>>>;
+  provider?: InputMaybe<Scalars['String']['input']>;
+  provider_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  provider_contains?: InputMaybe<Scalars['String']['input']>;
+  provider_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  provider_ends_with?: InputMaybe<Scalars['String']['input']>;
+  provider_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  provider_gt?: InputMaybe<Scalars['String']['input']>;
+  provider_gte?: InputMaybe<Scalars['String']['input']>;
+  provider_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  provider_lt?: InputMaybe<Scalars['String']['input']>;
+  provider_lte?: InputMaybe<Scalars['String']['input']>;
+  provider_not?: InputMaybe<Scalars['String']['input']>;
+  provider_not_contains?: InputMaybe<Scalars['String']['input']>;
+  provider_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  provider_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  provider_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  provider_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  provider_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  provider_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  provider_starts_with?: InputMaybe<Scalars['String']['input']>;
+  provider_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  requiredMask?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  requiredMask_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_not?: InputMaybe<Scalars['BigInt']['input']>;
+  requiredMask_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+};
+
+export enum SubgraphKycBankPolicy_OrderBy {
+  bank = 'bank',
+  forbiddenMask = 'forbiddenMask',
+  id = 'id',
+  provider = 'provider',
+  provider__address = 'provider__address',
+  provider__administrator = 'provider__administrator',
+  provider__attachmentEnabled = 'provider__attachmentEnabled',
+  provider__deployedAtBlock = 'provider__deployedAtBlock',
+  provider__deployedAtLogIndex = 'provider__deployedAtLogIndex',
+  provider__deployedAtTimestamp = 'provider__deployedAtTimestamp',
+  provider__deployedAtTransaction = 'provider__deployedAtTransaction',
+  provider__deployer = 'provider__deployer',
+  provider__id = 'provider__id',
+  provider__kind = 'provider__kind',
+  provider__minAssets = 'provider__minAssets',
+  provider__minBalance = 'provider__minBalance',
+  provider__pendingAdministrator = 'provider__pendingAdministrator',
+  provider__policyHash = 'provider__policyHash',
+  provider__policyName = 'provider__policyName',
+  provider__root = 'provider__root',
+  provider__salt = 'provider__salt',
+  provider__skipInterfaceCheck = 'provider__skipInterfaceCheck',
+  provider__token = 'provider__token',
+  provider__tokenId = 'provider__tokenId',
+  provider__vault = 'provider__vault',
+  requiredMask = 'requiredMask'
+}
+
+export type SubgraphKycBitExpiry = {
+  __typename: 'KYCBitExpiry';
+  bit: Scalars['Int']['output'];
+  expiresAt: Scalars['BigInt']['output'];
+  flagBank: SubgraphKycFlagBank;
+  id: Scalars['ID']['output'];
+};
+
+export type SubgraphKycBitExpiry_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBitExpiry_Filter>>>;
+  bit?: InputMaybe<Scalars['Int']['input']>;
+  bit_gt?: InputMaybe<Scalars['Int']['input']>;
+  bit_gte?: InputMaybe<Scalars['Int']['input']>;
+  bit_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  bit_lt?: InputMaybe<Scalars['Int']['input']>;
+  bit_lte?: InputMaybe<Scalars['Int']['input']>;
+  bit_not?: InputMaybe<Scalars['Int']['input']>;
+  bit_not_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  expiresAt?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  expiresAt_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_not?: InputMaybe<Scalars['BigInt']['input']>;
+  expiresAt_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  flagBank?: InputMaybe<Scalars['String']['input']>;
+  flagBank_?: InputMaybe<SubgraphKycFlagBank_Filter>;
+  flagBank_contains?: InputMaybe<Scalars['String']['input']>;
+  flagBank_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  flagBank_ends_with?: InputMaybe<Scalars['String']['input']>;
+  flagBank_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  flagBank_gt?: InputMaybe<Scalars['String']['input']>;
+  flagBank_gte?: InputMaybe<Scalars['String']['input']>;
+  flagBank_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  flagBank_lt?: InputMaybe<Scalars['String']['input']>;
+  flagBank_lte?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_contains?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  flagBank_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  flagBank_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  flagBank_starts_with?: InputMaybe<Scalars['String']['input']>;
+  flagBank_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBitExpiry_Filter>>>;
+};
+
+export enum SubgraphKycBitExpiry_OrderBy {
+  bit = 'bit',
+  expiresAt = 'expiresAt',
+  flagBank = 'flagBank',
+  flagBank__bank = 'flagBank__bank',
+  flagBank__expiringMask = 'flagBank__expiringMask',
+  flagBank__flags = 'flagBank__flags',
+  flagBank__id = 'flagBank__id',
+  flagBank__lastKeeper = 'flagBank__lastKeeper',
+  flagBank__lastSourceId = 'flagBank__lastSourceId',
+  id = 'id'
+}
+
+export type SubgraphKycBorrowerAllowance = {
+  __typename: 'KYCBorrowerAllowance';
+  allowance: Scalars['BigInt']['output'];
+  borrower: Scalars['Bytes']['output'];
+  factory: SubgraphRoleProviderFactory;
+  hooks: Array<SubgraphKycHooksAuthorization>;
+  id: Scalars['ID']['output'];
+  usedSlots: Scalars['BigInt']['output'];
+};
+
+
+export type SubgraphKycBorrowerAllowanceHooksArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycHooksAuthorization_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+};
+
+export type SubgraphKycBorrowerAllowance_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  allowance?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  allowance_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_not?: InputMaybe<Scalars['BigInt']['input']>;
+  allowance_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBorrowerAllowance_Filter>>>;
+  borrower?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  borrower_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  factory?: InputMaybe<Scalars['String']['input']>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_gt?: InputMaybe<Scalars['String']['input']>;
+  factory_gte?: InputMaybe<Scalars['String']['input']>;
+  factory_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_lt?: InputMaybe<Scalars['String']['input']>;
+  factory_lte?: InputMaybe<Scalars['String']['input']>;
+  factory_not?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  hooks_?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBorrowerAllowance_Filter>>>;
+  usedSlots?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  usedSlots_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_not?: InputMaybe<Scalars['BigInt']['input']>;
+  usedSlots_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+};
+
+export enum SubgraphKycBorrowerAllowance_OrderBy {
+  allowance = 'allowance',
+  borrower = 'borrower',
+  factory = 'factory',
+  factory__address = 'factory__address',
+  factory__administrator = 'factory__administrator',
+  factory__configured = 'factory__configured',
+  factory__configuredStartBlock = 'factory__configuredStartBlock',
+  factory__eventIndex = 'factory__eventIndex',
+  factory__generation = 'factory__generation',
+  factory__id = 'factory__id',
+  factory__indexed = 'factory__indexed',
+  factory__kind = 'factory__kind',
+  factory__label = 'factory__label',
+  factory__lifecycle = 'factory__lifecycle',
+  factory__pendingAdministrator = 'factory__pendingAdministrator',
+  factory__slotReclamationEnabled = 'factory__slotReclamationEnabled',
+  hooks = 'hooks',
+  id = 'id',
+  usedSlots = 'usedSlots'
+}
+
+export type SubgraphKycClosedMarketReclaim = {
+  __typename: 'KYCClosedMarketReclaim';
+  blockNumber: Scalars['BigInt']['output'];
+  borrower: Scalars['Bytes']['output'];
+  factory: SubgraphRoleProviderFactory;
+  hooksInstance: Scalars['Bytes']['output'];
+  id: Scalars['ID']['output'];
+  logIndex: Scalars['BigInt']['output'];
+  market: Scalars['Bytes']['output'];
+  marketIndex: Scalars['BigInt']['output'];
+  transactionHash: Scalars['Bytes']['output'];
+};
+
+export type SubgraphKycClosedMarketReclaim_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycClosedMarketReclaim_Filter>>>;
+  blockNumber?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  blockNumber_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_not?: InputMaybe<Scalars['BigInt']['input']>;
+  blockNumber_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  borrower?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  borrower_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  borrower_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  factory?: InputMaybe<Scalars['String']['input']>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_gt?: InputMaybe<Scalars['String']['input']>;
+  factory_gte?: InputMaybe<Scalars['String']['input']>;
+  factory_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_lt?: InputMaybe<Scalars['String']['input']>;
+  factory_lte?: InputMaybe<Scalars['String']['input']>;
+  factory_not?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  hooksInstance?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  hooksInstance_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  logIndex?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  logIndex_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_not?: InputMaybe<Scalars['BigInt']['input']>;
+  logIndex_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  market?: InputMaybe<Scalars['Bytes']['input']>;
+  marketIndex?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  marketIndex_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_not?: InputMaybe<Scalars['BigInt']['input']>;
+  marketIndex_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  market_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  market_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  market_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  market_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  market_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  market_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  market_not?: InputMaybe<Scalars['Bytes']['input']>;
+  market_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  market_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycClosedMarketReclaim_Filter>>>;
+  transactionHash?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  transactionHash_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_not?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  transactionHash_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+};
+
+export enum SubgraphKycClosedMarketReclaim_OrderBy {
+  blockNumber = 'blockNumber',
+  borrower = 'borrower',
+  factory = 'factory',
+  factory__address = 'factory__address',
+  factory__administrator = 'factory__administrator',
+  factory__configured = 'factory__configured',
+  factory__configuredStartBlock = 'factory__configuredStartBlock',
+  factory__eventIndex = 'factory__eventIndex',
+  factory__generation = 'factory__generation',
+  factory__id = 'factory__id',
+  factory__indexed = 'factory__indexed',
+  factory__kind = 'factory__kind',
+  factory__label = 'factory__label',
+  factory__lifecycle = 'factory__lifecycle',
+  factory__pendingAdministrator = 'factory__pendingAdministrator',
+  factory__slotReclamationEnabled = 'factory__slotReclamationEnabled',
+  hooksInstance = 'hooksInstance',
+  id = 'id',
+  logIndex = 'logIndex',
+  market = 'market',
+  marketIndex = 'marketIndex',
+  transactionHash = 'transactionHash'
+}
+
+export type SubgraphKycFlagBank = {
+  __typename: 'KYCFlagBank';
+  account: SubgraphKycAccount;
+  bank: Scalars['Int']['output'];
+  expiries: Array<SubgraphKycBitExpiry>;
+  expiringMask: Scalars['BigInt']['output'];
+  flags: Scalars['BigInt']['output'];
+  id: Scalars['ID']['output'];
+  lastKeeper?: Maybe<Scalars['Bytes']['output']>;
+  lastSourceId?: Maybe<Scalars['Int']['output']>;
+};
+
+
+export type SubgraphKycFlagBankExpiriesArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycBitExpiry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+};
+
+export type SubgraphKycFlagBank_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars['String']['input']>;
+  account_?: InputMaybe<SubgraphKycAccount_Filter>;
+  account_contains?: InputMaybe<Scalars['String']['input']>;
+  account_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  account_ends_with?: InputMaybe<Scalars['String']['input']>;
+  account_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  account_gt?: InputMaybe<Scalars['String']['input']>;
+  account_gte?: InputMaybe<Scalars['String']['input']>;
+  account_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  account_lt?: InputMaybe<Scalars['String']['input']>;
+  account_lte?: InputMaybe<Scalars['String']['input']>;
+  account_not?: InputMaybe<Scalars['String']['input']>;
+  account_not_contains?: InputMaybe<Scalars['String']['input']>;
+  account_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  account_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  account_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  account_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  account_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  account_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  account_starts_with?: InputMaybe<Scalars['String']['input']>;
+  account_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycFlagBank_Filter>>>;
+  bank?: InputMaybe<Scalars['Int']['input']>;
+  bank_gt?: InputMaybe<Scalars['Int']['input']>;
+  bank_gte?: InputMaybe<Scalars['Int']['input']>;
+  bank_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  bank_lt?: InputMaybe<Scalars['Int']['input']>;
+  bank_lte?: InputMaybe<Scalars['Int']['input']>;
+  bank_not?: InputMaybe<Scalars['Int']['input']>;
+  bank_not_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  expiries_?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+  expiringMask?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  expiringMask_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_not?: InputMaybe<Scalars['BigInt']['input']>;
+  expiringMask_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  flags?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  flags_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_not?: InputMaybe<Scalars['BigInt']['input']>;
+  flags_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  lastKeeper?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  lastKeeper_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_not?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  lastKeeper_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  lastSourceId?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_gt?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_gte?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  lastSourceId_lt?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_lte?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_not?: InputMaybe<Scalars['Int']['input']>;
+  lastSourceId_not_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycFlagBank_Filter>>>;
+};
+
+export enum SubgraphKycFlagBank_OrderBy {
+  account = 'account',
+  account__account = 'account__account',
+  account__id = 'account__id',
+  account__registered = 'account__registered',
+  bank = 'bank',
+  expiries = 'expiries',
+  expiringMask = 'expiringMask',
+  flags = 'flags',
+  id = 'id',
+  lastKeeper = 'lastKeeper',
+  lastSourceId = 'lastSourceId'
+}
+
+export type SubgraphKycHooksAuthorization = {
+  __typename: 'KYCHooksAuthorization';
+  approvedMarketCount: Scalars['BigInt']['output'];
+  authorized: Scalars['Boolean']['output'];
+  borrower: SubgraphKycBorrowerAllowance;
+  factory: SubgraphRoleProviderFactory;
+  hooksFactory: Scalars['Bytes']['output'];
+  hooksInstance: Scalars['Bytes']['output'];
+  id: Scalars['ID']['output'];
+  reclaimedMarketCount: Scalars['BigInt']['output'];
+};
+
+export type SubgraphKycHooksAuthorization_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycHooksAuthorization_Filter>>>;
+  approvedMarketCount?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  approvedMarketCount_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_not?: InputMaybe<Scalars['BigInt']['input']>;
+  approvedMarketCount_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  authorized?: InputMaybe<Scalars['Boolean']['input']>;
+  authorized_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  authorized_not?: InputMaybe<Scalars['Boolean']['input']>;
+  authorized_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  borrower?: InputMaybe<Scalars['String']['input']>;
+  borrower_?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+  borrower_contains?: InputMaybe<Scalars['String']['input']>;
+  borrower_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  borrower_ends_with?: InputMaybe<Scalars['String']['input']>;
+  borrower_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  borrower_gt?: InputMaybe<Scalars['String']['input']>;
+  borrower_gte?: InputMaybe<Scalars['String']['input']>;
+  borrower_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  borrower_lt?: InputMaybe<Scalars['String']['input']>;
+  borrower_lte?: InputMaybe<Scalars['String']['input']>;
+  borrower_not?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_contains?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  borrower_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  borrower_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  borrower_starts_with?: InputMaybe<Scalars['String']['input']>;
+  borrower_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory?: InputMaybe<Scalars['String']['input']>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_gt?: InputMaybe<Scalars['String']['input']>;
+  factory_gte?: InputMaybe<Scalars['String']['input']>;
+  factory_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_lt?: InputMaybe<Scalars['String']['input']>;
+  factory_lte?: InputMaybe<Scalars['String']['input']>;
+  factory_not?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  hooksFactory?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  hooksFactory_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  hooksInstance?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  hooksInstance_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksInstance_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycHooksAuthorization_Filter>>>;
+  reclaimedMarketCount?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  reclaimedMarketCount_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_not?: InputMaybe<Scalars['BigInt']['input']>;
+  reclaimedMarketCount_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+};
+
+export enum SubgraphKycHooksAuthorization_OrderBy {
+  approvedMarketCount = 'approvedMarketCount',
+  authorized = 'authorized',
+  borrower = 'borrower',
+  borrower__allowance = 'borrower__allowance',
+  borrower__borrower = 'borrower__borrower',
+  borrower__id = 'borrower__id',
+  borrower__usedSlots = 'borrower__usedSlots',
+  factory = 'factory',
+  factory__address = 'factory__address',
+  factory__administrator = 'factory__administrator',
+  factory__configured = 'factory__configured',
+  factory__configuredStartBlock = 'factory__configuredStartBlock',
+  factory__eventIndex = 'factory__eventIndex',
+  factory__generation = 'factory__generation',
+  factory__id = 'factory__id',
+  factory__indexed = 'factory__indexed',
+  factory__kind = 'factory__kind',
+  factory__label = 'factory__label',
+  factory__lifecycle = 'factory__lifecycle',
+  factory__pendingAdministrator = 'factory__pendingAdministrator',
+  factory__slotReclamationEnabled = 'factory__slotReclamationEnabled',
+  hooksFactory = 'hooksFactory',
+  hooksInstance = 'hooksInstance',
+  id = 'id',
+  reclaimedMarketCount = 'reclaimedMarketCount'
+}
+
+export type SubgraphKycHooksFactoryApproval = {
+  __typename: 'KYCHooksFactoryApproval';
+  allowed: Scalars['Boolean']['output'];
+  factory: SubgraphRoleProviderFactory;
+  hooksFactory: Scalars['Bytes']['output'];
+  id: Scalars['ID']['output'];
+};
+
+export type SubgraphKycHooksFactoryApproval_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  allowed?: InputMaybe<Scalars['Boolean']['input']>;
+  allowed_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  allowed_not?: InputMaybe<Scalars['Boolean']['input']>;
+  allowed_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycHooksFactoryApproval_Filter>>>;
+  factory?: InputMaybe<Scalars['String']['input']>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_gt?: InputMaybe<Scalars['String']['input']>;
+  factory_gte?: InputMaybe<Scalars['String']['input']>;
+  factory_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_lt?: InputMaybe<Scalars['String']['input']>;
+  factory_lte?: InputMaybe<Scalars['String']['input']>;
+  factory_not?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains?: InputMaybe<Scalars['String']['input']>;
+  factory_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  factory_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with?: InputMaybe<Scalars['String']['input']>;
+  factory_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  hooksFactory?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  hooksFactory_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  hooksFactory_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycHooksFactoryApproval_Filter>>>;
+};
+
+export enum SubgraphKycHooksFactoryApproval_OrderBy {
+  allowed = 'allowed',
+  factory = 'factory',
+  factory__address = 'factory__address',
+  factory__administrator = 'factory__administrator',
+  factory__configured = 'factory__configured',
+  factory__configuredStartBlock = 'factory__configuredStartBlock',
+  factory__eventIndex = 'factory__eventIndex',
+  factory__generation = 'factory__generation',
+  factory__id = 'factory__id',
+  factory__indexed = 'factory__indexed',
+  factory__kind = 'factory__kind',
+  factory__label = 'factory__label',
+  factory__lifecycle = 'factory__lifecycle',
+  factory__pendingAdministrator = 'factory__pendingAdministrator',
+  factory__slotReclamationEnabled = 'factory__slotReclamationEnabled',
+  hooksFactory = 'hooksFactory',
+  id = 'id'
+}
+
+export type SubgraphKycKeeper = {
+  __typename: 'KYCKeeper';
+  account: Scalars['Bytes']['output'];
+  allowed: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  registry: SubgraphKycRegistry;
+};
+
+export type SubgraphKycKeeper_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars['Bytes']['input']>;
+  account_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  account_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  account_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  account_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  account_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  account_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  account_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  allowed?: InputMaybe<Scalars['Boolean']['input']>;
+  allowed_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  allowed_not?: InputMaybe<Scalars['Boolean']['input']>;
+  allowed_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycKeeper_Filter>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycKeeper_Filter>>>;
+  registry?: InputMaybe<Scalars['String']['input']>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_gt?: InputMaybe<Scalars['String']['input']>;
+  registry_gte?: InputMaybe<Scalars['String']['input']>;
+  registry_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_lt?: InputMaybe<Scalars['String']['input']>;
+  registry_lte?: InputMaybe<Scalars['String']['input']>;
+  registry_not?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum SubgraphKycKeeper_OrderBy {
+  account = 'account',
+  allowed = 'allowed',
+  id = 'id',
+  registry = 'registry',
+  registry__administrator = 'registry__administrator',
+  registry__deployedAtBlock = 'registry__deployedAtBlock',
+  registry__deployedAtTransaction = 'registry__deployedAtTransaction',
+  registry__id = 'registry__id',
+  registry__pendingAdministrator = 'registry__pendingAdministrator'
+}
+
+export type SubgraphKycRegistry = {
+  __typename: 'KYCRegistry';
+  accounts: Array<SubgraphKycAccount>;
+  administrator: Scalars['Bytes']['output'];
+  deployedAtBlock: Scalars['BigInt']['output'];
+  deployedAtTransaction: Scalars['Bytes']['output'];
+  id: Scalars['ID']['output'];
+  keepers: Array<SubgraphKycKeeper>;
+  pendingAdministrator?: Maybe<Scalars['Bytes']['output']>;
+  policyFactories: Array<SubgraphRoleProviderFactory>;
+};
+
+
+export type SubgraphKycRegistryAccountsArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycAccount_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycAccount_Filter>;
+};
+
+
+export type SubgraphKycRegistryKeepersArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycKeeper_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycKeeper_Filter>;
+};
+
+
+export type SubgraphKycRegistryPolicyFactoriesArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphRoleProviderFactory_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+};
+
+export type SubgraphKycRegistry_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  accounts_?: InputMaybe<SubgraphKycAccount_Filter>;
+  administrator?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  administrator_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycRegistry_Filter>>>;
+  deployedAtBlock?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  deployedAtBlock_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_not?: InputMaybe<Scalars['BigInt']['input']>;
+  deployedAtBlock_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  deployedAtTransaction?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  deployedAtTransaction_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_not?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  deployedAtTransaction_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_gt?: InputMaybe<Scalars['ID']['input']>;
+  id_gte?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  id_lt?: InputMaybe<Scalars['ID']['input']>;
+  id_lte?: InputMaybe<Scalars['ID']['input']>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']['input']>>;
+  keepers_?: InputMaybe<SubgraphKycKeeper_Filter>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycRegistry_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  policyFactories_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+};
+
+export enum SubgraphKycRegistry_OrderBy {
+  accounts = 'accounts',
+  administrator = 'administrator',
+  deployedAtBlock = 'deployedAtBlock',
+  deployedAtTransaction = 'deployedAtTransaction',
+  id = 'id',
+  keepers = 'keepers',
+  pendingAdministrator = 'pendingAdministrator',
+  policyFactories = 'policyFactories'
 }
 
 export type SubgraphKnownLenderStatus = {
@@ -12372,6 +13383,7 @@ export type SubgraphLenderHooksAccess = {
   isBlockedFromDeposits: Scalars['Boolean']['output'];
   knownLenderStatuses: Array<SubgraphKnownLenderStatus>;
   lastApprovalTimestamp: Scalars['Int']['output'];
+  lastGrant?: Maybe<SubgraphAccountAccessGranted>;
   lastProvider?: Maybe<SubgraphRoleProvider>;
   lender: Scalars['Bytes']['output'];
   marketAccounts: Array<SubgraphLenderAccount>;
@@ -12493,6 +13505,27 @@ export type SubgraphLenderHooksAccess_Filter = {
   lastApprovalTimestamp_lte?: InputMaybe<Scalars['Int']['input']>;
   lastApprovalTimestamp_not?: InputMaybe<Scalars['Int']['input']>;
   lastApprovalTimestamp_not_in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  lastGrant?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_?: InputMaybe<SubgraphAccountAccessGranted_Filter>;
+  lastGrant_contains?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_ends_with?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_gt?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_gte?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  lastGrant_lt?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_lte?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_contains?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  lastGrant_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_starts_with?: InputMaybe<Scalars['String']['input']>;
+  lastGrant_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
   lastProvider?: InputMaybe<Scalars['String']['input']>;
   lastProvider_?: InputMaybe<SubgraphRoleProvider_Filter>;
   lastProvider_contains?: InputMaybe<Scalars['String']['input']>;
@@ -12560,6 +13593,15 @@ export enum SubgraphLenderHooksAccess_OrderBy {
   isBlockedFromDeposits = 'isBlockedFromDeposits',
   knownLenderStatuses = 'knownLenderStatuses',
   lastApprovalTimestamp = 'lastApprovalTimestamp',
+  lastGrant = 'lastGrant',
+  lastGrant__blockLogIndex = 'lastGrant__blockLogIndex',
+  lastGrant__blockNumber = 'lastGrant__blockNumber',
+  lastGrant__blockTimestamp = 'lastGrant__blockTimestamp',
+  lastGrant__caller = 'lastGrant__caller',
+  lastGrant__credentialTimestamp = 'lastGrant__credentialTimestamp',
+  lastGrant__eventIndex = 'lastGrant__eventIndex',
+  lastGrant__id = 'lastGrant__id',
+  lastGrant__transactionHash = 'lastGrant__transactionHash',
   lastProvider = 'lastProvider',
   lastProvider__id = 'lastProvider__id',
   lastProvider__isApproved = 'lastProvider__isApproved',
@@ -15567,6 +16609,7 @@ export enum SubgraphMarketDeployed_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   hooks__abiFamily = 'hooks__abiFamily',
@@ -21887,6 +22930,7 @@ export enum SubgraphPendingMarketDeployment_OrderBy {
   hooksTemplate__abiFamily = 'hooksTemplate__abiFamily',
   hooksTemplate__address = 'hooksTemplate__address',
   hooksTemplate__id = 'hooksTemplate__id',
+  hooksTemplate__invalidatesDetachedCredentials = 'hooksTemplate__invalidatesDetachedCredentials',
   hooksTemplate__kind = 'hooksTemplate__kind',
   hooksTemplate__version = 'hooksTemplate__version',
   hooks__abiFamily = 'hooks__abiFamily',
@@ -23303,6 +24347,26 @@ export type SubgraphQuery = {
   indexerDiagnostics: Array<SubgraphIndexerDiagnostic>;
   knownLenderStatus?: Maybe<SubgraphKnownLenderStatus>;
   knownLenderStatuses: Array<SubgraphKnownLenderStatus>;
+  kycaccount?: Maybe<SubgraphKycAccount>;
+  kycaccounts: Array<SubgraphKycAccount>;
+  kycbankPolicies: Array<SubgraphKycBankPolicy>;
+  kycbankPolicy?: Maybe<SubgraphKycBankPolicy>;
+  kycbitExpiries: Array<SubgraphKycBitExpiry>;
+  kycbitExpiry?: Maybe<SubgraphKycBitExpiry>;
+  kycborrowerAllowance?: Maybe<SubgraphKycBorrowerAllowance>;
+  kycborrowerAllowances: Array<SubgraphKycBorrowerAllowance>;
+  kycclosedMarketReclaim?: Maybe<SubgraphKycClosedMarketReclaim>;
+  kycclosedMarketReclaims: Array<SubgraphKycClosedMarketReclaim>;
+  kycflagBank?: Maybe<SubgraphKycFlagBank>;
+  kycflagBanks: Array<SubgraphKycFlagBank>;
+  kychooksAuthorization?: Maybe<SubgraphKycHooksAuthorization>;
+  kychooksAuthorizations: Array<SubgraphKycHooksAuthorization>;
+  kychooksFactoryApproval?: Maybe<SubgraphKycHooksFactoryApproval>;
+  kychooksFactoryApprovals: Array<SubgraphKycHooksFactoryApproval>;
+  kyckeeper?: Maybe<SubgraphKycKeeper>;
+  kyckeepers: Array<SubgraphKycKeeper>;
+  kycregistries: Array<SubgraphKycRegistry>;
+  kycregistry?: Maybe<SubgraphKycRegistry>;
   lenderAccount?: Maybe<SubgraphLenderAccount>;
   lenderAccountSnapshot?: Maybe<SubgraphLenderAccountSnapshot>;
   lenderAccountSnapshots: Array<SubgraphLenderAccountSnapshot>;
@@ -24496,6 +25560,186 @@ export type SubgraphQueryKnownLenderStatusesArgs = {
   skip?: InputMaybe<Scalars['Int']['input']>;
   subgraphError?: Subgraph_SubgraphErrorPolicy_;
   where?: InputMaybe<SubgraphKnownLenderStatus_Filter>;
+};
+
+
+export type SubgraphQueryKycaccountArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycaccountsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycAccount_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycAccount_Filter>;
+};
+
+
+export type SubgraphQueryKycbankPoliciesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycBankPolicy_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBankPolicy_Filter>;
+};
+
+
+export type SubgraphQueryKycbankPolicyArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycbitExpiriesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycBitExpiry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+};
+
+
+export type SubgraphQueryKycbitExpiryArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycborrowerAllowanceArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycborrowerAllowancesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycBorrowerAllowance_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+};
+
+
+export type SubgraphQueryKycclosedMarketReclaimArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycclosedMarketReclaimsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycClosedMarketReclaim_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycClosedMarketReclaim_Filter>;
+};
+
+
+export type SubgraphQueryKycflagBankArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKycflagBanksArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycFlagBank_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycFlagBank_Filter>;
+};
+
+
+export type SubgraphQueryKychooksAuthorizationArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKychooksAuthorizationsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycHooksAuthorization_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+};
+
+
+export type SubgraphQueryKychooksFactoryApprovalArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKychooksFactoryApprovalsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycHooksFactoryApproval_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycHooksFactoryApproval_Filter>;
+};
+
+
+export type SubgraphQueryKyckeeperArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+};
+
+
+export type SubgraphQueryKyckeepersArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycKeeper_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycKeeper_Filter>;
+};
+
+
+export type SubgraphQueryKycregistriesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycRegistry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycRegistry_Filter>;
+};
+
+
+export type SubgraphQueryKycregistryArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  id: Scalars['ID']['input'];
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
 };
 
 
@@ -27217,6 +28461,7 @@ export enum SubgraphRoleProviderAdministratorChange_OrderBy {
   provider = 'provider',
   provider__address = 'provider__address',
   provider__administrator = 'provider__administrator',
+  provider__attachmentEnabled = 'provider__attachmentEnabled',
   provider__deployedAtBlock = 'provider__deployedAtBlock',
   provider__deployedAtLogIndex = 'provider__deployedAtLogIndex',
   provider__deployedAtTimestamp = 'provider__deployedAtTimestamp',
@@ -27227,6 +28472,8 @@ export enum SubgraphRoleProviderAdministratorChange_OrderBy {
   provider__minAssets = 'provider__minAssets',
   provider__minBalance = 'provider__minBalance',
   provider__pendingAdministrator = 'provider__pendingAdministrator',
+  provider__policyHash = 'provider__policyHash',
+  provider__policyName = 'provider__policyName',
   provider__root = 'provider__root',
   provider__salt = 'provider__salt',
   provider__skipInterfaceCheck = 'provider__skipInterfaceCheck',
@@ -27239,6 +28486,7 @@ export enum SubgraphRoleProviderAdministratorChange_OrderBy {
 export type SubgraphRoleProviderFactory = {
   __typename: 'RoleProviderFactory';
   address: Scalars['Bytes']['output'];
+  administrator?: Maybe<Scalars['Bytes']['output']>;
   configured: Scalars['Boolean']['output'];
   configuredStartBlock: Scalars['BigInt']['output'];
   eventIndex: Scalars['Int']['output'];
@@ -27248,7 +28496,10 @@ export type SubgraphRoleProviderFactory = {
   kind: SubgraphRoleProviderKind;
   label: Scalars['String']['output'];
   lifecycle: SubgraphFactoryLifecycle;
+  pendingAdministrator?: Maybe<Scalars['Bytes']['output']>;
   providers: Array<SubgraphRoleProviderInstance>;
+  registry?: Maybe<SubgraphKycRegistry>;
+  slotReclamationEnabled?: Maybe<Scalars['Boolean']['output']>;
 };
 
 
@@ -27273,6 +28524,16 @@ export type SubgraphRoleProviderFactory_Filter = {
   address_not?: InputMaybe<Scalars['Bytes']['input']>;
   address_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
   address_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  administrator?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  administrator_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  administrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
   and?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderFactory_Filter>>>;
   configured?: InputMaybe<Scalars['Boolean']['input']>;
   configuredStartBlock?: InputMaybe<Scalars['BigInt']['input']>;
@@ -27355,11 +28616,47 @@ export type SubgraphRoleProviderFactory_Filter = {
   lifecycle_not?: InputMaybe<SubgraphFactoryLifecycle>;
   lifecycle_not_in?: InputMaybe<Array<SubgraphFactoryLifecycle>>;
   or?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderFactory_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
   providers_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  registry?: InputMaybe<Scalars['String']['input']>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_gt?: InputMaybe<Scalars['String']['input']>;
+  registry_gte?: InputMaybe<Scalars['String']['input']>;
+  registry_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_lt?: InputMaybe<Scalars['String']['input']>;
+  registry_lte?: InputMaybe<Scalars['String']['input']>;
+  registry_not?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains?: InputMaybe<Scalars['String']['input']>;
+  registry_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  registry_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with?: InputMaybe<Scalars['String']['input']>;
+  registry_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  slotReclamationEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  slotReclamationEnabled_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  slotReclamationEnabled_not?: InputMaybe<Scalars['Boolean']['input']>;
+  slotReclamationEnabled_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
 };
 
 export enum SubgraphRoleProviderFactory_OrderBy {
   address = 'address',
+  administrator = 'administrator',
   configured = 'configured',
   configuredStartBlock = 'configuredStartBlock',
   eventIndex = 'eventIndex',
@@ -27369,7 +28666,15 @@ export enum SubgraphRoleProviderFactory_OrderBy {
   kind = 'kind',
   label = 'label',
   lifecycle = 'lifecycle',
-  providers = 'providers'
+  pendingAdministrator = 'pendingAdministrator',
+  providers = 'providers',
+  registry = 'registry',
+  registry__administrator = 'registry__administrator',
+  registry__deployedAtBlock = 'registry__deployedAtBlock',
+  registry__deployedAtTransaction = 'registry__deployedAtTransaction',
+  registry__id = 'registry__id',
+  registry__pendingAdministrator = 'registry__pendingAdministrator',
+  slotReclamationEnabled = 'slotReclamationEnabled'
 }
 
 /** Reusable credential provider identity. Hook-specific TTL and indexes live on RoleProvider attachments. */
@@ -27378,7 +28683,9 @@ export type SubgraphRoleProviderInstance = {
   address: Scalars['Bytes']['output'];
   administrator?: Maybe<Scalars['Bytes']['output']>;
   administratorChanges: Array<SubgraphRoleProviderAdministratorChange>;
+  attachmentEnabled?: Maybe<Scalars['Boolean']['output']>;
   attachments: Array<SubgraphRoleProvider>;
+  bankPolicies: Array<SubgraphKycBankPolicy>;
   deployedAtBlock?: Maybe<Scalars['BigInt']['output']>;
   deployedAtLogIndex?: Maybe<Scalars['BigInt']['output']>;
   deployedAtTimestamp?: Maybe<Scalars['BigInt']['output']>;
@@ -27392,6 +28699,8 @@ export type SubgraphRoleProviderInstance = {
   minAssets?: Maybe<Scalars['BigInt']['output']>;
   minBalance?: Maybe<Scalars['BigInt']['output']>;
   pendingAdministrator?: Maybe<Scalars['Bytes']['output']>;
+  policyHash?: Maybe<Scalars['Bytes']['output']>;
+  policyName?: Maybe<Scalars['String']['output']>;
   root?: Maybe<Scalars['Bytes']['output']>;
   rootChanges: Array<SubgraphRoleProviderRootChange>;
   salt?: Maybe<Scalars['Bytes']['output']>;
@@ -27419,6 +28728,16 @@ export type SubgraphRoleProviderInstanceAttachmentsArgs = {
   orderDirection?: InputMaybe<SubgraphOrderDirection>;
   skip?: InputMaybe<Scalars['Int']['input']>;
   where?: InputMaybe<SubgraphRoleProvider_Filter>;
+};
+
+
+/** Reusable credential provider identity. Hook-specific TTL and indexes live on RoleProvider attachments. */
+export type SubgraphRoleProviderInstanceBankPoliciesArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubgraphKycBankPolicy_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<SubgraphKycBankPolicy_Filter>;
 };
 
 
@@ -27476,7 +28795,12 @@ export type SubgraphRoleProviderInstance_Filter = {
   administrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
   administrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
   and?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderInstance_Filter>>>;
+  attachmentEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  attachmentEnabled_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
+  attachmentEnabled_not?: InputMaybe<Scalars['Boolean']['input']>;
+  attachmentEnabled_not_in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
   attachments_?: InputMaybe<SubgraphRoleProvider_Filter>;
+  bankPolicies_?: InputMaybe<SubgraphKycBankPolicy_Filter>;
   deployedAtBlock?: InputMaybe<Scalars['BigInt']['input']>;
   deployedAtBlock_gt?: InputMaybe<Scalars['BigInt']['input']>;
   deployedAtBlock_gte?: InputMaybe<Scalars['BigInt']['input']>;
@@ -27583,6 +28907,36 @@ export type SubgraphRoleProviderInstance_Filter = {
   pendingAdministrator_not?: InputMaybe<Scalars['Bytes']['input']>;
   pendingAdministrator_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
   pendingAdministrator_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  policyHash?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_gt?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_gte?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  policyHash_lt?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_lte?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_not?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_not_contains?: InputMaybe<Scalars['Bytes']['input']>;
+  policyHash_not_in?: InputMaybe<Array<Scalars['Bytes']['input']>>;
+  policyName?: InputMaybe<Scalars['String']['input']>;
+  policyName_contains?: InputMaybe<Scalars['String']['input']>;
+  policyName_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  policyName_ends_with?: InputMaybe<Scalars['String']['input']>;
+  policyName_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  policyName_gt?: InputMaybe<Scalars['String']['input']>;
+  policyName_gte?: InputMaybe<Scalars['String']['input']>;
+  policyName_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  policyName_lt?: InputMaybe<Scalars['String']['input']>;
+  policyName_lte?: InputMaybe<Scalars['String']['input']>;
+  policyName_not?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_contains?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_contains_nocase?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_ends_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_in?: InputMaybe<Array<Scalars['String']['input']>>;
+  policyName_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  policyName_not_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
+  policyName_starts_with?: InputMaybe<Scalars['String']['input']>;
+  policyName_starts_with_nocase?: InputMaybe<Scalars['String']['input']>;
   root?: InputMaybe<Scalars['Bytes']['input']>;
   rootChanges_?: InputMaybe<SubgraphRoleProviderRootChange_Filter>;
   root_contains?: InputMaybe<Scalars['Bytes']['input']>;
@@ -27642,7 +28996,9 @@ export enum SubgraphRoleProviderInstance_OrderBy {
   address = 'address',
   administrator = 'administrator',
   administratorChanges = 'administratorChanges',
+  attachmentEnabled = 'attachmentEnabled',
   attachments = 'attachments',
+  bankPolicies = 'bankPolicies',
   deployedAtBlock = 'deployedAtBlock',
   deployedAtLogIndex = 'deployedAtLogIndex',
   deployedAtTimestamp = 'deployedAtTimestamp',
@@ -27650,6 +29006,7 @@ export enum SubgraphRoleProviderInstance_OrderBy {
   deployer = 'deployer',
   deploymentFactory = 'deploymentFactory',
   deploymentFactory__address = 'deploymentFactory__address',
+  deploymentFactory__administrator = 'deploymentFactory__administrator',
   deploymentFactory__configured = 'deploymentFactory__configured',
   deploymentFactory__configuredStartBlock = 'deploymentFactory__configuredStartBlock',
   deploymentFactory__eventIndex = 'deploymentFactory__eventIndex',
@@ -27659,6 +29016,8 @@ export enum SubgraphRoleProviderInstance_OrderBy {
   deploymentFactory__kind = 'deploymentFactory__kind',
   deploymentFactory__label = 'deploymentFactory__label',
   deploymentFactory__lifecycle = 'deploymentFactory__lifecycle',
+  deploymentFactory__pendingAdministrator = 'deploymentFactory__pendingAdministrator',
+  deploymentFactory__slotReclamationEnabled = 'deploymentFactory__slotReclamationEnabled',
   id = 'id',
   kind = 'kind',
   members = 'members',
@@ -27666,6 +29025,8 @@ export enum SubgraphRoleProviderInstance_OrderBy {
   minAssets = 'minAssets',
   minBalance = 'minBalance',
   pendingAdministrator = 'pendingAdministrator',
+  policyHash = 'policyHash',
+  policyName = 'policyName',
   root = 'root',
   rootChanges = 'rootChanges',
   salt = 'salt',
@@ -27682,6 +29043,7 @@ export enum SubgraphRoleProviderKind {
   ERC1155 = 'ERC1155',
   ERC4626_ASSETS = 'ERC4626_ASSETS',
   KYC = 'KYC',
+  KYC_POLICY = 'KYC_POLICY',
   MERKLE = 'MERKLE',
   UNKNOWN = 'UNKNOWN'
 }
@@ -27801,6 +29163,7 @@ export enum SubgraphRoleProviderMember_OrderBy {
   provider = 'provider',
   provider__address = 'provider__address',
   provider__administrator = 'provider__administrator',
+  provider__attachmentEnabled = 'provider__attachmentEnabled',
   provider__deployedAtBlock = 'provider__deployedAtBlock',
   provider__deployedAtLogIndex = 'provider__deployedAtLogIndex',
   provider__deployedAtTimestamp = 'provider__deployedAtTimestamp',
@@ -27811,6 +29174,8 @@ export enum SubgraphRoleProviderMember_OrderBy {
   provider__minAssets = 'provider__minAssets',
   provider__minBalance = 'provider__minBalance',
   provider__pendingAdministrator = 'provider__pendingAdministrator',
+  provider__policyHash = 'provider__policyHash',
+  provider__policyName = 'provider__policyName',
   provider__root = 'provider__root',
   provider__salt = 'provider__salt',
   provider__skipInterfaceCheck = 'provider__skipInterfaceCheck',
@@ -27971,6 +29336,7 @@ export enum SubgraphRoleProviderMembershipChange_OrderBy {
   provider = 'provider',
   provider__address = 'provider__address',
   provider__administrator = 'provider__administrator',
+  provider__attachmentEnabled = 'provider__attachmentEnabled',
   provider__deployedAtBlock = 'provider__deployedAtBlock',
   provider__deployedAtLogIndex = 'provider__deployedAtLogIndex',
   provider__deployedAtTimestamp = 'provider__deployedAtTimestamp',
@@ -27981,6 +29347,8 @@ export enum SubgraphRoleProviderMembershipChange_OrderBy {
   provider__minAssets = 'provider__minAssets',
   provider__minBalance = 'provider__minBalance',
   provider__pendingAdministrator = 'provider__pendingAdministrator',
+  provider__policyHash = 'provider__policyHash',
+  provider__policyName = 'provider__policyName',
   provider__root = 'provider__root',
   provider__salt = 'provider__salt',
   provider__skipInterfaceCheck = 'provider__skipInterfaceCheck',
@@ -28306,6 +29674,7 @@ export enum SubgraphRoleProviderRootChange_OrderBy {
   provider = 'provider',
   provider__address = 'provider__address',
   provider__administrator = 'provider__administrator',
+  provider__attachmentEnabled = 'provider__attachmentEnabled',
   provider__deployedAtBlock = 'provider__deployedAtBlock',
   provider__deployedAtLogIndex = 'provider__deployedAtLogIndex',
   provider__deployedAtTimestamp = 'provider__deployedAtTimestamp',
@@ -28316,6 +29685,8 @@ export enum SubgraphRoleProviderRootChange_OrderBy {
   provider__minAssets = 'provider__minAssets',
   provider__minBalance = 'provider__minBalance',
   provider__pendingAdministrator = 'provider__pendingAdministrator',
+  provider__policyHash = 'provider__policyHash',
+  provider__policyName = 'provider__policyName',
   provider__root = 'provider__root',
   provider__salt = 'provider__salt',
   provider__skipInterfaceCheck = 'provider__skipInterfaceCheck',
@@ -28751,6 +30122,7 @@ export enum SubgraphRoleProvider_OrderBy {
   providerInstance = 'providerInstance',
   providerInstance__address = 'providerInstance__address',
   providerInstance__administrator = 'providerInstance__administrator',
+  providerInstance__attachmentEnabled = 'providerInstance__attachmentEnabled',
   providerInstance__deployedAtBlock = 'providerInstance__deployedAtBlock',
   providerInstance__deployedAtLogIndex = 'providerInstance__deployedAtLogIndex',
   providerInstance__deployedAtTimestamp = 'providerInstance__deployedAtTimestamp',
@@ -28761,6 +30133,8 @@ export enum SubgraphRoleProvider_OrderBy {
   providerInstance__minAssets = 'providerInstance__minAssets',
   providerInstance__minBalance = 'providerInstance__minBalance',
   providerInstance__pendingAdministrator = 'providerInstance__pendingAdministrator',
+  providerInstance__policyHash = 'providerInstance__policyHash',
+  providerInstance__policyName = 'providerInstance__policyName',
   providerInstance__root = 'providerInstance__root',
   providerInstance__salt = 'providerInstance__salt',
   providerInstance__skipInterfaceCheck = 'providerInstance__skipInterfaceCheck',
@@ -36907,13 +38281,13 @@ export type SubgraphTokenDataFragment = { __typename: 'Token', id: string, addre
 
 export type SubgraphRoleProviderDataFragment = { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } };
 
-export type SubgraphLenderHooksAccessDataFragment = { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null };
+export type SubgraphLenderHooksAccessDataFragment = { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null };
 
-export type SubgraphAccountDataForLenderViewFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null };
+export type SubgraphAccountDataForLenderViewFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null };
 
-export type SubgraphAccountDataForLenderListViewFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null };
+export type SubgraphAccountDataForLenderListViewFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null };
 
-export type SubgraphBasicLenderDataFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, addedTimestamp: number, role: SubgraphLenderStatus, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean, addedTimestamp: number } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null };
+export type SubgraphBasicLenderDataFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, addedTimestamp: number, role: SubgraphLenderStatus, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean, addedTimestamp: number } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null };
 
 export type SubgraphLenderPropertiesFragment = { __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null };
 
@@ -37007,7 +38381,7 @@ export type SubgraphRoleProviderAttachmentDataFragment = { __typename: 'RoleProv
 
 export type SubgraphRoleProviderMemberDataFragment = { __typename: 'RoleProviderMember', id: string, account: string, isMember: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string };
 
-export type SubgraphRoleProviderInstanceDataFragment = { __typename: 'RoleProviderInstance', id: string, address: string, kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null, deployer?: string | null, salt?: string | null, root?: string | null, token?: string | null, vault?: string | null, minBalance?: string | null, minAssets?: string | null, tokenId?: string | null, skipInterfaceCheck?: boolean | null, deployedAtBlock?: string | null, deployedAtTimestamp?: string | null, deployedAtTransaction?: string | null, deployedAtLogIndex?: string | null, deploymentFactory?: { __typename: 'RoleProviderFactory', address: string, kind: SubgraphRoleProviderKind, label: string, generation: string, configuredStartBlock: string, indexed: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean } | null };
+export type SubgraphRoleProviderInstanceDataFragment = { __typename: 'RoleProviderInstance', id: string, address: string, kind: SubgraphRoleProviderKind, policyName?: string | null, policyHash?: string | null, attachmentEnabled?: boolean | null, administrator?: string | null, pendingAdministrator?: string | null, deployer?: string | null, salt?: string | null, root?: string | null, token?: string | null, vault?: string | null, minBalance?: string | null, minAssets?: string | null, tokenId?: string | null, skipInterfaceCheck?: boolean | null, deployedAtBlock?: string | null, deployedAtTimestamp?: string | null, deployedAtTransaction?: string | null, deployedAtLogIndex?: string | null, deploymentFactory?: { __typename: 'RoleProviderFactory', address: string, kind: SubgraphRoleProviderKind, label: string, generation: string, configuredStartBlock: string, indexed: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean } | null };
 
 export type SubgraphHookAdministratorChangeDataFragment = { __typename: 'HookAdministratorChange', id: string, kind: SubgraphAdministratorChangeKind, administrator?: string | null, previousAdministrator?: string | null, newAdministrator?: string | null, previousPendingAdministrator?: string | null, pendingAdministrator?: string | null, cancelledPendingAdministrator?: string | null, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string, hooks: { __typename: 'HooksInstance', address: string } };
 
@@ -37111,7 +38485,7 @@ export type SubgraphGetLenderAccountForMarketQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetLenderAccountForMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }> } | null };
+export type SubgraphGetLenderAccountForMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }> } | null };
 
 export type SubgraphGetIndexedLenderAccountSummaryForMarketQueryVariables = Exact<{
   market: Scalars['ID']['input'];
@@ -37119,7 +38493,7 @@ export type SubgraphGetIndexedLenderAccountSummaryForMarketQueryVariables = Exac
 }>;
 
 
-export type SubgraphGetIndexedLenderAccountSummaryForMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }> } | null };
+export type SubgraphGetIndexedLenderAccountSummaryForMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }> } | null };
 
 export type SubgraphGetLenderAccountWithMarketQueryVariables = Exact<{
   market: Scalars['ID']['input'];
@@ -37139,7 +38513,7 @@ export type SubgraphGetLenderAccountWithMarketQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetLenderAccountWithMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null } | null };
+export type SubgraphGetLenderAccountWithMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null } | null };
 
 export type SubgraphGetBasicBorrowerDataQueryVariables = Exact<{
   borrower: Scalars['Bytes']['input'];
@@ -37170,7 +38544,7 @@ export type SubgraphGetAllMarketsForLenderViewQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetAllMarketsForLenderViewQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, latestDeposit: Array<{ __typename: 'Deposit', blockTimestamp: number }>, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string }> } }> };
+export type SubgraphGetAllMarketsForLenderViewQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, latestDeposit: Array<{ __typename: 'Deposit', blockTimestamp: number }>, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string }> } }> };
 
 export type SubgraphGetAllMarketsForLenderListViewQueryVariables = Exact<{
   lender?: InputMaybe<Scalars['Bytes']['input']>;
@@ -37182,7 +38556,7 @@ export type SubgraphGetAllMarketsForLenderListViewQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetAllMarketsForLenderListViewQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, latestDeposit: Array<{ __typename: 'Deposit', blockTimestamp: number }>, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null } } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string }> } }> };
+export type SubgraphGetAllMarketsForLenderListViewQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, latestDeposit: Array<{ __typename: 'Deposit', blockTimestamp: number }>, lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null } } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string }> } }> };
 
 export type SubgraphGetAccountsWhereLenderAuthorizedOrActiveQueryVariables = Exact<{
   lender: Scalars['Bytes']['input'];
@@ -37202,7 +38576,7 @@ export type SubgraphGetAccountsWhereLenderAuthorizedOrActiveQueryVariables = Exa
 }>;
 
 
-export type SubgraphGetAccountsWhereLenderAuthorizedOrActiveQuery = { __typename: 'Query', lenderAccounts: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, market: { __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }> } }> };
+export type SubgraphGetAccountsWhereLenderAuthorizedOrActiveQuery = { __typename: 'Query', lenderAccounts: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, market: { __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, deposits: Array<{ __typename: 'Deposit', id: string, eventIndex: number, assetAmount: string, scaledAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string, account: { __typename: 'LenderAccount', address: string } }>, snapshot?: { __typename: 'LenderAccountSnapshot', source: SubgraphSnapshotSource, scaledBalance: string, principalBasis: string, role: SubgraphLenderStatus, totalDeposited: string, lastScaleFactor: string, lastUpdatedTimestamp: number, lastUpdatedBlockNumber: number, totalInterestEarned: string, numPendingWithdrawalBatches: number, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string } | null }>, controllerAuthorizations: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, controller: { __typename: 'Controller', markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, borrowRecords: Array<{ __typename: 'Borrow', eventIndex: number, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, repaymentRecords: Array<{ __typename: 'DebtRepaid', eventIndex: number, from: string, assetAmount: string, blockNumber: number, blockTimestamp: number, transactionHash: string }>, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }> } }> };
 
 export type SubgraphGetLenderWithdrawalsForMarketQueryVariables = Exact<{
   market: Scalars['ID']['input'];
@@ -37336,7 +38710,7 @@ export type SubgraphGetRoleProviderAuthorityQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetRoleProviderAuthorityQuery = { __typename: 'Query', roleProviderInstance?: { __typename: 'RoleProviderInstance', id: string, address: string, kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null, deployer?: string | null, salt?: string | null, root?: string | null, token?: string | null, vault?: string | null, minBalance?: string | null, minAssets?: string | null, tokenId?: string | null, skipInterfaceCheck?: boolean | null, deployedAtBlock?: string | null, deployedAtTimestamp?: string | null, deployedAtTransaction?: string | null, deployedAtLogIndex?: string | null, attachments: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, hooks: { __typename: 'HooksInstance', address: string, administrator: string, pendingAdministrator?: string | null } }>, members: Array<{ __typename: 'RoleProviderMember', id: string, account: string, isMember: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string }>, rootChanges: Array<{ __typename: 'RoleProviderRootChange', id: string, administrator: string, previousRoot: string, newRoot: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string, provider: { __typename: 'RoleProviderInstance', address: string } }>, deploymentFactory?: { __typename: 'RoleProviderFactory', address: string, kind: SubgraphRoleProviderKind, label: string, generation: string, configuredStartBlock: string, indexed: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean } | null } | null };
+export type SubgraphGetRoleProviderAuthorityQuery = { __typename: 'Query', roleProviderInstance?: { __typename: 'RoleProviderInstance', id: string, address: string, kind: SubgraphRoleProviderKind, policyName?: string | null, policyHash?: string | null, attachmentEnabled?: boolean | null, administrator?: string | null, pendingAdministrator?: string | null, deployer?: string | null, salt?: string | null, root?: string | null, token?: string | null, vault?: string | null, minBalance?: string | null, minAssets?: string | null, tokenId?: string | null, skipInterfaceCheck?: boolean | null, deployedAtBlock?: string | null, deployedAtTimestamp?: string | null, deployedAtTransaction?: string | null, deployedAtLogIndex?: string | null, attachments: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, hooks: { __typename: 'HooksInstance', address: string, administrator: string, pendingAdministrator?: string | null } }>, members: Array<{ __typename: 'RoleProviderMember', id: string, account: string, isMember: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string }>, rootChanges: Array<{ __typename: 'RoleProviderRootChange', id: string, administrator: string, previousRoot: string, newRoot: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string, provider: { __typename: 'RoleProviderInstance', address: string } }>, deploymentFactory?: { __typename: 'RoleProviderFactory', address: string, kind: SubgraphRoleProviderKind, label: string, generation: string, configuredStartBlock: string, indexed: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean } | null } | null };
 
 export type SubgraphGetActiveRoleProviderMembersQueryVariables = Exact<{
   providers: Array<Scalars['String']['input']> | Scalars['String']['input'];
@@ -37575,7 +38949,7 @@ export type SubgraphGetAllAuthorizedLendersQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetAllAuthorizedLendersQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, name: string, controller?: { __typename: 'Controller', authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, changes: Array<{ __typename: 'LenderAuthorizationChange', blockTimestamp: number }> }> } | null, hooks?: { __typename: 'HooksInstance', lenders: Array<{ __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null }> };
+export type SubgraphGetAllAuthorizedLendersQuery = { __typename: 'Query', markets: Array<{ __typename: 'Market', id: string, name: string, controller?: { __typename: 'Controller', authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, changes: Array<{ __typename: 'LenderAuthorizationChange', blockTimestamp: number }> }> } | null, hooks?: { __typename: 'HooksInstance', lenders: Array<{ __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null }> };
 
 export type SubgraphGetV1AuthorizedLendersQueryVariables = Exact<{
   borrower: Scalars['Bytes']['input'];
@@ -37590,11 +38964,11 @@ export type SubgraphGetV1AuthorizedLendersQuery = { __typename: 'Query', control
 
 export type SubgraphV1LenderWithActiveMarketsFragment = { __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> };
 
-export type SubgraphV2LenderWithActiveMarketsFragment = { __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null };
+export type SubgraphV2LenderWithActiveMarketsFragment = { __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null };
 
 export type SubgraphControllerAuthorizedLendersWithActiveMarketsFragment = { __typename: 'Controller', authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> }> };
 
-export type SubgraphHooksInstanceLendersWithActiveMarketsFragment = { __typename: 'HooksInstance', lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> };
+export type SubgraphHooksInstanceLendersWithActiveMarketsFragment = { __typename: 'HooksInstance', lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> };
 
 export type SubgraphGetLendersByHooksInstanceOrControllerQueryVariables = Exact<{
   contractAddress: Scalars['ID']['input'];
@@ -37610,7 +38984,7 @@ export type SubgraphGetLendersByHooksInstanceOrControllerQueryVariables = Exact<
 }>;
 
 
-export type SubgraphGetLendersByHooksInstanceOrControllerQuery = { __typename: 'Query', hooksInstance?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }>, lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null, controller?: { __typename: 'Controller', authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> }> } | null };
+export type SubgraphGetLendersByHooksInstanceOrControllerQuery = { __typename: 'Query', hooksInstance?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }>, lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null, controller?: { __typename: 'Controller', authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> }> } | null };
 
 export type SubgraphGetMarketsAndLendersByHooksInstanceOrControllerQueryVariables = Exact<{
   contractAddress: Scalars['ID']['input'];
@@ -37630,7 +39004,7 @@ export type SubgraphGetMarketsAndLendersByHooksInstanceOrControllerQueryVariable
 }>;
 
 
-export type SubgraphGetMarketsAndLendersByHooksInstanceOrControllerQuery = { __typename: 'Query', hooksInstance?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }>, lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null, controller?: { __typename: 'Controller', id: string, borrower: string, numMarkets: number, isRegistered: boolean, markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerFactory: { __typename: 'ControllerFactory', id: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, constraints: { __typename: 'ParameterConstraints', minimumDelinquencyGracePeriod: number, maximumDelinquencyGracePeriod: number, minimumReserveRatioBips: number, maximumReserveRatioBips: number, minimumDelinquencyFeeBips: number, maximumDelinquencyFeeBips: number, minimumWithdrawalBatchDuration: number, maximumWithdrawalBatchDuration: number, minimumAnnualInterestBips: number, maximumAnnualInterestBips: number }, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null }, archController: { __typename: 'ArchController', id: string }, authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> }> } | null };
+export type SubgraphGetMarketsAndLendersByHooksInstanceOrControllerQuery = { __typename: 'Query', hooksInstance?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }>, lenders: Array<{ __typename: 'LenderHooksAccess', addedTimestamp: number, id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null, market: { __typename: 'Market', id: string, name: string } }>, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null }> } | null, controller?: { __typename: 'Controller', id: string, borrower: string, numMarkets: number, isRegistered: boolean, markets: Array<{ __typename: 'Market', id: string, address: string, version: SubgraphMarketVersion, marketKind: SubgraphMarketKind, originKind: SubgraphMarketOriginKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, isRegistered: boolean, isClosed: boolean, borrower: string, borrowerPrincipal: string, pendingBorrower?: string | null, pendingBorrowerPrincipal?: string | null, borrowerIdentityRegistryAddress?: string | null, sentinel: string, feeRecipient: string, name: string, symbol: string, decimals: number, protocolFeeBips: number, delinquencyGracePeriod: number, delinquencyFeeBips: number, withdrawalBatchDuration: number, numCollateralContracts: number, maxTotalSupply: string, totalAssets: string, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, totalBorrowed: string, totalRepaid: string, totalBaseInterestAccrued: string, totalDelinquencyFeesAccrued: string, totalProtocolFeesAccrued: string, totalDeposited: string, eventIndex: number, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null, archController: { __typename: 'ArchController', id: string }, hooksFactory?: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } } | null, controller?: { __typename: 'Controller', id: string } | null, _asset: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean }, hooksConfig?: { __typename: 'HooksConfig', id: string, useOnDeposit: boolean, useOnQueueWithdrawal: boolean, useOnExecuteWithdrawal: boolean, useOnTransfer: boolean, useOnBorrow: boolean, useOnRepay: boolean, useOnCloseMarket: boolean, useOnNukeFromOrbit: boolean, useOnSetMaxTotalSupply: boolean, useOnSetAnnualInterestAndReserveRatioBips: boolean, useOnSetProtocolFeeBips: boolean, depositRequiresAccess: boolean, transferRequiresAccess: boolean, transfersDisabled: boolean, minimumDeposit?: string | null, allowForceBuyBacks: boolean, queueWithdrawalRequiresAccess: boolean, fixedTermEndTime: number, allowClosureBeforeTerm: boolean, allowTermReduction: boolean, firstWithdrawalWindowStart: number, periodDuration: number, withdrawalWindowDuration: number, periodicTermClosed: boolean, pendingAprChangeAnnualInterestBips: number, pendingAprChangeProposalTimestamp: number, pendingAprChangeResponseWindowStart: number, pendingAprChangeResponseWindowEnd: number } | null, hooks?: { __typename: 'HooksInstance', id: string, address: string, borrower: string, administrator: string, pendingAdministrator?: string | null, name: string, kind: SubgraphHooksKind, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, numMarkets: number, eventIndex: number, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, templateRegistration: { __typename: 'HooksTemplateRegistration', id: string, templateAddress: string, name: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, isEnabled: boolean, createdAtBlock: string, createdAtTimestamp: string, createdAtTransaction: string, createdAtLogIndex: string, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, initCodeHash?: string | null, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null, hooksTemplate: { __typename: 'HooksTemplate', id: string, address: string, kind: SubgraphHooksKind, version: string, abiFamily: string }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, initCodeHashRecord?: { __typename: 'HooksTemplateInitCodeHashRecord', initCodeHash: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null }, hooksFactory: { __typename: 'HooksFactory', id: string, address: string, label: string, sentinel: string, marketKind: SubgraphMarketKind, generation: string, abiFamily: string, eventGeneration: SubgraphEventGeneration, hookedMarketAbi: SubgraphHookedMarketAbi, configuredStartBlock: string, indexed: boolean, deploymentTarget: boolean, lifecycle: SubgraphFactoryLifecycle, configured: boolean, isRegistered: boolean, registrationUpdatedAtBlock?: string | null, registrationUpdatedAtTimestamp?: string | null, archController: { __typename: 'ArchController', id: string } }, providers: Array<{ __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } }> } | null, deployedEvent: { __typename: 'MarketDeployed', blockNumber: number, blockTimestamp: number, transactionHash: string }, snapshot?: { __typename: 'MarketSnapshot', source: SubgraphSnapshotSource, isClosed: boolean, maxTotalSupply: string, totalAssets: string, protocolFeeBips: number, pendingProtocolFees: string, normalizedUnclaimedWithdrawals: string, scaledTotalSupply: string, scaledPendingWithdrawals: string, pendingWithdrawalExpiry: string, isDelinquent: boolean, isIncurringPenalties: boolean, timeDelinquent: number, annualInterestBips: number, commitmentFeeBips?: string | null, reserveRatioBips: number, drawnAmount?: string | null, scaleFactor: string, lastInterestAccruedTimestamp: number, lastInterestAccruedBlockNumber: number, originalAnnualInterestBips: number, originalReserveRatioBips: number, temporaryReserveRatioExpiry: number, temporaryReserveRatioActive: boolean, updatedAtBlock: string, updatedAtTimestamp: string, updatedAtTransaction: string, updatedAtLogIndex: string, repaymentDate?: string | null, repaymentPeriod?: string | null, repaymentDeadline?: string | null, closedAt?: string | null, repaymentActivatedAt?: string | null, defaultedAt?: string | null, withdrawalRemainder?: string | null } | null }>, controllerFactory: { __typename: 'ControllerFactory', id: string, feeRecipient: string, protocolFeeBips: number, originationFeeAmount: string, constraints: { __typename: 'ParameterConstraints', minimumDelinquencyGracePeriod: number, maximumDelinquencyGracePeriod: number, minimumReserveRatioBips: number, maximumReserveRatioBips: number, minimumDelinquencyFeeBips: number, maximumDelinquencyFeeBips: number, minimumWithdrawalBatchDuration: number, maximumWithdrawalBatchDuration: number, minimumAnnualInterestBips: number, maximumAnnualInterestBips: number }, originationFeeAsset?: { __typename: 'Token', id: string, address: string, name: string, symbol: string, decimals: number, isMock: boolean } | null }, archController: { __typename: 'ArchController', id: string }, authorizedLenders: Array<{ __typename: 'LenderAuthorization', lender: string, authorized: boolean, addedTimestamp: number, marketAccounts: Array<{ __typename: 'LenderAccount', role: SubgraphLenderStatus, market: { __typename: 'Market', id: string, name: string } }> }> } | null };
 
 export type SubgraphGetActiveLendersByMarketQueryVariables = Exact<{
   market: Scalars['ID']['input'];
@@ -37642,7 +39016,7 @@ export type SubgraphGetActiveLendersByMarketQueryVariables = Exact<{
 }>;
 
 
-export type SubgraphGetActiveLendersByMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, addedTimestamp: number, role: SubgraphLenderStatus, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean, addedTimestamp: number } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null }> } | null };
+export type SubgraphGetActiveLendersByMarketQuery = { __typename: 'Query', market?: { __typename: 'Market', lenders: Array<{ __typename: 'LenderAccount', id: string, address: string, scaledBalance: string, addedTimestamp: number, role: SubgraphLenderStatus, controllerAuthorization?: { __typename: 'LenderAuthorization', authorized: boolean, addedTimestamp: number } | null, hooksAccess?: { __typename: 'LenderHooksAccess', id: string, lender: string, isBlockedFromDeposits: boolean, canRefresh: boolean, lastApprovalTimestamp: number, addedTimestamp: number, credentialHooks: { __typename: 'HooksInstance', hooksTemplate: { __typename: 'HooksTemplate', invalidatesDetachedCredentials?: boolean | null } }, lastGrant?: { __typename: 'AccountAccessGranted', eventIndex: number } | null, lastProvider?: { __typename: 'RoleProvider', id: string, providerAddress: string, timeToLive: string, isPullProvider: boolean, pullProviderIndex: number, isPushProvider: boolean, pushProviderIndex: number, isApproved: boolean, removedEvent?: { __typename: 'RoleProviderRemoved', eventIndex: number } | null, providerInstance: { __typename: 'RoleProviderInstance', kind: SubgraphRoleProviderKind, administrator?: string | null, pendingAdministrator?: string | null } } | null } | null, knownLenderStatus?: { __typename: 'KnownLenderStatus', id: string } | null }> } | null };
 
 export type SubgraphGetAuthorizedLendersByBorrowerQueryVariables = Exact<{
   filter: SubgraphController_Filter;
@@ -37978,6 +39352,44 @@ export type SubgraphGetMarketRepaymentHistoryQueryVariables = Exact<{
 
 export type SubgraphGetMarketRepaymentHistoryQuery = { __typename: 'Query', market?: { __typename: 'Market', id: string, repaymentTerms?: { __typename: 'MarketRepaymentTerms', repaymentDate: string, repaymentPeriod: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null, repaymentDateReached?: { __typename: 'MarketRepaymentDateReached', effectiveTimestamp: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null, defaultRecord?: { __typename: 'MarketDefaultRecorded', effectiveTimestamp: string, blockNumber: string, blockTimestamp: string, transactionHash: string, blockLogIndex: string } | null } | null, _meta?: { __typename: '_Meta_', block: { __typename: '_Block_', number: number } } | null };
 
+export type SubgraphGetKycPolicyCatalogQueryVariables = Exact<{
+  factory: Scalars['String']['input'];
+  first?: InputMaybe<Scalars['Int']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+
+export type SubgraphGetKycPolicyCatalogQuery = { __typename: 'Query', roleProviderInstances: Array<{ __typename: 'RoleProviderInstance', id: string, address: string, policyName?: string | null, policyHash?: string | null, attachmentEnabled?: boolean | null }> };
+
+export type SubgraphGetKycPolicyBanksQueryVariables = Exact<{
+  provider: Scalars['String']['input'];
+  first?: InputMaybe<Scalars['Int']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+
+export type SubgraphGetKycPolicyBanksQuery = { __typename: 'Query', kycbankPolicies: Array<{ __typename: 'KYCBankPolicy', bank: number, requiredMask: string, forbiddenMask: string }> };
+
+export type SubgraphGetKycAccountBankQueryVariables = Exact<{
+  account: Scalars['ID']['input'];
+  bank: Scalars['ID']['input'];
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+
+export type SubgraphGetKycAccountBankQuery = { __typename: 'Query', kycaccount?: { __typename: 'KYCAccount', account: string, registered: boolean } | null, kycflagBank?: { __typename: 'KYCFlagBank', bank: number, flags: string, expiringMask: string, lastKeeper?: string | null, lastSourceId?: number | null, expiries: Array<{ __typename: 'KYCBitExpiry', bit: number, expiresAt: string }> } | null };
+
+export type SubgraphGetKycHooksEntitlementQueryVariables = Exact<{
+  borrower: Scalars['ID']['input'];
+  hooks: Scalars['ID']['input'];
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+
+export type SubgraphGetKycHooksEntitlementQuery = { __typename: 'Query', kycborrowerAllowance?: { __typename: 'KYCBorrowerAllowance', borrower: string, allowance: string, usedSlots: string } | null, kychooksAuthorization?: { __typename: 'KYCHooksAuthorization', hooksInstance: string, hooksFactory: string, approvedMarketCount: string, reclaimedMarketCount: string, authorized: boolean, borrower: { __typename: 'KYCBorrowerAllowance', borrower: string } } | null };
+
 export const LenderAccountSnapshotDataFragmentDoc = gql`
     fragment LenderAccountSnapshotData on LenderAccountSnapshot {
   source
@@ -38035,8 +39447,19 @@ export const LenderHooksAccessDataFragmentDoc = gql`
   id
   lender
   isBlockedFromDeposits
+  credentialHooks: hooks {
+    hooksTemplate {
+      invalidatesDetachedCredentials
+    }
+  }
+  lastGrant {
+    eventIndex
+  }
   lastProvider {
     ...RoleProviderData
+    removedEvent {
+      eventIndex
+    }
   }
   canRefresh
   lastApprovalTimestamp
@@ -39019,6 +40442,9 @@ export const RoleProviderInstanceDataFragmentDoc = gql`
   id
   address
   kind
+  policyName
+  policyHash
+  attachmentEnabled
   administrator
   pendingAdministrator
   deployer
@@ -41925,3 +43351,77 @@ export const GetMarketRepaymentHistoryDocument = gql`
 }
     `;
 export type GetMarketRepaymentHistoryQueryResult = Apollo.QueryResult<SubgraphGetMarketRepaymentHistoryQuery, SubgraphGetMarketRepaymentHistoryQueryVariables>;
+export const GetKycPolicyCatalogDocument = gql`
+    query getKycPolicyCatalog($factory: String!, $first: Int = 100, $skip: Int = 0, $block: Block_height) {
+  roleProviderInstances(
+    where: {deploymentFactory: $factory, kind: KYC_POLICY}
+    first: $first
+    skip: $skip
+    orderBy: id
+    block: $block
+  ) {
+    id
+    address
+    policyName
+    policyHash
+    attachmentEnabled
+  }
+}
+    `;
+export type GetKycPolicyCatalogQueryResult = Apollo.QueryResult<SubgraphGetKycPolicyCatalogQuery, SubgraphGetKycPolicyCatalogQueryVariables>;
+export const GetKycPolicyBanksDocument = gql`
+    query getKycPolicyBanks($provider: String!, $first: Int = 100, $skip: Int = 0, $block: Block_height) {
+  kycbankPolicies(
+    where: {provider: $provider}
+    first: $first
+    skip: $skip
+    orderBy: bank
+    block: $block
+  ) {
+    bank
+    requiredMask
+    forbiddenMask
+  }
+}
+    `;
+export type GetKycPolicyBanksQueryResult = Apollo.QueryResult<SubgraphGetKycPolicyBanksQuery, SubgraphGetKycPolicyBanksQueryVariables>;
+export const GetKycAccountBankDocument = gql`
+    query getKycAccountBank($account: ID!, $bank: ID!, $block: Block_height) {
+  kycaccount(id: $account, block: $block) {
+    account
+    registered
+  }
+  kycflagBank(id: $bank, block: $block) {
+    bank
+    flags
+    expiringMask
+    lastKeeper
+    lastSourceId
+    expiries(first: 256, orderBy: bit) {
+      bit
+      expiresAt
+    }
+  }
+}
+    `;
+export type GetKycAccountBankQueryResult = Apollo.QueryResult<SubgraphGetKycAccountBankQuery, SubgraphGetKycAccountBankQueryVariables>;
+export const GetKycHooksEntitlementDocument = gql`
+    query getKycHooksEntitlement($borrower: ID!, $hooks: ID!, $block: Block_height) {
+  kycborrowerAllowance(id: $borrower, block: $block) {
+    borrower
+    allowance
+    usedSlots
+  }
+  kychooksAuthorization(id: $hooks, block: $block) {
+    hooksInstance
+    hooksFactory
+    borrower {
+      borrower
+    }
+    approvedMarketCount
+    reclaimedMarketCount
+    authorized
+  }
+}
+    `;
+export type GetKycHooksEntitlementQueryResult = Apollo.QueryResult<SubgraphGetKycHooksEntitlementQuery, SubgraphGetKycHooksEntitlementQueryVariables>;

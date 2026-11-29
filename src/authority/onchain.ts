@@ -56,7 +56,7 @@ export const isAccessListRoleProviderMember = (
     [account as Address]
   );
 
-/** return the wallet's current KYC enrollment time in Unix seconds, or `0n` if unlisted. */
+/** return the wallet's v1 KYC pilot enrollment time in Unix seconds, or `0n` if unlisted. */
 export const getKycEnrollmentTimestamp = (
   provider: SignerOrProvider,
   roleProvider: string,

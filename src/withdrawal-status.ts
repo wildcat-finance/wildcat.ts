@@ -33,6 +33,9 @@ type WithdrawalBatchDataWithLenderStatusOutput =
   | WithdrawalBatchDataWithLenderStatusStructOutput
   | WithdrawalBatchDataWithLenderStatusV2_5StructOutput;
 
+const lenderShare = (amount: TokenAmount, scaledAmount: bigint, scaledBatch: bigint): TokenAmount =>
+  scaledBatch === 0n ? amount.token.getAmount(0n) : amount.mulDiv(scaledAmount, scaledBatch);
+
 const isLenderWithdrawalCompleted = (
   batch: WithdrawalBatch,
   scaledAmount: bigint,
@@ -41,9 +44,9 @@ const isLenderWithdrawalCompleted = (
   if (batch.effectiveStatus !== BatchStatus.Complete || batch.scaledTotalAmount === 0n) {
     return false;
   }
-  return batch.normalizedAmountPaid
-    .mulDiv(scaledAmount, batch.scaledTotalAmount)
-    .eq(normalizedAmountWithdrawn);
+  return lenderShare(batch.normalizedAmountPaid, scaledAmount, batch.scaledTotalAmount).lte(
+    normalizedAmountWithdrawn
+  );
 };
 
 export class LenderWithdrawalStatus {
@@ -64,9 +67,12 @@ export class LenderWithdrawalStatus {
   }
 
   get availableWithdrawalAmount(): TokenAmount {
-    return this.batch.normalizedAmountPaid
-      .mulDiv(this.scaledAmount, this.batch.scaledTotalAmount)
-      .sub(this.normalizedAmountWithdrawn);
+    // a reopened legacy batch can round the paid share below an earlier execution.
+    return lenderShare(
+      this.batch.normalizedAmountPaid,
+      this.scaledAmount,
+      this.batch.scaledTotalAmount
+    ).satsub(this.normalizedAmountWithdrawn);
   }
 
   get chainId(): SupportedChainId {
@@ -124,7 +130,11 @@ export class LenderWithdrawalStatus {
   }
 
   get normalizedUnpaidAmount(): TokenAmount {
-    return this.batch.normalizedAmountOwed.mulDiv(this.scaledAmount, this.batch.scaledTotalAmount);
+    return lenderShare(
+      this.batch.normalizedAmountOwed,
+      this.scaledAmount,
+      this.batch.scaledTotalAmount
+    );
   }
 
   static fromSubgraphLenderWithdrawalStatus(
@@ -140,9 +150,11 @@ export class LenderWithdrawalStatus {
     const normalizedAmountWithdrawn = market.underlyingToken.getAmount(
       status.normalizedAmountWithdrawn
     );
-    const normalizedAmountOwed = batch.normalizedTotalAmount
-      .mulDiv(scaledAmount, batch.scaledTotalAmount)
-      .sub(normalizedAmountWithdrawn);
+    const normalizedAmountOwed = lenderShare(
+      batch.normalizedTotalAmount,
+      scaledAmount,
+      batch.scaledTotalAmount
+    ).satsub(normalizedAmountWithdrawn);
 
     return new LenderWithdrawalStatus(
       batch,

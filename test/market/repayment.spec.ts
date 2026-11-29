@@ -7,6 +7,7 @@ import {
   QueueWithdrawalStatus,
   RecoverUnderlyingStatus,
   SupportedChainId,
+  getHooksFactoryAddress,
   DeployMarketStatus,
   getRepaymentTermsStatus,
   getHooksFactoryDeploymentAbi,
@@ -39,6 +40,26 @@ describe("V2.5.5 repayment accounting", () => {
     market.isClosed = true;
     expect(market.hasRecordedDefault).to.equal(true);
     expect(market.isInRepayment).to.equal(false);
+  });
+
+  it("reports sub-share capacity in underlying units across Sepolia factory generations", () => {
+    const chainId = SupportedChainId.Sepolia;
+    for (const kind of ["standard", "revolving"] as const) {
+      const market = makeMarket({
+        chainId,
+        hooksFactory: getHooksFactoryAddress(chainId, kind),
+        scaleFactor: 2n * RAY
+      });
+      market.totalSupply = market.marketToken.getAmount(10n);
+      market.maxTotalSupply = market.marketToken.getAmount(11n);
+      expect(market.maximumDeposit.raw).to.equal(0n);
+      market.maxTotalSupply = market.marketToken.getAmount(12n);
+      expect(market.maximumDeposit.raw).to.equal(2n);
+      expect(market.maximumDeposit.token).to.equal(market.underlyingToken);
+      market.hooksFactory = "0xE967A79399C3C4dE66F0d66B3B2656e1C63C8B47";
+      market.maxTotalSupply = market.marketToken.getAmount(11n);
+      expect(market.maximumDeposit.raw).to.equal(1n);
+    }
   });
 
   it("includes aggregate carry above one ray in debt without inflating ERC20 supply", () => {

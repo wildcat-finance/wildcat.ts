@@ -22,8 +22,9 @@
 
 The most likely scenario for working in this repo is while also working on app side. Theres a section below specifically on _how_ to manage this as a local dependency.
 
-On Sepolia, 3.2.18-beta uses the v2.5.9 contracts, shared KYC provider, and
-v2.5.16 subgraph. [Release notes](docs/releases/3.2.18-beta.md)
+On Sepolia, 3.2.19-beta uses the v2.5.10 markets, KYC registry and policy
+factory, and v2.5.17 subgraph. [Release notes](docs/releases/3.2.19-beta.md)
+The [3.2.18-beta notes](docs/releases/3.2.18-beta.md) describe the earlier shared KYC provider.
 The [3.2.16-beta release notes](docs/releases/3.2.16-beta.md) cover zero-penalty-APR
 legacy default validation. The [3.2.15-beta release notes](docs/releases/3.2.15-beta.md) cover the shared
 default-status API, including legacy history reconstruction. The
@@ -36,7 +37,7 @@ repayment lifecycle, live liquidity, withdrawal carry, and app migration.
 
 SDK 3.2.9 and later use Wildcat's public data gateway by default. RPC endpoints
 identify the chain. Subgraph endpoints also specify the release. This beta uses
-`/sepolia/v2.5.16`. The gateway switches between indexers if one fails.
+`/sepolia/v2.5.17`. The gateway switches between indexers if one fails.
 Public requests need no credentials and count toward the gateway's quotas.
 
 For viem or wagmi, use `createRpcTransport`. For subgraph reads, use
@@ -90,7 +91,7 @@ const appTransport = createRpcTransport(chainId, {
   endpoint: `/api/gateway/rpc/${chainId}`
 });
 const appSubgraph = getSubgraphClient(chainId, {
-  endpoint: "/api/gateway/graph/sepolia/v2.5.16"
+  endpoint: "/api/gateway/graph/sepolia/v2.5.17"
 });
 ```
 

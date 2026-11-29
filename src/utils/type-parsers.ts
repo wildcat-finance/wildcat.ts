@@ -292,8 +292,18 @@ export const parseSubgraphLenderHooksAccess = ({
   canRefresh,
   isBlockedFromDeposits,
   lastApprovalTimestamp,
-  lastProvider
+  lastProvider,
+  credentialHooks,
+  lastGrant
 }: SubgraphLenderHooksAccessDataFragment): HooksCredential => {
+  const removal = lastProvider?.removedEvent;
+  if (
+    removal &&
+    credentialHooks.hooksTemplate.invalidatesDetachedCredentials &&
+    (!lastGrant || lastGrant.eventIndex <= removal.eventIndex)
+  ) {
+    return { isBlockedFromDeposits, canRefresh: false, lastApprovalTimestamp: 0 };
+  }
   return {
     canRefresh,
     isBlockedFromDeposits,

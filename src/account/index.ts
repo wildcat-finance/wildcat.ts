@@ -1245,7 +1245,11 @@ export class MarketAccount {
         canRefresh: info.canRefresh,
         isBlockedFromDeposits: info.isBlockedFromDeposits,
         lastApprovalTimestamp: toNumber(info.lastApprovalTimestamp),
-        lastProvider: roleProviderFromLensData(info.lastProvider, this.market.chainId)
+        lastProvider: roleProviderFromLensData(
+          info.lastProvider,
+          this.market.chainId,
+          this.market.roleProviders
+        )
       };
       this.isKnownLender = info.isKnownLender;
     }
@@ -1374,7 +1378,11 @@ export class MarketAccount {
         canRefresh: data.canRefresh,
         isBlockedFromDeposits: data.isBlockedFromDeposits,
         lastApprovalTimestamp: toNumber(data.lastApprovalTimestamp),
-        lastProvider: roleProviderFromLensData(data.lastProvider, market.chainId)
+        lastProvider: roleProviderFromLensData(
+          data.lastProvider,
+          market.chainId,
+          market.roleProviders
+        )
       },
       stateSource: "live"
     });

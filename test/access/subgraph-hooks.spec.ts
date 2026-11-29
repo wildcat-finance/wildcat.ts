@@ -334,40 +334,64 @@ describe("subgraph hooks helpers", () => {
     expect(result.hooksInstances).to.deep.equal([]);
   });
 
-  it("normalizes Graph BigInt TTLs in lender credential metadata", () => {
-    const hooksAccess: SubgraphLenderHooksAccessDataFragment = {
-      __typename: "LenderHooksAccess",
-      id: "lender-hooks-access",
-      lender: borrower,
-      isBlockedFromDeposits: false,
-      canRefresh: false,
-      lastApprovalTimestamp: 1_000,
-      addedTimestamp: 1_000,
-      lastProvider: {
-        __typename: "RoleProvider",
-        id: "borrower-role-provider",
-        providerAddress: borrower,
-        providerInstance: {
-          __typename: "RoleProviderInstance",
-          kind: SubgraphRoleProviderKind.UNKNOWN,
-          administrator: null,
-          pendingAdministrator: null
-        },
-        timeToLive: "4294967295",
-        isPullProvider: false,
-        pullProviderIndex: 2 ** 24 - 1,
-        isPushProvider: true,
-        pushProviderIndex: 0,
-        isApproved: true
-      }
-    };
+  const makeHooksAccess = (): SubgraphLenderHooksAccessDataFragment => ({
+    __typename: "LenderHooksAccess",
+    id: "lender-hooks-access",
+    credentialHooks: {
+      __typename: "HooksInstance",
+      hooksTemplate: { __typename: "HooksTemplate", invalidatesDetachedCredentials: true }
+    },
+    lender: borrower,
+    isBlockedFromDeposits: false,
+    canRefresh: false,
+    lastApprovalTimestamp: 1_000,
+    addedTimestamp: 1_000,
+    lastProvider: {
+      __typename: "RoleProvider",
+      id: "borrower-role-provider",
+      providerAddress: borrower,
+      providerInstance: {
+        __typename: "RoleProviderInstance",
+        kind: SubgraphRoleProviderKind.UNKNOWN,
+        administrator: null,
+        pendingAdministrator: null
+      },
+      timeToLive: "4294967295",
+      isPullProvider: false,
+      pullProviderIndex: 2 ** 24 - 1,
+      isPushProvider: true,
+      pushProviderIndex: 0,
+      isApproved: true
+    }
+  });
 
+  it("normalizes Graph BigInt TTLs in lender credential metadata", () => {
+    const hooksAccess = makeHooksAccess();
     const credential = parseSubgraphLenderHooksAccess(hooksAccess);
 
     expect(credential.lastProvider?.timeToLive).to.equal(4_294_967_295);
     expect(credential.lastApprovalTimestamp + (credential.lastProvider?.timeToLive ?? 0)).to.equal(
       4_294_968_295
     );
+  });
+
+  it("uses hooks event order to invalidate cached grants only on remediated templates", () => {
+    const access = makeHooksAccess();
+    access.lastProvider!.removedEvent = { __typename: "RoleProviderRemoved", eventIndex: 10 };
+    access.lastGrant = { __typename: "AccountAccessGranted", eventIndex: 9 };
+    access.isBlockedFromDeposits = true;
+    expect(parseSubgraphLenderHooksAccess(access)).to.deep.equal({
+      isBlockedFromDeposits: true,
+      canRefresh: false,
+      lastApprovalTimestamp: 0
+    });
+    access.lastGrant = null;
+    expect(parseSubgraphLenderHooksAccess(access).lastProvider).to.equal(undefined);
+    access.lastGrant = { __typename: "AccountAccessGranted", eventIndex: 11 };
+    expect(parseSubgraphLenderHooksAccess(access).lastApprovalTimestamp).to.equal(1000);
+    access.credentialHooks.hooksTemplate.invalidatesDetachedCredentials = false;
+    access.lastGrant.eventIndex = 9;
+    expect(parseSubgraphLenderHooksAccess(access).lastProvider?.isApproved).to.equal(true);
   });
 
   it("keeps registration state isolated for the same template on different factories", async () => {

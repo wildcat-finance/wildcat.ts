@@ -31,6 +31,7 @@ import { toNumber } from "../utils/bigint";
 import type { SignerOrProvider } from "../types";
 import { getViemPublicClientFromEthers } from "./ethers-viem";
 import { readViemContract } from "./viem-read";
+import { identifyKycPolicyProviders } from "./kyc-policies";
 import {
   assertMatchingAddress,
   assertReadIdentity,
@@ -260,7 +261,7 @@ export const getUnifiedMarketsDataV2 = (
 };
 
 /** Preserve the configured lens's hooks schema for markets predating identity getters. */
-const getLatestFullMarketDataV2 = async (
+const readLatestFullMarketDataV2 = async (
   chainId: SupportedChainId,
   provider: SignerOrProvider,
   market: string
@@ -294,6 +295,18 @@ const getLatestFullMarketDataV2 = async (
   }
 };
 
+const getLatestFullMarketDataV2 = async (
+  chainId: SupportedChainId,
+  provider: SignerOrProvider,
+  market: string
+) => {
+  const data = await readLatestFullMarketDataV2(chainId, provider, market);
+  await identifyKycPolicyProviders(chainId, provider, [
+    ("market" in data ? data.market : data).hooks
+  ]);
+  return data;
+};
+
 export const getFullMarketDataV2 = (
   chainId: SupportedChainId,
   provider: SignerOrProvider,
@@ -304,7 +317,7 @@ export const getFullMarketDataV2 = (
     : getV2MarketData(chainId, provider, market);
 };
 
-const getLatestFullMarketsDataV2 = async (
+const readLatestFullMarketsDataV2 = async (
   chainId: SupportedChainId,
   provider: SignerOrProvider,
   markets: string[]
@@ -319,7 +332,7 @@ const getLatestFullMarketsDataV2 = async (
       // Sequential recovery also avoids an unbounded burst of RPCs on the failure path.
       const results = [];
       for (const market of markets) {
-        results.push(await getLatestFullMarketDataV2(chainId, provider, market));
+        results.push(await readLatestFullMarketDataV2(chainId, provider, market));
       }
       return results;
     } catch (fallbackError) {
@@ -331,6 +344,20 @@ const getLatestFullMarketsDataV2 = async (
       );
     }
   }
+};
+
+const getLatestFullMarketsDataV2 = async (
+  chainId: SupportedChainId,
+  provider: SignerOrProvider,
+  markets: string[]
+) => {
+  const data = await readLatestFullMarketsDataV2(chainId, provider, markets);
+  await identifyKycPolicyProviders(
+    chainId,
+    provider,
+    data.map((entry) => ("market" in entry ? entry.market : entry).hooks)
+  );
+  return data;
 };
 
 /** Broad V2 reads without constructing objects that would discard indexed context. */
@@ -397,13 +424,13 @@ export const getV2HooksDataForBorrower = (
   );
 };
 
-export const getV2_5FactoryScopedHooksDataForBorrower = (
+export const getV2_5FactoryScopedHooksDataForBorrower = async (
   chainId: SupportedChainId,
   provider: SignerOrProvider,
   hooksFactory: string,
   borrower: string
 ): Promise<HooksDataForBorrowerV2_5StructOutput> => {
-  return readMarketLens<HooksDataForBorrowerV2_5StructOutput>(
+  const data = await readMarketLens<HooksDataForBorrowerV2_5StructOutput>(
     chainId,
     provider,
     "MarketLensV2_5",
@@ -411,6 +438,8 @@ export const getV2_5FactoryScopedHooksDataForBorrower = (
     "getHooksDataForBorrower",
     [hooksFactory as Address, borrower as Address]
   );
+  await identifyKycPolicyProviders(chainId, provider, data.hooksInstances);
+  return data;
 };
 
 export const getV2_5AggregatedHooksTemplatesForBorrowerWithFactory = (
@@ -428,13 +457,13 @@ export const getV2_5AggregatedHooksTemplatesForBorrowerWithFactory = (
   );
 };
 
-export const getV2_5FactoryScopedHooksInstancesForBorrower = (
+export const getV2_5FactoryScopedHooksInstancesForBorrower = async (
   chainId: SupportedChainId,
   provider: SignerOrProvider,
   hooksFactory: string,
   borrower: string
 ): Promise<HooksInstanceDataV2_5StructOutput[]> => {
-  return readMarketLens<HooksInstanceDataV2_5StructOutput[]>(
+  const data = await readMarketLens<HooksInstanceDataV2_5StructOutput[]>(
     chainId,
     provider,
     "MarketLensV2_5",
@@ -442,6 +471,8 @@ export const getV2_5FactoryScopedHooksInstancesForBorrower = (
     "getHooksInstancesForBorrower",
     [hooksFactory as Address, borrower as Address]
   );
+  await identifyKycPolicyProviders(chainId, provider, data);
+  return data;
 };
 
 export const getLegacyMarketLenderStatus = (

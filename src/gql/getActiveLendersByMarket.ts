@@ -155,7 +155,11 @@ export class BasicLenderData {
       canRefresh: data.canRefresh,
       isBlockedFromDeposits: data.isBlockedFromDeposits,
       lastApprovalTimestamp: toNumber(data.lastApprovalTimestamp),
-      lastProvider: roleProviderFromLensData(data.lastProvider, this.market.chainId)
+      lastProvider: roleProviderFromLensData(
+        data.lastProvider,
+        this.market.chainId,
+        this.market.roleProviders
+      )
     };
     this.stateSource = "live";
   }

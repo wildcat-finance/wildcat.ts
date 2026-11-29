@@ -15,10 +15,22 @@ export * from "./getLenderWithdrawalsForMarket";
 export * from "./getMarket";
 export * from "./getMarketEventPage";
 export {
+  GetKycPolicyCatalogDocument,
+  GetKycPolicyBanksDocument,
+  GetKycAccountBankDocument,
+  GetKycHooksEntitlementDocument,
   GetNukeProtectionFactoryApprovalDocument,
   GetMarketNukeProtectionDocument
 } from "./graphql";
 export type {
+  SubgraphGetKycPolicyCatalogQuery,
+  SubgraphGetKycPolicyCatalogQueryVariables,
+  SubgraphGetKycPolicyBanksQuery,
+  SubgraphGetKycPolicyBanksQueryVariables,
+  SubgraphGetKycAccountBankQuery,
+  SubgraphGetKycAccountBankQueryVariables,
+  SubgraphGetKycHooksEntitlementQuery,
+  SubgraphGetKycHooksEntitlementQueryVariables,
   SubgraphGetNukeProtectionFactoryApprovalQuery,
   SubgraphGetNukeProtectionFactoryApprovalQueryVariables,
   SubgraphGetMarketNukeProtectionQuery,

@@ -31,16 +31,11 @@ export const isCredentialValid = (
   currentTimestamp = Date.now() / 1000
 ): boolean => {
   const provider = credential?.lastProvider;
-  if (!provider) return false;
+  if (!credential || !provider?.isApproved) return false;
 
   // A live lens read has already resolved pull-provider access. Indexed canRefresh
   // values only describe historical refresh capability and may be stale.
-  if (
-    stateSource === "live" &&
-    credential.canRefresh &&
-    provider.isPullProvider &&
-    provider.isApproved
-  ) {
+  if (stateSource === "live" && credential.canRefresh && provider.isPullProvider) {
     return true;
   }
 
@@ -64,13 +59,22 @@ type LensRoleProvider = RoleProviderDataStructOutput | RoleProviderDataV2_5Struc
 
 export const roleProviderFromLensData = (
   provider: LensRoleProvider,
-  chainId?: SupportedChainId
+  chainId?: SupportedChainId,
+  knownProviders?: readonly RoleProvider[]
 ): RoleProvider => {
   const kycAddress = chainId === undefined ? undefined : Deployments[chainId]?.KYCRoleProvider;
+  const address = provider.providerAddress.toLowerCase();
+  const knownKind = knownProviders?.find(
+    (entry) => entry.providerAddress.toLowerCase() === address
+  )?.kind;
   const pullProviderIndex = toNumber(provider.pullProviderIndex);
   const pushProviderIndex = toNumber(provider.pushProviderIndex);
   const result: RoleProvider = {
-    kind: kycAddress?.toLowerCase() === provider.providerAddress.toLowerCase() ? "kyc" : "unknown",
+    kind: provider.isKycPolicy
+      ? "kyc-policy"
+      : kycAddress?.toLowerCase() === address
+      ? "kyc"
+      : knownKind ?? "unknown",
     providerAddress: provider.providerAddress,
     timeToLive: toNumber(provider.timeToLive),
     isPullProvider: pullProviderIndex !== NullProviderIndex,

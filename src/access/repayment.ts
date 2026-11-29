@@ -9,7 +9,10 @@ import type { Numeric } from "../lens-types";
 const closedMarketFreezeTemplates = new Set([
   "0xbd8824228872d594f7cf43b42fc00453308a3a89",
   "0x3c5669b37d7e25f14cb8c4d2203543948ad6b6c5",
-  "0x55b9dcbf87eb8c57dd840d7332d9f443966a3767"
+  "0x55b9dcbf87eb8c57dd840d7332d9f443966a3767",
+  "0x9a7cb17d6f8bb6c1782d1263d1c0b86d89c6a522",
+  "0x26fdf481aba0f563ae3186dbe676380c93c2193c",
+  "0xb3670e0386908e9431bea0d03bcd7a638410a11e"
 ]);
 
 const repaymentFreezeTemplates = new Set([

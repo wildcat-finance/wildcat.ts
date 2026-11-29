@@ -75,6 +75,7 @@ type RoleProviderAuthorityBase = {
 export type RoleProviderConfiguration =
   | { kind: "access-list" }
   | { kind: "kyc" }
+  | { kind: "kyc-policy"; policyName: string; policyHash: string; attachmentEnabled: boolean }
   | { kind: "merkle"; root: string }
   | { kind: "erc20"; token: string; minBalance: bigint }
   | { kind: "erc4626-assets"; vault: string; minAssets: bigint }

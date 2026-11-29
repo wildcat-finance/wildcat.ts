@@ -35,6 +35,8 @@ interface WildcatMarketV2_5 {
 
   function acceptBorrowerTransfer() external;
 
+  function acceptBorrowerTransferWithLimits(uint16 maxAnnualInterestBips, uint256 maxNetDebt, uint256 maxTotalDebts) external;
+
   function accruedProtocolFees() external view returns (uint256);
 
   function allowance(address, address) external view returns (uint256);
@@ -272,6 +274,8 @@ interface WildcatMarketV2_5 {
   error BorrowerIdentityNotFound();
 
   error BorrowerPrincipalNotRegistered();
+
+  error BorrowerTransferLimitsExceeded();
 
   error BorrowerTransferWhileSanctioned(address account);
 

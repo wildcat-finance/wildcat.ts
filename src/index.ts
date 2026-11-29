@@ -27,6 +27,7 @@ export * from "./withdrawal-status";
 export * from "./utils";
 export * from "./gql";
 export * from "./identity";
+export * from "./kyc";
 export * from "./indexed-pagination";
 export * from "./interest-only-withdrawal";
 export * from "./wrapper";

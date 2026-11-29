@@ -196,6 +196,20 @@ describe("v2.5 hook and role-provider authority normalization", () => {
       transactionHash: makeAddress(55)
     });
     expect(kyc).not.to.have.property("deploymentFactory");
+    const policy = {
+      ...base,
+      kind: SubgraphRoleProviderKind.KYC_POLICY,
+      policyName: "Verified",
+      policyHash: "0x" + "ab".repeat(32),
+      attachmentEnabled: false
+    };
+    expect(normalize(policy)).to.deep.include({
+      kind: "kyc-policy",
+      policyName: policy.policyName,
+      policyHash: policy.policyHash,
+      attachmentEnabled: false
+    });
+    expect(() => normalize({ ...policy, policyHash: null })).to.throw(/policyHash/);
 
     expect(
       normalize({

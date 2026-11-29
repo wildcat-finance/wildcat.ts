@@ -1258,6 +1258,10 @@ export const normalizeLegacyLenderHooksAccessData = <Access extends LegacyLender
 ): Omit<Access, "lastProvider"> & SubgraphLenderHooksAccessDataFragment => ({
   ...access,
   __typename: "LenderHooksAccess",
+  credentialHooks: {
+    __typename: "HooksInstance",
+    hooksTemplate: { __typename: "HooksTemplate", invalidatesDetachedCredentials: false }
+  },
   lastProvider: access.lastProvider
     ? normalizeLegacyRoleProviderData(access.lastProvider)
     : access.lastProvider

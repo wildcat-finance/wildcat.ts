@@ -401,6 +401,7 @@ export const getMarketOnboardingMode = ({
       isManaged !== true &&
       kind !== "access-list" &&
       kind !== "kyc" &&
+      kind !== "kyc-policy" &&
       kind !== "merkle"
   );
   return hasSelfOnboardingPath ? MarketOnboardingMode.Self : MarketOnboardingMode.Managed;
@@ -676,7 +677,15 @@ export class Market extends ContractWrapper {
   get maximumDeposit(): TokenAmount {
     if (this.liquidity) return this.liquidity.maximumDeposit;
     if (this.isClosed || this.isInRepayment) return this.underlyingToken.getAmount(0);
-    return this.underlyingToken.getAmount(this.maxTotalSupply.satsub(this.totalSupply).raw);
+    const capacity = this.maxTotalSupply.satsub(this.totalSupply);
+    if (
+      this.chainId === SupportedChainId.Sepolia &&
+      this.hooksFactory &&
+      getConfiguredMarketKindForHooksFactory(this.chainId, this.hooksFactory) !== "unknown" &&
+      capacity.raw * RAY_BIGINT < this.scaleFactor
+    )
+      return this.underlyingToken.getAmount(0);
+    return this.underlyingToken.getAmount(capacity.raw);
   }
 
   get currentRevolvingAprMetrics(): RevolvingCurrentAprMetrics | undefined {

@@ -212,11 +212,8 @@ export class WrapperFactory extends ContractWrapper {
       };
     }
 
-    // the market's hooks factory must approve the v2.5.9 wrapper factory for nuke protection.
-    if (
-      chainId === SupportedChainId.Sepolia &&
-      supportedFactoryAddress === configuredFactoryAddress
-    ) {
+    // both supported Sepolia wrapper generations require approval from the market's hooks factory.
+    if (chainId === SupportedChainId.Sepolia) {
       const hooksFactoryAddress = await readViemContract<string>(
         publicClient,
         market,
