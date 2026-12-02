@@ -214,6 +214,8 @@ export type HooksCredential = {
   lastProvider?: RoleProvider;
 };
 
+export type ReadStateSource = "indexed" | "live";
+
 /** Level of access required for accounts to receive a transfer */
 export enum TransferAccess {
   /**

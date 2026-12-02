@@ -1,10 +1,32 @@
 import { defaultAbiCoder } from "ethers/lib/utils";
-import { MarketHooksInstanceInputs, RoleProvider } from "../types";
+import {
+  HooksCredential,
+  MarketHooksInstanceInputs,
+  ReadStateSource,
+  RoleProvider
+} from "../types";
 import { assert } from "../utils";
 import { constants } from "ethers";
 
 const NameAndProviderInputsSignature = `tuple(string name, address roleProviderFactory, tuple(uint32 timeToLive, bytes providerFactoryCalldata)[] newProviderInputs, tuple(address providerAddress, uint32 timeToLive)[] existingProviders)`;
 const NullProviderIndex = 2 ** 24 - 1;
+
+export const isCredentialValid = (
+  credential: HooksCredential | undefined,
+  stateSource: ReadStateSource,
+  currentTimestamp = Date.now() / 1000
+): boolean => {
+  const provider = credential?.lastProvider;
+  if (!credential || !provider?.isApproved) return false;
+
+  // A live lens read has already resolved pull-provider access. Indexed canRefresh
+  // values only describe historical refresh capability and may be stale.
+  if (stateSource === "live" && credential.canRefresh && provider.isPullProvider) {
+    return true;
+  }
+
+  return credential.lastApprovalTimestamp + provider.timeToLive >= currentTimestamp;
+};
 
 type LensRoleProvider = Pick<
   RoleProvider,
