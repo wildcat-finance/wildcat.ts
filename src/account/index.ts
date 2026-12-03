@@ -36,8 +36,10 @@ import {
   HooksKind,
   MarketVersion,
   PartialTransaction,
+  ReadStateSource,
   SignerOrProvider
 } from "../types";
+import { isCredentialValid } from "../access/utils";
 import { LenderWithdrawalStatus } from "../withdrawal-status";
 import {
   SubgraphAccountDataForLenderCatalogueFragment,
@@ -115,10 +117,13 @@ export type MarketAccountArgs = {
   numPendingWithdrawalBatches?: number;
   /** Whether lender had a LenderAccount entry in the subgraph */
   hadSubgraphEntry?: boolean;
+  stateSource?: ReadStateSource;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface MarketAccount extends Omit<MarketAccountArgs, "deposits" | "hadSubgraphEntry"> {}
+export interface MarketAccount extends Omit<MarketAccountArgs, "deposits" | "hadSubgraphEntry"> {
+  stateSource: ReadStateSource;
+}
 
 export type MarketAccountAccess = Pick<MarketAccountArgs, "credential" | "isKnownLender">;
 
@@ -137,7 +142,7 @@ export class MarketAccount {
   protected hadSubgraphEntry?: boolean;
 
   constructor(args: MarketAccountArgs) {
-    Object.assign(this, args);
+    Object.assign(this, { ...args, stateSource: args.stateSource ?? "indexed" });
     this.depositRecords = (args.deposits ?? []).map((log) =>
       parseMarketRecord(this.market.underlyingToken, log)
     );
@@ -179,8 +184,7 @@ export class MarketAccount {
   }
 
   get hasValidCredential(): boolean {
-    const expiry = this.credentialExpiry;
-    return expiry !== undefined && expiry >= Date.now() / 1000;
+    return isCredentialValid(this.credential, this.stateSource);
   }
 
   /** Shim for functions in app that use lender role */
@@ -1035,6 +1039,7 @@ export class MarketAccount {
     this.underlyingBalance = this.market.underlyingToken.getAmount(info.underlyingBalance);
     this.underlyingApproval = info.underlyingApproval;
     this.processInterestAccrued();
+    this.stateSource = "live";
   }
 
   private calculateInterestEarned(): BigNumber {
@@ -1089,7 +1094,8 @@ export class MarketAccount {
         access?.credential ??
         (data.hooksAccess ? parseSubgraphLenderHooksAccess(data.hooksAccess) : undefined),
       isKnownLender: access?.isKnownLender ?? !!data.knownLenderStatus?.id,
-      hadSubgraphEntry: true
+      hadSubgraphEntry: true,
+      stateSource: "indexed"
     });
     account.processInterestAccrued();
     return account;
@@ -1108,7 +1114,8 @@ export class MarketAccount {
       marketBalance: market.marketToken.getAmount(info.normalizedBalance),
       underlyingBalance: market.underlyingToken.getAmount(info.underlyingBalance),
       underlyingApproval: info.underlyingApproval,
-      market
+      market,
+      stateSource: "live"
     });
   }
 
@@ -1139,7 +1146,8 @@ export class MarketAccount {
           pushProviderIndex: data.lastProvider.pushProviderIndex,
           timeToLive: data.lastProvider.timeToLive
         }
-      }
+      },
+      stateSource: "live"
     });
   }
 

@@ -35,6 +35,8 @@ type NetworkDeployments = {
   MockArchControllerOwner?: string;
   MockChainalysis?: string;
   MockERC20Factory?: string;
+  KYCRegistry?: string;
+  KYCRoleProviderFactory?: string;
   WildcatArchController: string;
   WildcatMarketControllerFactory?: string;
   WildcatSanctionsSentinel: string;
@@ -96,6 +98,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
     MockArchControllerOwner: "0x981f1Fb406bD7a8385f9373c08Ab4c832Ed0d508",
     MockChainalysis: "0x9d1060f8DEE8CBCf5eC772C51Ec671f70Cc7f8d9",
     MockERC20Factory: "0x54A3103904977DCb3C2fB782059F5431db90C96e",
+    KYCRegistry: "0x14CF89a3AB6D624236fc10B6c8148e5a845861D2",
+    KYCRoleProviderFactory: "0xA658f9c41a93BE2B2e75C0C759c6ee42777515E8",
     WildcatArchController: "0xC003f20F2642c76B81e5e1620c6D8cdEE826408f",
     WildcatMarketControllerFactory: "0xEb97C8E52d7Fdf978a64a538F28271Fd8499b864",
     WildcatSanctionsSentinel: "0xFBCE262eC835be5e6A458cE1722EeCe0E453316B",

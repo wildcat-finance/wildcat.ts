@@ -9,6 +9,7 @@ import { MarketController } from "./controller";
 export * from "./account";
 export * from "./access";
 export * from "./analytics";
+export * from "./abi";
 export * from "./collateral";
 export * from "./constants";
 export * from "./controller";
@@ -23,6 +24,7 @@ export * from "./withdrawal-status";
 export * from "./utils";
 export * as typechain from "./typechain";
 export * from "./gql";
+export * from "./kyc";
 export * from "./indexed-pagination";
 export * from "./wrapper";
 

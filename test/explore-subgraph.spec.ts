@@ -742,6 +742,7 @@ describe("Explore subgraph hydration", () => {
     expect(v2Account.credential?.isBlockedFromDeposits).to.equal(true);
     expect(v2Account.credential?.lastProvider?.providerAddress).to.equal(providerAddress);
     expect(v2Account.isKnownLender).to.equal(true);
+    expect(v2Account.stateSource).to.equal("live");
     expect(v2Account.marketBalance.raw.toString()).to.equal("22");
     expect(v2Account.underlyingBalance.raw.toString()).to.equal("23");
     expect(v2Account.underlyingApproval.toString()).to.equal("24");
