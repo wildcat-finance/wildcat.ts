@@ -1,9 +1,10 @@
 {
   "name": "@wildcatfi/wildcat-sdk",
-  "version": "3.1.23-beta",
+  "version": "3.1.24-beta",
   "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "docs/*.md"
   ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
