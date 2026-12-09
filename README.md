@@ -24,8 +24,10 @@ For local development inside this repo run `yarn build` (or `npm run build`) to 
 
 ## 3.1 Compatibility
 
-SDK `3.1.22` adds market default status and a withdrawal-completion fix to the
-`3.1.21` consumer surface. It targets the same maintained V2.0/V2.1 subgraph family:
+SDK `3.1.23` adds the KYC v2 contract ABIs, flag constants and Sepolia addresses,
+and a fix for live refreshable credentials, to the `3.1.22` consumer surface. See
+[the v3.1.23 release note](./docs/V3_1_23_KYC.md). It targets the same maintained
+V2.0/V2.1 subgraph family:
 
 | Chain            | Subgraph                 |
 | ---------------- | ------------------------ |
