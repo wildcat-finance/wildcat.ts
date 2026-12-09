@@ -73,6 +73,7 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
     WildcatArchController: "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
     WildcatMarketControllerFactory: "0xFd31007613C9F671df6A8D4234901324986Bfd13",
     WildcatSanctionsSentinel: "0x437e0551892C2C9b06d3fFd248fe60572e08CD1A",
+    // Legacy Chainalysis sanctions oracle (stopped updating March 2026).
     Chainalysis: "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
     OpenAccessRoleProvider: "0x5620553d8881335F74AD19259daaCD1d9B373101",
     BebopSettlementContract: "0xbbbbbBB520d69a9775E85b458C58c648259FAD5F",
