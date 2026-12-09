@@ -19,9 +19,14 @@ export const isCredentialValid = (
   const provider = credential?.lastProvider;
   if (!credential || !provider?.isApproved) return false;
 
-  // A live lens read has already resolved pull-provider access. Indexed canRefresh
-  // values only describe historical refresh capability and may be stale.
-  if (stateSource === "live" && credential.canRefresh && provider.isPullProvider) {
+  // the client clock can be past the approval timestamp by the time the lens
+  // returns a valid zero-TTL pull credential.
+  if (
+    provider.timeToLive === 0 &&
+    stateSource === "live" &&
+    credential.canRefresh &&
+    provider.isPullProvider
+  ) {
     return true;
   }
 
