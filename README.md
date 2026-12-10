@@ -22,6 +22,10 @@
 
 The most likely scenario for working in this repo is while also working on app side. Theres a section below specifically on _how_ to manage this as a local dependency.
 
+SDK 3.2.20-beta uses the v2.0.31 subgraphs on Ethereum mainnet, Plasma mainnet,
+and Plasma testnet.
+[Release notes](docs/releases/3.2.20-beta.md)
+
 On Sepolia, 3.2.19-beta uses the v2.5.10 markets, KYC registry and policy
 factory, and v2.5.17 subgraph. [Release notes](docs/releases/3.2.19-beta.md)
 The [3.2.18-beta notes](docs/releases/3.2.18-beta.md) describe the earlier shared KYC provider.
@@ -36,7 +40,7 @@ repayment lifecycle, live liquidity, withdrawal carry, and app migration.
 ## Gateway Connections
 
 SDK 3.2.9 and later use Wildcat's public data gateway by default. RPC endpoints
-identify the chain. Subgraph endpoints also specify the release. This beta uses
+identify the chain. Subgraph endpoints also specify the release, as in
 `/sepolia/v2.5.17`. The gateway switches between indexers if one fails.
 Public requests need no credentials and count toward the gateway's quotas.
 

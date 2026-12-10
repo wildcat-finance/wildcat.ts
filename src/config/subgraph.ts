@@ -121,9 +121,9 @@ export const getSubgraphFeatureAvailability = (
 
 export const SubgraphUrls: Record<SupportedChainId, string> = {
   [SupportedChainId.Sepolia]: `${GatewaySubgraphBaseUrl}/sepolia/v2.5.17`,
-  [SupportedChainId.Mainnet]: `${GatewaySubgraphBaseUrl}/mainnet/v2.0.30`,
-  [SupportedChainId.PlasmaTestnet]: `${GatewaySubgraphBaseUrl}/plasma-testnet/v2.0.30`,
-  [SupportedChainId.PlasmaMainnet]: `${GatewaySubgraphBaseUrl}/plasma-mainnet/v2.0.30`
+  [SupportedChainId.Mainnet]: `${GatewaySubgraphBaseUrl}/mainnet/v2.0.31`,
+  [SupportedChainId.PlasmaTestnet]: `${GatewaySubgraphBaseUrl}/plasma-testnet/v2.0.31`,
+  [SupportedChainId.PlasmaMainnet]: `${GatewaySubgraphBaseUrl}/plasma-mainnet/v2.0.31`
 };
 
 export type SubgraphClientOptions = GatewayConnectionOptions & {

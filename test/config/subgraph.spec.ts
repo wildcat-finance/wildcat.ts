@@ -100,15 +100,18 @@ describe("V2.5 subgraph endpoint compatibility", () => {
     );
   });
 
-  it("pins production and Plasma to the 3.1.17-compatible V2.0.30 endpoints", () => {
+  it("uses the mainnet subgraph that indexes ERC-4626 wrappers", () => {
     expect(SubgraphUrls[SupportedChainId.Mainnet]).to.equal(
-      "https://graph.wildcat.finance/mainnet/v2.0.30"
+      "https://graph.wildcat.finance/mainnet/v2.0.31"
     );
+  });
+
+  it("pins both Plasma chains to v2.0.31", () => {
     expect(SubgraphUrls[SupportedChainId.PlasmaTestnet]).to.equal(
-      "https://graph.wildcat.finance/plasma-testnet/v2.0.30"
+      "https://graph.wildcat.finance/plasma-testnet/v2.0.31"
     );
     expect(SubgraphUrls[SupportedChainId.PlasmaMainnet]).to.equal(
-      "https://graph.wildcat.finance/plasma-mainnet/v2.0.30"
+      "https://graph.wildcat.finance/plasma-mainnet/v2.0.31"
     );
   });
 
