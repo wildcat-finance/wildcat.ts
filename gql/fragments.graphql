@@ -825,6 +825,25 @@ fragment AnalyticsQueryMetadata on _Meta_ {
   }
 }
 
+# Keep the deployment check in the same indexed snapshot as the requested data.
+fragment KycSnapshot on Query {
+  _meta(block: $block) {
+    ...AnalyticsQueryMetadata
+  }
+  roleProviderFactories(
+    first: 2
+    where: { kind: KYC_POLICY, deploymentTarget: true }
+    block: $block
+  ) {
+    id
+    deployedAtBlock
+    registry {
+      id
+      deploymentTarget
+    }
+  }
+}
+
 fragment AnalyticsTokenData on Token {
   id
   address

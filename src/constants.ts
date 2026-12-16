@@ -79,6 +79,8 @@ export const hasDeploymentAddress = (
 export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
   [SupportedChainId.Mainnet]: {
     HooksFactory: "0xdd7dd3b5076cf89440d05585ff56d246386207be",
+    KYCRegistry: "0x7f8C54c7eF1c549582Fd5f616777cE528c30eB34",
+    KYCRoleProviderFactory: "0x2C985cD00C07caFc9Ba47DF872933e89c73E5c5f",
     MarketLens: "0xf1D516954f96c1363f8b0aE48D79c8ddE6237847",
     MarketLensV2: "0xfDA5C5B96bb198D2fca1A01d759620B64Ae5afE7",
     WildcatArchController: "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
@@ -93,13 +95,13 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
   },
   [SupportedChainId.Sepolia]: {
     HooksFactory: "0x10A64ABa0159720F8a23E1A552800CA4eb21576C",
+    KYCRegistry: "0xE17f4C193818aE129D09d0e8Cb939B0d83C0E38A",
+    KYCRoleProviderFactory: "0x47499004DB143bE8f18028446828d3A3526031C6",
     MarketLens: "0xb3925B31A8AeDCE8CFc885e0D5DAa057A1EA8A72",
     MarketLensV2: "0xCb7839D03EBC1e628295b2FdE3b73Fc53412e87F",
     MockArchControllerOwner: "0x981f1Fb406bD7a8385f9373c08Ab4c832Ed0d508",
     MockChainalysis: "0x9d1060f8DEE8CBCf5eC772C51Ec671f70Cc7f8d9",
     MockERC20Factory: "0x54A3103904977DCb3C2fB782059F5431db90C96e",
-    KYCRegistry: "0x14CF89a3AB6D624236fc10B6c8148e5a845861D2",
-    KYCRoleProviderFactory: "0xA658f9c41a93BE2B2e75C0C759c6ee42777515E8",
     WildcatArchController: "0xC003f20F2642c76B81e5e1620c6D8cdEE826408f",
     WildcatMarketControllerFactory: "0xEb97C8E52d7Fdf978a64a538F28271Fd8499b864",
     WildcatSanctionsSentinel: "0xFBCE262eC835be5e6A458cE1722EeCe0E453316B",
@@ -112,6 +114,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
   },
   [SupportedChainId.PlasmaTestnet]: {
     HooksFactory: "0x5Ad00b665eA71E27628D75102B1497CC75E531FB",
+    KYCRegistry: "0x5F82bfF12Dff736055A0E1841996e31A7a6b5Fc3",
+    KYCRoleProviderFactory: "0x95A68702fE2e413a2E007B7CD79BE0680eCC2fc8",
     MarketLensV2: "0xBA370992D7041b5C3B9AEBc61E0CC52C57138918",
     MockArchControllerOwner: "0x2BF8b4eA29259C01eB2Cc6BF6bd21A6F4D23fD8f",
     MockChainalysis: "0x0ac22d06121fc336B2F3DBeb284df65C97BcA547",
@@ -134,6 +138,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
   },
   [SupportedChainId.PlasmaMainnet]: {
     HooksFactory: "0xB46bae25AC6D23148531ed1853a8881FD842E517",
+    KYCRegistry: "0x5F82bfF12Dff736055A0E1841996e31A7a6b5Fc3",
+    KYCRoleProviderFactory: "0x95A68702fE2e413a2E007B7CD79BE0680eCC2fc8",
     MarketLensV2: "0x7e5d6d9f9a2091dD781118514F5397A8107c81c5",
     WildcatArchController: "0xdb2e0DE97d6d96aa56754635704a4273E0F348ae",
     Chainalysis: "0x38056F7fE6396417b191BF7Dc6a3aA04235f3f46",
@@ -261,13 +267,13 @@ export const getWrapperFactoryContract = (
 export const SubgraphUrls = {
   [SupportedChainId.InkSepolia]:
     "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/ink-sepolia/v2.1.9/gn",
-  [SupportedChainId.Sepolia]: `https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/sepolia/v2.1.9/gn`,
+  [SupportedChainId.Sepolia]: `https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/sepolia/v2.1.10/gn`,
   [SupportedChainId.Mainnet]:
-    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/mainnet/v2.0.31/gn",
+    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/mainnet/v2.0.32/gn",
   [SupportedChainId.PlasmaTestnet]:
-    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/plasma-testnet/v2.0.31/gn",
+    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/plasma-testnet/v2.0.32/gn",
   [SupportedChainId.PlasmaMainnet]:
-    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/plasma-mainnet/v2.0.31/gn"
+    "https://api.goldsky.com/api/public/project_cmheai1ym00jyx7p27qn46qtm/subgraphs/plasma-mainnet/v2.0.32/gn"
 };
 
 export const SubgraphFeatures = {
