@@ -1227,6 +1227,11 @@ export const kycRoleProviderFactoryAbi = [
   },
   {
     "inputs": [],
+    "name": "MarketHasOutstandingSupply",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "MarketIndexOutOfBounds",
     "type": "error"
   },

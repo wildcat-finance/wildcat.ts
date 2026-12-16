@@ -2884,6 +2884,864 @@
         },
         {
           "__typename": "__Type",
+          "name": "KYCAccount",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "registry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "account",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "registered",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastChangedBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastChangedTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "banks",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "events",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCAccount_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCAccount_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBankPolicy",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "provider",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "bank",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "requiredMask",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "forbiddenMask",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBankPolicy_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBankPolicy_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBitExpiry",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "flagBank",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "bit",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "expiresAt",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBitExpiry_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBitExpiry_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBorrowerAllowance",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "borrower",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "allowance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "usedSlots",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooks",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBorrowerAllowance_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCBorrowerAllowance_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCClosedMarketReclaim",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksInstance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "market",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "borrower",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "marketIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "transactionHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockNumber",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "logIndex",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCClosedMarketReclaim_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCClosedMarketReclaim_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFactoryEvent",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kind",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockNumber",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "transactionHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "logIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "administrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousPendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "pendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "newAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "provider",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "enabled",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksInstance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "borrower",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousAllowance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "newAllowance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousApprovedMarketCount",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "newApprovedMarketCount",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "caller",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousBorrower",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "activeSlotsMoved",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "reclaim",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFactoryEventKind",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFactoryEvent_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFactoryEvent_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFlagBank",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "account",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "bank",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "flags",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "expiringMask",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastKeeper",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastSourceId",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastWrittenBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastWrittenTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastChangedBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "lastChangedTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "expiries",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "events",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFlagBank_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCFlagBank_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksAuthorization",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksInstance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "borrower",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "approvedMarketCount",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "reclaimedMarketCount",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "authorized",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksAuthorization_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksAuthorization_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksFactoryApproval",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "hooksFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "allowed",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksFactoryApproval_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCHooksFactoryApproval_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCKeeper",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "registry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "account",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "allowed",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCKeeper_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCKeeper_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistry",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "administrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "pendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deploymentTarget",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtTransaction",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "keepers",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "accounts",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "policyFactories",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "events",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistryEvent",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "registry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kind",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockNumber",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "transactionHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "logIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "account",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "flagBank",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "keeper",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "sourceId",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousFlags",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "newFlags",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "bit",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "expiresAt",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "caller",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "allowed",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "administrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "previousPendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "pendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "newAdministrator",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistryEventKind",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistryEvent_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistryEvent_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistry_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "KYCRegistry_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
           "name": "KnownLenderStatus",
           "description": null,
           "kind": "OBJECT",
@@ -4055,6 +4913,11 @@
             {
               "__typename": "__Field",
               "name": "numCollateralContracts",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "tokenWrapper",
               "description": null
             },
             {
@@ -5998,6 +6861,146 @@
             },
             {
               "__typename": "__Field",
+              "name": "roleProviderInstance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "roleProviderInstances",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "roleProviderFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "roleProviderFactories",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycregistry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycregistries",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kyckeeper",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kyckeepers",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycaccount",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycaccounts",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycflagBank",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycflagBanks",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycbitExpiry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycbitExpiries",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycregistryEvent",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycregistryEvents",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycfactoryEvent",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycfactoryEvents",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycbankPolicy",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycbankPolicies",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kychooksFactoryApproval",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kychooksFactoryApprovals",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycborrowerAllowance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycborrowerAllowances",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kychooksAuthorization",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kychooksAuthorizations",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycclosedMarketReclaim",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kycclosedMarketReclaims",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
               "name": "roleProvider",
               "description": null
             },
@@ -6334,6 +7337,46 @@
             {
               "__typename": "__Field",
               "name": "tokenDailyPrices",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626WrapperFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626WrapperFactories",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626Wrapper",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626Wrappers",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626WrapperDeployed",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wildcat4626WrapperDeployeds",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrapperMarketIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrapperMarketIndexes",
               "description": null
             },
             {
@@ -6905,6 +7948,11 @@
             },
             {
               "__typename": "__Field",
+              "name": "providerInstance",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
               "name": "providerAddress",
               "description": null
             },
@@ -7053,6 +8101,212 @@
         {
           "__typename": "__Type",
           "name": "RoleProviderAdded_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderFactory",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "address",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kind",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "registry",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deploymentTarget",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtTransaction",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "administrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "pendingAdministrator",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "slotReclamationEnabled",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "providers",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "approvals",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "allowances",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "authorizations",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "reclaims",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "events",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderFactory_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderFactory_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderInstance",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "address",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "kind",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deploymentFactory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployer",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtBlock",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtTransaction",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedAtLogIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "policyHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "policyName",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "attachmentEnabled",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "bankPolicies",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "attachments",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "events",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderInstance_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderInstance_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "RoleProviderKind",
           "description": null,
           "kind": "ENUM",
           "fields": null
@@ -8417,6 +9671,212 @@
         },
         {
           "__typename": "__Type",
+          "name": "Wildcat4626Wrapper",
+          "description": "A wrapper discovered from a configured factory's deployment event.",
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "address",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "market",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "marketAddress",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "marketToken",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "token",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedEvent",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockNumber",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "transactionHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockLogIndex",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperDeployed",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "factory",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "market",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "marketAddress",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrapper",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrapperAddress",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockNumber",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockTimestamp",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "transactionHash",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "blockLogIndex",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperDeployed_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperDeployed_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperFactory",
+          "description": null,
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "address",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "archController",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "eventIndex",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrappers",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "deployedEvents",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperFactory_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626WrapperFactory_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626Wrapper_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "Wildcat4626Wrapper_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
           "name": "WithdrawalBatch",
           "description": null,
           "kind": "OBJECT",
@@ -8955,6 +10415,38 @@
         {
           "__typename": "__Type",
           "name": "WithdrawalRequest_orderBy",
+          "description": null,
+          "kind": "ENUM",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "WrapperMarketIndex",
+          "description": "Internal lookup for linking a wrapper observed before its market is indexed.",
+          "kind": "OBJECT",
+          "fields": [
+            {
+              "__typename": "__Field",
+              "name": "id",
+              "description": null
+            },
+            {
+              "__typename": "__Field",
+              "name": "wrapper",
+              "description": null
+            }
+          ]
+        },
+        {
+          "__typename": "__Type",
+          "name": "WrapperMarketIndex_filter",
+          "description": null,
+          "kind": "INPUT_OBJECT",
+          "fields": null
+        },
+        {
+          "__typename": "__Type",
+          "name": "WrapperMarketIndex_orderBy",
           "description": null,
           "kind": "ENUM",
           "fields": null

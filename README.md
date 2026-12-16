@@ -24,19 +24,19 @@ For local development inside this repo run `yarn build` (or `npm run build`) to 
 
 ## 3.1 Compatibility
 
-SDK `3.1.23-beta` added the KYC v2 contract ABIs, flag constants and Ethereum
-Sepolia addresses. `3.1.24-beta` fixes previews that stayed `Ready` after a
-pull credential with a positive TTL expired. The KYC address types now work with
-viem's `encodeFunctionData`. [3.1.24-beta release notes](./docs/V3_1_24_KYC.md)
+SDK `3.1.25` adds indexed KYC policies, account flags and hooks authorizations
+on Ethereum and Plasma. It includes the [credential expiry fix](./docs/V3_1_24_KYC.md)
+and points new Sepolia policy selection at the current factory.
+See [KYC discovery and release checks](./docs/V3_1_25_KYC.md).
 
-The 3.1 SDK uses these V2.0/V2.1 subgraphs by default.
+The 3.1 SDK queries these V2.0/V2.1 subgraphs directly on Goldsky.
 
 | Chain            | Subgraph                 |
 | ---------------- | ------------------------ |
-| Ethereum mainnet | `mainnet/v2.0.31`        |
-| Ethereum Sepolia | `sepolia/v2.1.9`         |
-| Plasma mainnet   | `plasma-mainnet/v2.0.31` |
-| Plasma testnet   | `plasma-testnet/v2.0.31` |
+| Ethereum mainnet | `mainnet/v2.0.32`        |
+| Ethereum Sepolia | `sepolia/v2.1.10`        |
+| Plasma mainnet   | `plasma-mainnet/v2.0.32` |
+| Plasma testnet   | `plasma-testnet/v2.0.32` |
 | Ink Sepolia      | `ink-sepolia/v2.1.9`     |
 
 Ethereum Sepolia supports periodic-term hooks. Ink Sepolia's V2.1.9 schema also
@@ -150,9 +150,9 @@ To validate SDK changes against `wildcat-app-v2`:
 
 ## Releases
 
-Publish the tested 3.1.x prerelease tarball with the npm dist-tag `beta-3.1`.
-Use `latest` for stable 3.1.x releases and `beta` for V2.5 SDK prereleases
-(3.2.x). [3.1.24-beta publish instructions](./docs/V3_1_24_KYC.md#package-and-publish)
+Publish the tested [3.1.25 tarball](./docs/V3_1_25_KYC.md#release-checks) with
+the npm dist-tag `latest`. Reserve `beta-3.1` for 3.1.x prereleases and `beta`
+for V2.5 SDK prereleases (3.2.x).
 
 ## Branch Strategy
 

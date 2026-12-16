@@ -6266,6 +6266,1718 @@ export enum SubgraphHooksTemplate_OrderBy {
   ProtocolFeeBips = "protocolFeeBips"
 }
 
+export type SubgraphKycAccount = {
+  __typename: "KYCAccount";
+  account: Scalars["Bytes"]["output"];
+  banks: SubgraphKycFlagBank[];
+  events: SubgraphKycRegistryEvent[];
+  id: Scalars["ID"]["output"];
+  lastChangedBlock?: Maybe<Scalars["BigInt"]["output"]>;
+  lastChangedTimestamp?: Maybe<Scalars["BigInt"]["output"]>;
+  registered: Scalars["Boolean"]["output"];
+  registry: SubgraphKycRegistry;
+};
+
+export type SubgraphKycAccountBanksArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycFlagBank_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycFlagBank_Filter>;
+};
+
+export type SubgraphKycAccountEventsArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycRegistryEvent_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycRegistryEvent_Filter>;
+};
+
+export type SubgraphKycAccount_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  account_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycAccount_Filter>>>;
+  banks_?: InputMaybe<SubgraphKycFlagBank_Filter>;
+  events_?: InputMaybe<SubgraphKycRegistryEvent_Filter>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  lastChangedBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycAccount_Filter>>>;
+  registered?: InputMaybe<Scalars["Boolean"]["input"]>;
+  registered_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  registered_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  registered_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  registry?: InputMaybe<Scalars["String"]["input"]>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_lt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_lte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export enum SubgraphKycAccount_OrderBy {
+  Account = "account",
+  Banks = "banks",
+  Events = "events",
+  Id = "id",
+  LastChangedBlock = "lastChangedBlock",
+  LastChangedTimestamp = "lastChangedTimestamp",
+  Registered = "registered",
+  Registry = "registry",
+  RegistryAdministrator = "registry__administrator",
+  RegistryDeployedAtBlock = "registry__deployedAtBlock",
+  RegistryDeployedAtTransaction = "registry__deployedAtTransaction",
+  RegistryDeploymentTarget = "registry__deploymentTarget",
+  RegistryId = "registry__id",
+  RegistryPendingAdministrator = "registry__pendingAdministrator"
+}
+
+export type SubgraphKycBankPolicy = {
+  __typename: "KYCBankPolicy";
+  bank: Scalars["Int"]["output"];
+  forbiddenMask: Scalars["BigInt"]["output"];
+  id: Scalars["ID"]["output"];
+  provider: SubgraphRoleProviderInstance;
+  requiredMask: Scalars["BigInt"]["output"];
+};
+
+export type SubgraphKycBankPolicy_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBankPolicy_Filter>>>;
+  bank?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  bank_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_not?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  forbiddenMask?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  forbiddenMask_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  forbiddenMask_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBankPolicy_Filter>>>;
+  provider?: InputMaybe<Scalars["String"]["input"]>;
+  provider_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  provider_contains?: InputMaybe<Scalars["String"]["input"]>;
+  provider_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_gt?: InputMaybe<Scalars["String"]["input"]>;
+  provider_gte?: InputMaybe<Scalars["String"]["input"]>;
+  provider_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  provider_lt?: InputMaybe<Scalars["String"]["input"]>;
+  provider_lte?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  provider_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  requiredMask?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  requiredMask_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  requiredMask_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+};
+
+export enum SubgraphKycBankPolicy_OrderBy {
+  Bank = "bank",
+  ForbiddenMask = "forbiddenMask",
+  Id = "id",
+  Provider = "provider",
+  ProviderAddress = "provider__address",
+  ProviderAttachmentEnabled = "provider__attachmentEnabled",
+  ProviderDeployedAtBlock = "provider__deployedAtBlock",
+  ProviderDeployedAtLogIndex = "provider__deployedAtLogIndex",
+  ProviderDeployedAtTimestamp = "provider__deployedAtTimestamp",
+  ProviderDeployedAtTransaction = "provider__deployedAtTransaction",
+  ProviderDeployer = "provider__deployer",
+  ProviderId = "provider__id",
+  ProviderKind = "provider__kind",
+  ProviderPolicyHash = "provider__policyHash",
+  ProviderPolicyName = "provider__policyName",
+  RequiredMask = "requiredMask"
+}
+
+export type SubgraphKycBitExpiry = {
+  __typename: "KYCBitExpiry";
+  bit: Scalars["Int"]["output"];
+  expiresAt: Scalars["BigInt"]["output"];
+  flagBank: SubgraphKycFlagBank;
+  id: Scalars["ID"]["output"];
+};
+
+export type SubgraphKycBitExpiry_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBitExpiry_Filter>>>;
+  bit?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  bit_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_not?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  expiresAt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  expiresAt_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  flagBank?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_?: InputMaybe<SubgraphKycFlagBank_Filter>;
+  flagBank_contains?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_gt?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_gte?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  flagBank_lt?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_lte?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  flagBank_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBitExpiry_Filter>>>;
+};
+
+export enum SubgraphKycBitExpiry_OrderBy {
+  Bit = "bit",
+  ExpiresAt = "expiresAt",
+  FlagBank = "flagBank",
+  FlagBankBank = "flagBank__bank",
+  FlagBankExpiringMask = "flagBank__expiringMask",
+  FlagBankFlags = "flagBank__flags",
+  FlagBankId = "flagBank__id",
+  FlagBankLastChangedBlock = "flagBank__lastChangedBlock",
+  FlagBankLastChangedTimestamp = "flagBank__lastChangedTimestamp",
+  FlagBankLastKeeper = "flagBank__lastKeeper",
+  FlagBankLastSourceId = "flagBank__lastSourceId",
+  FlagBankLastWrittenBlock = "flagBank__lastWrittenBlock",
+  FlagBankLastWrittenTimestamp = "flagBank__lastWrittenTimestamp",
+  Id = "id"
+}
+
+export type SubgraphKycBorrowerAllowance = {
+  __typename: "KYCBorrowerAllowance";
+  allowance: Scalars["BigInt"]["output"];
+  borrower: Scalars["Bytes"]["output"];
+  factory: SubgraphRoleProviderFactory;
+  hooks: SubgraphKycHooksAuthorization[];
+  id: Scalars["ID"]["output"];
+  usedSlots: Scalars["BigInt"]["output"];
+};
+
+export type SubgraphKycBorrowerAllowanceHooksArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycHooksAuthorization_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+};
+
+export type SubgraphKycBorrowerAllowance_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  allowance?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  allowance_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  allowance_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycBorrowerAllowance_Filter>>>;
+  borrower?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  borrower_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  factory?: InputMaybe<Scalars["String"]["input"]>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  hooks_?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycBorrowerAllowance_Filter>>>;
+  usedSlots?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  usedSlots_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  usedSlots_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+};
+
+export enum SubgraphKycBorrowerAllowance_OrderBy {
+  Allowance = "allowance",
+  Borrower = "borrower",
+  Factory = "factory",
+  FactoryAddress = "factory__address",
+  FactoryAdministrator = "factory__administrator",
+  FactoryDeployedAtBlock = "factory__deployedAtBlock",
+  FactoryDeployedAtTransaction = "factory__deployedAtTransaction",
+  FactoryDeploymentTarget = "factory__deploymentTarget",
+  FactoryId = "factory__id",
+  FactoryKind = "factory__kind",
+  FactoryPendingAdministrator = "factory__pendingAdministrator",
+  FactorySlotReclamationEnabled = "factory__slotReclamationEnabled",
+  Hooks = "hooks",
+  Id = "id",
+  UsedSlots = "usedSlots"
+}
+
+export type SubgraphKycClosedMarketReclaim = {
+  __typename: "KYCClosedMarketReclaim";
+  blockNumber: Scalars["BigInt"]["output"];
+  borrower: Scalars["Bytes"]["output"];
+  factory: SubgraphRoleProviderFactory;
+  hooksInstance: Scalars["Bytes"]["output"];
+  id: Scalars["ID"]["output"];
+  logIndex: Scalars["BigInt"]["output"];
+  market: Scalars["Bytes"]["output"];
+  marketIndex: Scalars["BigInt"]["output"];
+  transactionHash: Scalars["Bytes"]["output"];
+};
+
+export type SubgraphKycClosedMarketReclaim_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycClosedMarketReclaim_Filter>>>;
+  blockNumber?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockNumber_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  borrower?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  borrower_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  factory?: InputMaybe<Scalars["String"]["input"]>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  hooksInstance?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksInstance_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  logIndex?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  logIndex_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  market?: InputMaybe<Scalars["Bytes"]["input"]>;
+  marketIndex?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  marketIndex_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  marketIndex_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  market_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  market_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  market_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycClosedMarketReclaim_Filter>>>;
+  transactionHash?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  transactionHash_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+};
+
+export enum SubgraphKycClosedMarketReclaim_OrderBy {
+  BlockNumber = "blockNumber",
+  Borrower = "borrower",
+  Factory = "factory",
+  FactoryAddress = "factory__address",
+  FactoryAdministrator = "factory__administrator",
+  FactoryDeployedAtBlock = "factory__deployedAtBlock",
+  FactoryDeployedAtTransaction = "factory__deployedAtTransaction",
+  FactoryDeploymentTarget = "factory__deploymentTarget",
+  FactoryId = "factory__id",
+  FactoryKind = "factory__kind",
+  FactoryPendingAdministrator = "factory__pendingAdministrator",
+  FactorySlotReclamationEnabled = "factory__slotReclamationEnabled",
+  HooksInstance = "hooksInstance",
+  Id = "id",
+  LogIndex = "logIndex",
+  Market = "market",
+  MarketIndex = "marketIndex",
+  TransactionHash = "transactionHash"
+}
+
+export type SubgraphKycFactoryEvent = {
+  __typename: "KYCFactoryEvent";
+  activeSlotsMoved?: Maybe<Scalars["BigInt"]["output"]>;
+  administrator?: Maybe<Scalars["Bytes"]["output"]>;
+  blockNumber: Scalars["BigInt"]["output"];
+  blockTimestamp: Scalars["BigInt"]["output"];
+  borrower?: Maybe<Scalars["Bytes"]["output"]>;
+  caller?: Maybe<Scalars["Bytes"]["output"]>;
+  enabled?: Maybe<Scalars["Boolean"]["output"]>;
+  factory: SubgraphRoleProviderFactory;
+  hooksFactory?: Maybe<Scalars["Bytes"]["output"]>;
+  hooksInstance?: Maybe<Scalars["Bytes"]["output"]>;
+  id: Scalars["ID"]["output"];
+  kind: SubgraphKycFactoryEventKind;
+  logIndex: Scalars["BigInt"]["output"];
+  newAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  newAllowance?: Maybe<Scalars["BigInt"]["output"]>;
+  newApprovedMarketCount?: Maybe<Scalars["BigInt"]["output"]>;
+  pendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  previousAllowance?: Maybe<Scalars["BigInt"]["output"]>;
+  previousApprovedMarketCount?: Maybe<Scalars["BigInt"]["output"]>;
+  previousBorrower?: Maybe<Scalars["Bytes"]["output"]>;
+  previousPendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  provider?: Maybe<SubgraphRoleProviderInstance>;
+  reclaim?: Maybe<SubgraphKycClosedMarketReclaim>;
+  transactionHash: Scalars["Bytes"]["output"];
+};
+
+export enum SubgraphKycFactoryEventKind {
+  AdministratorTransferCancelled = "AdministratorTransferCancelled",
+  AdministratorTransferRequested = "AdministratorTransferRequested",
+  AdministratorTransferred = "AdministratorTransferred",
+  BorrowerAllowanceUpdated = "BorrowerAllowanceUpdated",
+  ClosedMarketSlotReclaimed = "ClosedMarketSlotReclaimed",
+  HooksAuthorized = "HooksAuthorized",
+  HooksBorrowerMigrated = "HooksBorrowerMigrated",
+  HooksFactoryUpdated = "HooksFactoryUpdated",
+  ProviderAttachmentEnabledUpdated = "ProviderAttachmentEnabledUpdated",
+  RoleProviderDeployed = "RoleProviderDeployed",
+  SlotReclamationEnabledUpdated = "SlotReclamationEnabledUpdated",
+  UnusedSlotsReduced = "UnusedSlotsReduced"
+}
+
+export type SubgraphKycFactoryEvent_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  activeSlotsMoved?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  activeSlotsMoved_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  activeSlotsMoved_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  administrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  administrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycFactoryEvent_Filter>>>;
+  blockNumber?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockNumber_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  borrower?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  borrower_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  borrower_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  caller?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  caller_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  enabled?: InputMaybe<Scalars["Boolean"]["input"]>;
+  enabled_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  enabled_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  enabled_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  factory?: InputMaybe<Scalars["String"]["input"]>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  hooksFactory?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksFactory_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksInstance?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksInstance_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  kind?: InputMaybe<SubgraphKycFactoryEventKind>;
+  kind_in?: InputMaybe<SubgraphKycFactoryEventKind[]>;
+  kind_not?: InputMaybe<SubgraphKycFactoryEventKind>;
+  kind_not_in?: InputMaybe<SubgraphKycFactoryEventKind[]>;
+  logIndex?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  logIndex_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  newAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  newAllowance?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newAllowance_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newAllowance_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newApprovedMarketCount?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newApprovedMarketCount_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newApprovedMarketCount_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycFactoryEvent_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousAllowance?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousAllowance_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousAllowance_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousApprovedMarketCount?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousApprovedMarketCount_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousApprovedMarketCount_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousBorrower?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousBorrower_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousBorrower_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousPendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousPendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  provider?: InputMaybe<Scalars["String"]["input"]>;
+  provider_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  provider_contains?: InputMaybe<Scalars["String"]["input"]>;
+  provider_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_gt?: InputMaybe<Scalars["String"]["input"]>;
+  provider_gte?: InputMaybe<Scalars["String"]["input"]>;
+  provider_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  provider_lt?: InputMaybe<Scalars["String"]["input"]>;
+  provider_lte?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  provider_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  provider_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  provider_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_?: InputMaybe<SubgraphKycClosedMarketReclaim_Filter>;
+  reclaim_contains?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_gt?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_gte?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  reclaim_lt?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_lte?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  reclaim_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  reclaim_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  transactionHash?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  transactionHash_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+};
+
+export enum SubgraphKycFactoryEvent_OrderBy {
+  ActiveSlotsMoved = "activeSlotsMoved",
+  Administrator = "administrator",
+  BlockNumber = "blockNumber",
+  BlockTimestamp = "blockTimestamp",
+  Borrower = "borrower",
+  Caller = "caller",
+  Enabled = "enabled",
+  Factory = "factory",
+  FactoryAddress = "factory__address",
+  FactoryAdministrator = "factory__administrator",
+  FactoryDeployedAtBlock = "factory__deployedAtBlock",
+  FactoryDeployedAtTransaction = "factory__deployedAtTransaction",
+  FactoryDeploymentTarget = "factory__deploymentTarget",
+  FactoryId = "factory__id",
+  FactoryKind = "factory__kind",
+  FactoryPendingAdministrator = "factory__pendingAdministrator",
+  FactorySlotReclamationEnabled = "factory__slotReclamationEnabled",
+  HooksFactory = "hooksFactory",
+  HooksInstance = "hooksInstance",
+  Id = "id",
+  Kind = "kind",
+  LogIndex = "logIndex",
+  NewAdministrator = "newAdministrator",
+  NewAllowance = "newAllowance",
+  NewApprovedMarketCount = "newApprovedMarketCount",
+  PendingAdministrator = "pendingAdministrator",
+  PreviousAllowance = "previousAllowance",
+  PreviousApprovedMarketCount = "previousApprovedMarketCount",
+  PreviousBorrower = "previousBorrower",
+  PreviousPendingAdministrator = "previousPendingAdministrator",
+  Provider = "provider",
+  ProviderAddress = "provider__address",
+  ProviderAttachmentEnabled = "provider__attachmentEnabled",
+  ProviderDeployedAtBlock = "provider__deployedAtBlock",
+  ProviderDeployedAtLogIndex = "provider__deployedAtLogIndex",
+  ProviderDeployedAtTimestamp = "provider__deployedAtTimestamp",
+  ProviderDeployedAtTransaction = "provider__deployedAtTransaction",
+  ProviderDeployer = "provider__deployer",
+  ProviderId = "provider__id",
+  ProviderKind = "provider__kind",
+  ProviderPolicyHash = "provider__policyHash",
+  ProviderPolicyName = "provider__policyName",
+  Reclaim = "reclaim",
+  ReclaimBlockNumber = "reclaim__blockNumber",
+  ReclaimBorrower = "reclaim__borrower",
+  ReclaimHooksInstance = "reclaim__hooksInstance",
+  ReclaimId = "reclaim__id",
+  ReclaimLogIndex = "reclaim__logIndex",
+  ReclaimMarket = "reclaim__market",
+  ReclaimMarketIndex = "reclaim__marketIndex",
+  ReclaimTransactionHash = "reclaim__transactionHash",
+  TransactionHash = "transactionHash"
+}
+
+export type SubgraphKycFlagBank = {
+  __typename: "KYCFlagBank";
+  account: SubgraphKycAccount;
+  bank: Scalars["Int"]["output"];
+  events: SubgraphKycRegistryEvent[];
+  expiries: SubgraphKycBitExpiry[];
+  expiringMask: Scalars["BigInt"]["output"];
+  flags: Scalars["BigInt"]["output"];
+  id: Scalars["ID"]["output"];
+  lastChangedBlock?: Maybe<Scalars["BigInt"]["output"]>;
+  lastChangedTimestamp?: Maybe<Scalars["BigInt"]["output"]>;
+  lastKeeper?: Maybe<Scalars["Bytes"]["output"]>;
+  lastSourceId?: Maybe<Scalars["Int"]["output"]>;
+  lastWrittenBlock?: Maybe<Scalars["BigInt"]["output"]>;
+  lastWrittenTimestamp?: Maybe<Scalars["BigInt"]["output"]>;
+};
+
+export type SubgraphKycFlagBankEventsArgs = SubgraphKycAccountEventsArgs;
+
+export type SubgraphKycFlagBankExpiriesArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBitExpiry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+};
+
+export type SubgraphKycFlagBank_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars["String"]["input"]>;
+  account_?: InputMaybe<SubgraphKycAccount_Filter>;
+  account_contains?: InputMaybe<Scalars["String"]["input"]>;
+  account_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_gt?: InputMaybe<Scalars["String"]["input"]>;
+  account_gte?: InputMaybe<Scalars["String"]["input"]>;
+  account_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  account_lt?: InputMaybe<Scalars["String"]["input"]>;
+  account_lte?: InputMaybe<Scalars["String"]["input"]>;
+  account_not?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  account_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycFlagBank_Filter>>>;
+  bank?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  bank_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_not?: InputMaybe<Scalars["Int"]["input"]>;
+  bank_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  events_?: InputMaybe<SubgraphKycRegistryEvent_Filter>;
+  expiries_?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+  expiringMask?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  expiringMask_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiringMask_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  flags?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  flags_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  flags_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  lastChangedBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastChangedTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastChangedTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastKeeper?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  lastKeeper_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  lastKeeper_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  lastSourceId?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  lastSourceId_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_not?: InputMaybe<Scalars["Int"]["input"]>;
+  lastSourceId_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  lastWrittenBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastWrittenBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastWrittenTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  lastWrittenTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  lastWrittenTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycFlagBank_Filter>>>;
+};
+
+export enum SubgraphKycFlagBank_OrderBy {
+  Account = "account",
+  AccountAccount = "account__account",
+  AccountId = "account__id",
+  AccountLastChangedBlock = "account__lastChangedBlock",
+  AccountLastChangedTimestamp = "account__lastChangedTimestamp",
+  AccountRegistered = "account__registered",
+  Bank = "bank",
+  Events = "events",
+  Expiries = "expiries",
+  ExpiringMask = "expiringMask",
+  Flags = "flags",
+  Id = "id",
+  LastChangedBlock = "lastChangedBlock",
+  LastChangedTimestamp = "lastChangedTimestamp",
+  LastKeeper = "lastKeeper",
+  LastSourceId = "lastSourceId",
+  LastWrittenBlock = "lastWrittenBlock",
+  LastWrittenTimestamp = "lastWrittenTimestamp"
+}
+
+export type SubgraphKycHooksAuthorization = {
+  __typename: "KYCHooksAuthorization";
+  approvedMarketCount: Scalars["BigInt"]["output"];
+  authorized: Scalars["Boolean"]["output"];
+  borrower: SubgraphKycBorrowerAllowance;
+  factory: SubgraphRoleProviderFactory;
+  hooksFactory: Scalars["Bytes"]["output"];
+  hooksInstance: Scalars["Bytes"]["output"];
+  id: Scalars["ID"]["output"];
+  reclaimedMarketCount: Scalars["BigInt"]["output"];
+};
+
+export type SubgraphKycHooksAuthorization_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycHooksAuthorization_Filter>>>;
+  approvedMarketCount?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  approvedMarketCount_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  approvedMarketCount_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  authorized?: InputMaybe<Scalars["Boolean"]["input"]>;
+  authorized_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  authorized_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  authorized_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  borrower?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+  borrower_contains?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_gt?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_gte?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  borrower_lt?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_lte?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  borrower_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  borrower_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory?: InputMaybe<Scalars["String"]["input"]>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  hooksFactory?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksFactory_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksInstance?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksInstance_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksInstance_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycHooksAuthorization_Filter>>>;
+  reclaimedMarketCount?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  reclaimedMarketCount_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  reclaimedMarketCount_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+};
+
+export enum SubgraphKycHooksAuthorization_OrderBy {
+  ApprovedMarketCount = "approvedMarketCount",
+  Authorized = "authorized",
+  Borrower = "borrower",
+  BorrowerAllowance = "borrower__allowance",
+  BorrowerBorrower = "borrower__borrower",
+  BorrowerId = "borrower__id",
+  BorrowerUsedSlots = "borrower__usedSlots",
+  Factory = "factory",
+  FactoryAddress = "factory__address",
+  FactoryAdministrator = "factory__administrator",
+  FactoryDeployedAtBlock = "factory__deployedAtBlock",
+  FactoryDeployedAtTransaction = "factory__deployedAtTransaction",
+  FactoryDeploymentTarget = "factory__deploymentTarget",
+  FactoryId = "factory__id",
+  FactoryKind = "factory__kind",
+  FactoryPendingAdministrator = "factory__pendingAdministrator",
+  FactorySlotReclamationEnabled = "factory__slotReclamationEnabled",
+  HooksFactory = "hooksFactory",
+  HooksInstance = "hooksInstance",
+  Id = "id",
+  ReclaimedMarketCount = "reclaimedMarketCount"
+}
+
+export type SubgraphKycHooksFactoryApproval = {
+  __typename: "KYCHooksFactoryApproval";
+  allowed: Scalars["Boolean"]["output"];
+  factory: SubgraphRoleProviderFactory;
+  hooksFactory: Scalars["Bytes"]["output"];
+  id: Scalars["ID"]["output"];
+};
+
+export type SubgraphKycHooksFactoryApproval_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  allowed?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  allowed_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycHooksFactoryApproval_Filter>>>;
+  factory?: InputMaybe<Scalars["String"]["input"]>;
+  factory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  factory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  factory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  factory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  factory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  hooksFactory?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  hooksFactory_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  hooksFactory_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycHooksFactoryApproval_Filter>>>;
+};
+
+export enum SubgraphKycHooksFactoryApproval_OrderBy {
+  Allowed = "allowed",
+  Factory = "factory",
+  FactoryAddress = "factory__address",
+  FactoryAdministrator = "factory__administrator",
+  FactoryDeployedAtBlock = "factory__deployedAtBlock",
+  FactoryDeployedAtTransaction = "factory__deployedAtTransaction",
+  FactoryDeploymentTarget = "factory__deploymentTarget",
+  FactoryId = "factory__id",
+  FactoryKind = "factory__kind",
+  FactoryPendingAdministrator = "factory__pendingAdministrator",
+  FactorySlotReclamationEnabled = "factory__slotReclamationEnabled",
+  HooksFactory = "hooksFactory",
+  Id = "id"
+}
+
+export type SubgraphKycKeeper = {
+  __typename: "KYCKeeper";
+  account: Scalars["Bytes"]["output"];
+  allowed: Scalars["Boolean"]["output"];
+  id: Scalars["ID"]["output"];
+  registry: SubgraphKycRegistry;
+};
+
+export type SubgraphKycKeeper_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  account_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  account_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  allowed?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  allowed_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycKeeper_Filter>>>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycKeeper_Filter>>>;
+  registry?: InputMaybe<Scalars["String"]["input"]>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_lt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_lte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export enum SubgraphKycKeeper_OrderBy {
+  Account = "account",
+  Allowed = "allowed",
+  Id = "id",
+  Registry = "registry",
+  RegistryAdministrator = "registry__administrator",
+  RegistryDeployedAtBlock = "registry__deployedAtBlock",
+  RegistryDeployedAtTransaction = "registry__deployedAtTransaction",
+  RegistryDeploymentTarget = "registry__deploymentTarget",
+  RegistryId = "registry__id",
+  RegistryPendingAdministrator = "registry__pendingAdministrator"
+}
+
+export type SubgraphKycRegistry = {
+  __typename: "KYCRegistry";
+  accounts: SubgraphKycAccount[];
+  administrator: Scalars["Bytes"]["output"];
+  deployedAtBlock: Scalars["BigInt"]["output"];
+  deployedAtTransaction: Scalars["Bytes"]["output"];
+  deploymentTarget: Scalars["Boolean"]["output"];
+  events: SubgraphKycRegistryEvent[];
+  id: Scalars["ID"]["output"];
+  keepers: SubgraphKycKeeper[];
+  pendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  policyFactories: SubgraphRoleProviderFactory[];
+};
+
+export type SubgraphKycRegistryAccountsArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycAccount_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycAccount_Filter>;
+};
+
+export type SubgraphKycRegistryEventsArgs = SubgraphKycAccountEventsArgs;
+
+export type SubgraphKycRegistryKeepersArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycKeeper_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycKeeper_Filter>;
+};
+
+export type SubgraphKycRegistryPolicyFactoriesArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphRoleProviderFactory_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+};
+
+export type SubgraphKycRegistryEvent = {
+  __typename: "KYCRegistryEvent";
+  account?: Maybe<SubgraphKycAccount>;
+  administrator?: Maybe<Scalars["Bytes"]["output"]>;
+  allowed?: Maybe<Scalars["Boolean"]["output"]>;
+  bit?: Maybe<Scalars["Int"]["output"]>;
+  blockNumber: Scalars["BigInt"]["output"];
+  blockTimestamp: Scalars["BigInt"]["output"];
+  caller?: Maybe<Scalars["Bytes"]["output"]>;
+  expiresAt?: Maybe<Scalars["BigInt"]["output"]>;
+  flagBank?: Maybe<SubgraphKycFlagBank>;
+  id: Scalars["ID"]["output"];
+  keeper?: Maybe<Scalars["Bytes"]["output"]>;
+  kind: SubgraphKycRegistryEventKind;
+  logIndex: Scalars["BigInt"]["output"];
+  newAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  newFlags?: Maybe<Scalars["BigInt"]["output"]>;
+  pendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  previousFlags?: Maybe<Scalars["BigInt"]["output"]>;
+  previousPendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  registry: SubgraphKycRegistry;
+  sourceId?: Maybe<Scalars["Int"]["output"]>;
+  transactionHash: Scalars["Bytes"]["output"];
+};
+
+export enum SubgraphKycRegistryEventKind {
+  AdministratorTransferCancelled = "AdministratorTransferCancelled",
+  AdministratorTransferRequested = "AdministratorTransferRequested",
+  AdministratorTransferred = "AdministratorTransferred",
+  BankUpdated = "BankUpdated",
+  BitExpiryUpdated = "BitExpiryUpdated",
+  KeeperUpdated = "KeeperUpdated",
+  LenderRegistered = "LenderRegistered",
+  LenderRemoved = "LenderRemoved"
+}
+
+export type SubgraphKycRegistryEvent_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  account?: InputMaybe<Scalars["String"]["input"]>;
+  account_?: InputMaybe<SubgraphKycAccount_Filter>;
+  account_contains?: InputMaybe<Scalars["String"]["input"]>;
+  account_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_gt?: InputMaybe<Scalars["String"]["input"]>;
+  account_gte?: InputMaybe<Scalars["String"]["input"]>;
+  account_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  account_lt?: InputMaybe<Scalars["String"]["input"]>;
+  account_lte?: InputMaybe<Scalars["String"]["input"]>;
+  account_not?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  account_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  account_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  account_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  administrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  administrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  allowed?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  allowed_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  allowed_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycRegistryEvent_Filter>>>;
+  bit?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  bit_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_not?: InputMaybe<Scalars["Int"]["input"]>;
+  bit_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  blockNumber?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockNumber_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockNumber_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  blockTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  blockTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  caller?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  caller_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  caller_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  expiresAt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  expiresAt_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  expiresAt_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  flagBank?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_?: InputMaybe<SubgraphKycFlagBank_Filter>;
+  flagBank_contains?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_gt?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_gte?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  flagBank_lt?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_lte?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  flagBank_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  flagBank_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  keeper?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  keeper_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  keeper_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  kind?: InputMaybe<SubgraphKycRegistryEventKind>;
+  kind_in?: InputMaybe<SubgraphKycRegistryEventKind[]>;
+  kind_not?: InputMaybe<SubgraphKycRegistryEventKind>;
+  kind_not_in?: InputMaybe<SubgraphKycRegistryEventKind[]>;
+  logIndex?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  logIndex_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  logIndex_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  newAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  newAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  newFlags?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  newFlags_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  newFlags_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycRegistryEvent_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousFlags?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousFlags_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  previousFlags_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  previousPendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  previousPendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  previousPendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  registry?: InputMaybe<Scalars["String"]["input"]>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_lt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_lte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  sourceId?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_gt?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_gte?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  sourceId_lt?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_lte?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_not?: InputMaybe<Scalars["Int"]["input"]>;
+  sourceId_not_in?: InputMaybe<Array<Scalars["Int"]["input"]>>;
+  transactionHash?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  transactionHash_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  transactionHash_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+};
+
+export enum SubgraphKycRegistryEvent_OrderBy {
+  Account = "account",
+  AccountAccount = "account__account",
+  AccountId = "account__id",
+  AccountLastChangedBlock = "account__lastChangedBlock",
+  AccountLastChangedTimestamp = "account__lastChangedTimestamp",
+  AccountRegistered = "account__registered",
+  Administrator = "administrator",
+  Allowed = "allowed",
+  Bit = "bit",
+  BlockNumber = "blockNumber",
+  BlockTimestamp = "blockTimestamp",
+  Caller = "caller",
+  ExpiresAt = "expiresAt",
+  FlagBank = "flagBank",
+  FlagBankBank = "flagBank__bank",
+  FlagBankExpiringMask = "flagBank__expiringMask",
+  FlagBankFlags = "flagBank__flags",
+  FlagBankId = "flagBank__id",
+  FlagBankLastChangedBlock = "flagBank__lastChangedBlock",
+  FlagBankLastChangedTimestamp = "flagBank__lastChangedTimestamp",
+  FlagBankLastKeeper = "flagBank__lastKeeper",
+  FlagBankLastSourceId = "flagBank__lastSourceId",
+  FlagBankLastWrittenBlock = "flagBank__lastWrittenBlock",
+  FlagBankLastWrittenTimestamp = "flagBank__lastWrittenTimestamp",
+  Id = "id",
+  Keeper = "keeper",
+  Kind = "kind",
+  LogIndex = "logIndex",
+  NewAdministrator = "newAdministrator",
+  NewFlags = "newFlags",
+  PendingAdministrator = "pendingAdministrator",
+  PreviousFlags = "previousFlags",
+  PreviousPendingAdministrator = "previousPendingAdministrator",
+  Registry = "registry",
+  RegistryAdministrator = "registry__administrator",
+  RegistryDeployedAtBlock = "registry__deployedAtBlock",
+  RegistryDeployedAtTransaction = "registry__deployedAtTransaction",
+  RegistryDeploymentTarget = "registry__deploymentTarget",
+  RegistryId = "registry__id",
+  RegistryPendingAdministrator = "registry__pendingAdministrator",
+  SourceId = "sourceId",
+  TransactionHash = "transactionHash"
+}
+
+export type SubgraphKycRegistry_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  accounts_?: InputMaybe<SubgraphKycAccount_Filter>;
+  administrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  administrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphKycRegistry_Filter>>>;
+  deployedAtBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtTransaction?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deployedAtTransaction_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deploymentTarget?: InputMaybe<Scalars["Boolean"]["input"]>;
+  deploymentTarget_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  deploymentTarget_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  deploymentTarget_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  events_?: InputMaybe<SubgraphKycRegistryEvent_Filter>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  keepers_?: InputMaybe<SubgraphKycKeeper_Filter>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphKycRegistry_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  policyFactories_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+};
+
+export enum SubgraphKycRegistry_OrderBy {
+  Accounts = "accounts",
+  Administrator = "administrator",
+  DeployedAtBlock = "deployedAtBlock",
+  DeployedAtTransaction = "deployedAtTransaction",
+  DeploymentTarget = "deploymentTarget",
+  Events = "events",
+  Id = "id",
+  Keepers = "keepers",
+  PendingAdministrator = "pendingAdministrator",
+  PolicyFactories = "policyFactories"
+}
+
 export type SubgraphKnownLenderStatus = {
   __typename: "KnownLenderStatus";
   hooksAccess: SubgraphLenderHooksAccess;
@@ -12830,6 +14542,30 @@ export type SubgraphQuery = {
   hooksTemplates: SubgraphHooksTemplate[];
   knownLenderStatus?: Maybe<SubgraphKnownLenderStatus>;
   knownLenderStatuses: SubgraphKnownLenderStatus[];
+  kycaccount?: Maybe<SubgraphKycAccount>;
+  kycaccounts: SubgraphKycAccount[];
+  kycbankPolicies: SubgraphKycBankPolicy[];
+  kycbankPolicy?: Maybe<SubgraphKycBankPolicy>;
+  kycbitExpiries: SubgraphKycBitExpiry[];
+  kycbitExpiry?: Maybe<SubgraphKycBitExpiry>;
+  kycborrowerAllowance?: Maybe<SubgraphKycBorrowerAllowance>;
+  kycborrowerAllowances: SubgraphKycBorrowerAllowance[];
+  kycclosedMarketReclaim?: Maybe<SubgraphKycClosedMarketReclaim>;
+  kycclosedMarketReclaims: SubgraphKycClosedMarketReclaim[];
+  kycfactoryEvent?: Maybe<SubgraphKycFactoryEvent>;
+  kycfactoryEvents: SubgraphKycFactoryEvent[];
+  kycflagBank?: Maybe<SubgraphKycFlagBank>;
+  kycflagBanks: SubgraphKycFlagBank[];
+  kychooksAuthorization?: Maybe<SubgraphKycHooksAuthorization>;
+  kychooksAuthorizations: SubgraphKycHooksAuthorization[];
+  kychooksFactoryApproval?: Maybe<SubgraphKycHooksFactoryApproval>;
+  kychooksFactoryApprovals: SubgraphKycHooksFactoryApproval[];
+  kyckeeper?: Maybe<SubgraphKycKeeper>;
+  kyckeepers: SubgraphKycKeeper[];
+  kycregistries: SubgraphKycRegistry[];
+  kycregistry?: Maybe<SubgraphKycRegistry>;
+  kycregistryEvent?: Maybe<SubgraphKycRegistryEvent>;
+  kycregistryEvents: SubgraphKycRegistryEvent[];
   lenderAccount?: Maybe<SubgraphLenderAccount>;
   lenderAccounts: SubgraphLenderAccount[];
   lenderAuthorization?: Maybe<SubgraphLenderAuthorization>;
@@ -12897,6 +14633,10 @@ export type SubgraphQuery = {
   roleProvider?: Maybe<SubgraphRoleProvider>;
   roleProviderAdded?: Maybe<SubgraphRoleProviderAdded>;
   roleProviderAddeds: SubgraphRoleProviderAdded[];
+  roleProviderFactories: SubgraphRoleProviderFactory[];
+  roleProviderFactory?: Maybe<SubgraphRoleProviderFactory>;
+  roleProviderInstance?: Maybe<SubgraphRoleProviderInstance>;
+  roleProviderInstances: SubgraphRoleProviderInstance[];
   roleProviderRemoved?: Maybe<SubgraphRoleProviderRemoved>;
   roleProviderRemoveds: SubgraphRoleProviderRemoved[];
   roleProviderUpdated?: Maybe<SubgraphRoleProviderUpdated>;
@@ -13451,6 +15191,150 @@ export type SubgraphQueryKnownLenderStatusesArgs = {
   where?: InputMaybe<SubgraphKnownLenderStatus_Filter>;
 };
 
+export type SubgraphQueryKycaccountArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycaccountsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycAccount_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycAccount_Filter>;
+};
+
+export type SubgraphQueryKycbankPoliciesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBankPolicy_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBankPolicy_Filter>;
+};
+
+export type SubgraphQueryKycbankPolicyArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycbitExpiriesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBitExpiry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBitExpiry_Filter>;
+};
+
+export type SubgraphQueryKycbitExpiryArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycborrowerAllowanceArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycborrowerAllowancesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBorrowerAllowance_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+};
+
+export type SubgraphQueryKycclosedMarketReclaimArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycclosedMarketReclaimsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycClosedMarketReclaim_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycClosedMarketReclaim_Filter>;
+};
+
+export type SubgraphQueryKycfactoryEventArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycfactoryEventsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycFactoryEvent_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycFactoryEvent_Filter>;
+};
+
+export type SubgraphQueryKycflagBankArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycflagBanksArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycFlagBank_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycFlagBank_Filter>;
+};
+
+export type SubgraphQueryKychooksAuthorizationArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKychooksAuthorizationsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycHooksAuthorization_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+};
+
+export type SubgraphQueryKychooksFactoryApprovalArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKychooksFactoryApprovalsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycHooksFactoryApproval_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycHooksFactoryApproval_Filter>;
+};
+
+export type SubgraphQueryKyckeeperArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKyckeepersArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycKeeper_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycKeeper_Filter>;
+};
+
+export type SubgraphQueryKycregistriesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycRegistry_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycRegistry_Filter>;
+};
+
+export type SubgraphQueryKycregistryArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycregistryEventArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryKycregistryEventsArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycRegistryEvent_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphKycRegistryEvent_Filter>;
+};
+
 export type SubgraphQueryLenderAccountArgs = SubgraphQueryAccountAccessGrantedArgs;
 
 export type SubgraphQueryLenderAccountsArgs = {
@@ -13847,6 +15731,30 @@ export type SubgraphQueryRoleProviderAddedsArgs = {
   skip?: InputMaybe<Scalars["Int"]["input"]>;
   subgraphError?: Subgraph_SubgraphErrorPolicy_;
   where?: InputMaybe<SubgraphRoleProviderAdded_Filter>;
+};
+
+export type SubgraphQueryRoleProviderFactoriesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphRoleProviderFactory_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+};
+
+export type SubgraphQueryRoleProviderFactoryArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryRoleProviderInstanceArgs = SubgraphQueryAccountAccessGrantedArgs;
+
+export type SubgraphQueryRoleProviderInstancesArgs = {
+  block?: InputMaybe<SubgraphBlock_Height>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphRoleProviderInstance_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  subgraphError?: Subgraph_SubgraphErrorPolicy_;
+  where?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
 };
 
 export type SubgraphQueryRoleProviderRemovedArgs = SubgraphQueryAccountAccessGrantedArgs;
@@ -14502,6 +16410,7 @@ export type SubgraphRoleProvider = {
   isPullProvider: Scalars["Boolean"]["output"];
   isPushProvider: Scalars["Boolean"]["output"];
   providerAddress: Scalars["Bytes"]["output"];
+  providerInstance: SubgraphRoleProviderInstance;
   pullProviderIndex: Scalars["Int"]["output"];
   pushProviderIndex: Scalars["Int"]["output"];
   removedEvent?: Maybe<SubgraphRoleProviderRemoved>;
@@ -14694,6 +16603,389 @@ export enum SubgraphRoleProviderAdded_OrderBy {
   PushProviderIndex = "pushProviderIndex",
   TimeToLive = "timeToLive",
   TransactionHash = "transactionHash"
+}
+
+export type SubgraphRoleProviderFactory = {
+  __typename: "RoleProviderFactory";
+  address: Scalars["Bytes"]["output"];
+  administrator: Scalars["Bytes"]["output"];
+  allowances: SubgraphKycBorrowerAllowance[];
+  approvals: SubgraphKycHooksFactoryApproval[];
+  authorizations: SubgraphKycHooksAuthorization[];
+  deployedAtBlock: Scalars["BigInt"]["output"];
+  deployedAtTransaction: Scalars["Bytes"]["output"];
+  deploymentTarget: Scalars["Boolean"]["output"];
+  events: SubgraphKycFactoryEvent[];
+  id: Scalars["ID"]["output"];
+  kind: SubgraphRoleProviderKind;
+  pendingAdministrator?: Maybe<Scalars["Bytes"]["output"]>;
+  providers: SubgraphRoleProviderInstance[];
+  reclaims: SubgraphKycClosedMarketReclaim[];
+  registry: SubgraphKycRegistry;
+  slotReclamationEnabled: Scalars["Boolean"]["output"];
+};
+
+export type SubgraphRoleProviderFactoryAllowancesArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBorrowerAllowance_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+};
+
+export type SubgraphRoleProviderFactoryApprovalsArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycHooksFactoryApproval_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycHooksFactoryApproval_Filter>;
+};
+
+export type SubgraphRoleProviderFactoryAuthorizationsArgs = SubgraphKycBorrowerAllowanceHooksArgs;
+
+export type SubgraphRoleProviderFactoryEventsArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycFactoryEvent_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycFactoryEvent_Filter>;
+};
+
+export type SubgraphRoleProviderFactoryProvidersArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphRoleProviderInstance_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+};
+
+export type SubgraphRoleProviderFactoryReclaimsArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycClosedMarketReclaim_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycClosedMarketReclaim_Filter>;
+};
+
+export type SubgraphRoleProviderFactory_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  address?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  address_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  administrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  administrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  administrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  allowances_?: InputMaybe<SubgraphKycBorrowerAllowance_Filter>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderFactory_Filter>>>;
+  approvals_?: InputMaybe<SubgraphKycHooksFactoryApproval_Filter>;
+  authorizations_?: InputMaybe<SubgraphKycHooksAuthorization_Filter>;
+  deployedAtBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtTransaction?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deployedAtTransaction_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deploymentTarget?: InputMaybe<Scalars["Boolean"]["input"]>;
+  deploymentTarget_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  deploymentTarget_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  deploymentTarget_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  events_?: InputMaybe<SubgraphKycFactoryEvent_Filter>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  kind?: InputMaybe<SubgraphRoleProviderKind>;
+  kind_in?: InputMaybe<SubgraphRoleProviderKind[]>;
+  kind_not?: InputMaybe<SubgraphRoleProviderKind>;
+  kind_not_in?: InputMaybe<SubgraphRoleProviderKind[]>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderFactory_Filter>>>;
+  pendingAdministrator?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  pendingAdministrator_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  pendingAdministrator_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  providers_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  reclaims_?: InputMaybe<SubgraphKycClosedMarketReclaim_Filter>;
+  registry?: InputMaybe<Scalars["String"]["input"]>;
+  registry_?: InputMaybe<SubgraphKycRegistry_Filter>;
+  registry_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_gte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_lt?: InputMaybe<Scalars["String"]["input"]>;
+  registry_lte?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  registry_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  registry_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  slotReclamationEnabled?: InputMaybe<Scalars["Boolean"]["input"]>;
+  slotReclamationEnabled_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  slotReclamationEnabled_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  slotReclamationEnabled_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+};
+
+export enum SubgraphRoleProviderFactory_OrderBy {
+  Address = "address",
+  Administrator = "administrator",
+  Allowances = "allowances",
+  Approvals = "approvals",
+  Authorizations = "authorizations",
+  DeployedAtBlock = "deployedAtBlock",
+  DeployedAtTransaction = "deployedAtTransaction",
+  DeploymentTarget = "deploymentTarget",
+  Events = "events",
+  Id = "id",
+  Kind = "kind",
+  PendingAdministrator = "pendingAdministrator",
+  Providers = "providers",
+  Reclaims = "reclaims",
+  Registry = "registry",
+  RegistryAdministrator = "registry__administrator",
+  RegistryDeployedAtBlock = "registry__deployedAtBlock",
+  RegistryDeployedAtTransaction = "registry__deployedAtTransaction",
+  RegistryDeploymentTarget = "registry__deploymentTarget",
+  RegistryId = "registry__id",
+  RegistryPendingAdministrator = "registry__pendingAdministrator",
+  SlotReclamationEnabled = "slotReclamationEnabled"
+}
+
+export type SubgraphRoleProviderInstance = {
+  __typename: "RoleProviderInstance";
+  address: Scalars["Bytes"]["output"];
+  attachmentEnabled?: Maybe<Scalars["Boolean"]["output"]>;
+  attachments: SubgraphRoleProvider[];
+  bankPolicies: SubgraphKycBankPolicy[];
+  deployedAtBlock?: Maybe<Scalars["BigInt"]["output"]>;
+  deployedAtLogIndex?: Maybe<Scalars["BigInt"]["output"]>;
+  deployedAtTimestamp?: Maybe<Scalars["BigInt"]["output"]>;
+  deployedAtTransaction?: Maybe<Scalars["Bytes"]["output"]>;
+  deployer?: Maybe<Scalars["Bytes"]["output"]>;
+  deploymentFactory?: Maybe<SubgraphRoleProviderFactory>;
+  events: SubgraphKycFactoryEvent[];
+  id: Scalars["ID"]["output"];
+  kind: SubgraphRoleProviderKind;
+  policyHash?: Maybe<Scalars["Bytes"]["output"]>;
+  policyName?: Maybe<Scalars["String"]["output"]>;
+};
+
+export type SubgraphRoleProviderInstanceAttachmentsArgs = SubgraphHooksInstanceProvidersArgs;
+
+export type SubgraphRoleProviderInstanceBankPoliciesArgs = {
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  orderBy?: InputMaybe<SubgraphKycBankPolicy_OrderBy>;
+  orderDirection?: InputMaybe<SubgraphOrderDirection>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  where?: InputMaybe<SubgraphKycBankPolicy_Filter>;
+};
+
+export type SubgraphRoleProviderInstanceEventsArgs = SubgraphRoleProviderFactoryEventsArgs;
+
+export type SubgraphRoleProviderInstance_Filter = {
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<SubgraphBlockChangedFilter>;
+  address?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  address_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  address_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  and?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderInstance_Filter>>>;
+  attachmentEnabled?: InputMaybe<Scalars["Boolean"]["input"]>;
+  attachmentEnabled_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  attachmentEnabled_not?: InputMaybe<Scalars["Boolean"]["input"]>;
+  attachmentEnabled_not_in?: InputMaybe<Array<Scalars["Boolean"]["input"]>>;
+  attachments_?: InputMaybe<SubgraphRoleProvider_Filter>;
+  bankPolicies_?: InputMaybe<SubgraphKycBankPolicy_Filter>;
+  deployedAtBlock?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtBlock_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtBlock_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtLogIndex?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtLogIndex_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtLogIndex_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtTimestamp?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_gt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_gte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtTimestamp_lt?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_lte?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_not?: InputMaybe<Scalars["BigInt"]["input"]>;
+  deployedAtTimestamp_not_in?: InputMaybe<Array<Scalars["BigInt"]["input"]>>;
+  deployedAtTransaction?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deployedAtTransaction_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployedAtTransaction_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deployer?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deployer_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  deployer_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  deploymentFactory?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_?: InputMaybe<SubgraphRoleProviderFactory_Filter>;
+  deploymentFactory_contains?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_gt?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_gte?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  deploymentFactory_lt?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_lte?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  deploymentFactory_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  deploymentFactory_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  events_?: InputMaybe<SubgraphKycFactoryEvent_Filter>;
+  id?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_gte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  id_lt?: InputMaybe<Scalars["ID"]["input"]>;
+  id_lte?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not?: InputMaybe<Scalars["ID"]["input"]>;
+  id_not_in?: InputMaybe<Array<Scalars["ID"]["input"]>>;
+  kind?: InputMaybe<SubgraphRoleProviderKind>;
+  kind_in?: InputMaybe<SubgraphRoleProviderKind[]>;
+  kind_not?: InputMaybe<SubgraphRoleProviderKind>;
+  kind_not_in?: InputMaybe<SubgraphRoleProviderKind[]>;
+  or?: InputMaybe<Array<InputMaybe<SubgraphRoleProviderInstance_Filter>>>;
+  policyHash?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_gt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_gte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  policyHash_lt?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_lte?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_not?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
+  policyHash_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  policyName?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_contains?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_gt?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_gte?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  policyName_lt?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_lte?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  policyName_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  policyName_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export enum SubgraphRoleProviderInstance_OrderBy {
+  Address = "address",
+  AttachmentEnabled = "attachmentEnabled",
+  Attachments = "attachments",
+  BankPolicies = "bankPolicies",
+  DeployedAtBlock = "deployedAtBlock",
+  DeployedAtLogIndex = "deployedAtLogIndex",
+  DeployedAtTimestamp = "deployedAtTimestamp",
+  DeployedAtTransaction = "deployedAtTransaction",
+  Deployer = "deployer",
+  DeploymentFactory = "deploymentFactory",
+  DeploymentFactoryAddress = "deploymentFactory__address",
+  DeploymentFactoryAdministrator = "deploymentFactory__administrator",
+  DeploymentFactoryDeployedAtBlock = "deploymentFactory__deployedAtBlock",
+  DeploymentFactoryDeployedAtTransaction = "deploymentFactory__deployedAtTransaction",
+  DeploymentFactoryDeploymentTarget = "deploymentFactory__deploymentTarget",
+  DeploymentFactoryId = "deploymentFactory__id",
+  DeploymentFactoryKind = "deploymentFactory__kind",
+  DeploymentFactoryPendingAdministrator = "deploymentFactory__pendingAdministrator",
+  DeploymentFactorySlotReclamationEnabled = "deploymentFactory__slotReclamationEnabled",
+  Events = "events",
+  Id = "id",
+  Kind = "kind",
+  PolicyHash = "policyHash",
+  PolicyName = "policyName"
+}
+
+export enum SubgraphRoleProviderKind {
+  KycPolicy = "KYC_POLICY",
+  Unknown = "UNKNOWN"
 }
 
 export type SubgraphRoleProviderRemoved = {
@@ -15088,6 +17380,27 @@ export type SubgraphRoleProvider_Filter = {
   providerAddress_not?: InputMaybe<Scalars["Bytes"]["input"]>;
   providerAddress_not_contains?: InputMaybe<Scalars["Bytes"]["input"]>;
   providerAddress_not_in?: InputMaybe<Array<Scalars["Bytes"]["input"]>>;
+  providerInstance?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_?: InputMaybe<SubgraphRoleProviderInstance_Filter>;
+  providerInstance_contains?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_gt?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_gte?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  providerInstance_lt?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_lte?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_contains?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_contains_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_ends_with?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_ends_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_in?: InputMaybe<Array<Scalars["String"]["input"]>>;
+  providerInstance_not_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_not_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_starts_with?: InputMaybe<Scalars["String"]["input"]>;
+  providerInstance_starts_with_nocase?: InputMaybe<Scalars["String"]["input"]>;
   pullProviderIndex?: InputMaybe<Scalars["Int"]["input"]>;
   pullProviderIndex_gt?: InputMaybe<Scalars["Int"]["input"]>;
   pullProviderIndex_gte?: InputMaybe<Scalars["Int"]["input"]>;
@@ -15163,6 +17476,18 @@ export enum SubgraphRoleProvider_OrderBy {
   IsPullProvider = "isPullProvider",
   IsPushProvider = "isPushProvider",
   ProviderAddress = "providerAddress",
+  ProviderInstance = "providerInstance",
+  ProviderInstanceAddress = "providerInstance__address",
+  ProviderInstanceAttachmentEnabled = "providerInstance__attachmentEnabled",
+  ProviderInstanceDeployedAtBlock = "providerInstance__deployedAtBlock",
+  ProviderInstanceDeployedAtLogIndex = "providerInstance__deployedAtLogIndex",
+  ProviderInstanceDeployedAtTimestamp = "providerInstance__deployedAtTimestamp",
+  ProviderInstanceDeployedAtTransaction = "providerInstance__deployedAtTransaction",
+  ProviderInstanceDeployer = "providerInstance__deployer",
+  ProviderInstanceId = "providerInstance__id",
+  ProviderInstanceKind = "providerInstance__kind",
+  ProviderInstancePolicyHash = "providerInstance__policyHash",
+  ProviderInstancePolicyName = "providerInstance__policyName",
   PullProviderIndex = "pullProviderIndex",
   PushProviderIndex = "pushProviderIndex",
   RemovedEvent = "removedEvent",
@@ -20420,6 +22745,17 @@ export type SubgraphAnalyticsQueryMetadataFragment = {
   block: { __typename: "_Block_"; number: number; timestamp?: number | null; hash?: string | null };
 };
 
+export type SubgraphKycSnapshotFragment = {
+  __typename: "Query";
+  _meta?: SubgraphAnalyticsQueryMetadataFragment | null;
+  roleProviderFactories: Array<{
+    __typename: "RoleProviderFactory";
+    id: string;
+    deployedAtBlock: string;
+    registry: { __typename: "KYCRegistry"; id: string; deploymentTarget: boolean };
+  }>;
+};
+
 export type SubgraphAnalyticsTokenDataFragment = {
   __typename: "Token";
   id: string;
@@ -21854,6 +24190,137 @@ export type SubgraphGetWrappedMarketsPageQuery = {
   }>;
 };
 
+export type SubgraphGetKycPolicyCatalogQueryVariables = Exact<{
+  factory: Scalars["String"]["input"];
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  afterId?: Scalars["ID"]["input"];
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+export type SubgraphGetKycPolicyCatalogQuery = {
+  __typename: "Query";
+  roleProviderInstances: Array<{
+    __typename: "RoleProviderInstance";
+    id: string;
+    address: string;
+    policyName?: string | null;
+    policyHash?: string | null;
+    attachmentEnabled?: boolean | null;
+    deploymentFactory?: { __typename: "RoleProviderFactory"; id: string } | null;
+  }>;
+  _meta?: SubgraphAnalyticsQueryMetadataFragment | null;
+  roleProviderFactories: Array<{
+    __typename: "RoleProviderFactory";
+    id: string;
+    deployedAtBlock: string;
+    registry: { __typename: "KYCRegistry"; id: string; deploymentTarget: boolean };
+  }>;
+};
+
+export type SubgraphGetKycPolicyBanksQueryVariables = Exact<{
+  provider: Scalars["String"]["input"];
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+export type SubgraphGetKycPolicyBanksQuery = {
+  __typename: "Query";
+  kycbankPolicies: Array<{
+    __typename: "KYCBankPolicy";
+    bank: number;
+    requiredMask: string;
+    forbiddenMask: string;
+    provider: {
+      __typename: "RoleProviderInstance";
+      id: string;
+      policyHash?: string | null;
+      deploymentFactory?: { __typename: "RoleProviderFactory"; id: string } | null;
+    };
+  }>;
+  _meta?: SubgraphAnalyticsQueryMetadataFragment | null;
+  roleProviderFactories: Array<{
+    __typename: "RoleProviderFactory";
+    id: string;
+    deployedAtBlock: string;
+    registry: { __typename: "KYCRegistry"; id: string; deploymentTarget: boolean };
+  }>;
+};
+
+export type SubgraphGetKycAccountBankQueryVariables = Exact<{
+  account: Scalars["ID"]["input"];
+  bank: Scalars["ID"]["input"];
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+export type SubgraphGetKycAccountBankQuery = {
+  __typename: "Query";
+  kycaccount?: {
+    __typename: "KYCAccount";
+    id: string;
+    account: string;
+    registered: boolean;
+    lastChangedBlock?: string | null;
+    lastChangedTimestamp?: string | null;
+  } | null;
+  kycflagBank?: {
+    __typename: "KYCFlagBank";
+    id: string;
+    bank: number;
+    flags: string;
+    expiringMask: string;
+    lastKeeper?: string | null;
+    lastSourceId?: number | null;
+    lastWrittenBlock?: string | null;
+    lastWrittenTimestamp?: string | null;
+    lastChangedBlock?: string | null;
+    lastChangedTimestamp?: string | null;
+    expiries: Array<{ __typename: "KYCBitExpiry"; bit: number; expiresAt: string }>;
+  } | null;
+  _meta?: SubgraphAnalyticsQueryMetadataFragment | null;
+  roleProviderFactories: Array<{
+    __typename: "RoleProviderFactory";
+    id: string;
+    deployedAtBlock: string;
+    registry: { __typename: "KYCRegistry"; id: string; deploymentTarget: boolean };
+  }>;
+};
+
+export type SubgraphGetKycHooksEntitlementQueryVariables = Exact<{
+  borrower: Scalars["ID"]["input"];
+  hooks: Scalars["ID"]["input"];
+  block?: InputMaybe<SubgraphBlock_Height>;
+}>;
+
+export type SubgraphGetKycHooksEntitlementQuery = {
+  __typename: "Query";
+  kycborrowerAllowance?: {
+    __typename: "KYCBorrowerAllowance";
+    id: string;
+    borrower: string;
+    allowance: string;
+    usedSlots: string;
+  } | null;
+  kychooksAuthorization?: {
+    __typename: "KYCHooksAuthorization";
+    id: string;
+    hooksInstance: string;
+    hooksFactory: string;
+    approvedMarketCount: string;
+    reclaimedMarketCount: string;
+    authorized: boolean;
+    borrower: { __typename: "KYCBorrowerAllowance"; borrower: string };
+  } | null;
+  _meta?: SubgraphAnalyticsQueryMetadataFragment | null;
+  roleProviderFactories: Array<{
+    __typename: "RoleProviderFactory";
+    id: string;
+    deployedAtBlock: string;
+    registry: { __typename: "KYCRegistry"; id: string; deploymentTarget: boolean };
+  }>;
+};
+
 export const RoleProviderDataFragmentDoc = gql`
   fragment RoleProviderData on RoleProvider {
     id
@@ -22663,6 +25130,25 @@ export const AnalyticsQueryMetadataFragmentDoc = gql`
       number
       timestamp
       hash
+    }
+  }
+`;
+export const KycSnapshotFragmentDoc = gql`
+  fragment KycSnapshot on Query {
+    _meta(block: $block) {
+      ...AnalyticsQueryMetadata
+    }
+    roleProviderFactories(
+      first: 2
+      where: { kind: KYC_POLICY, deploymentTarget: true }
+      block: $block
+    ) {
+      id
+      deployedAtBlock
+      registry {
+        id
+        deploymentTarget
+      }
     }
   }
 `;
@@ -24703,4 +27189,135 @@ export const GetWrappedMarketsPageDocument = gql`
 export type GetWrappedMarketsPageQueryResult = Apollo.QueryResult<
   SubgraphGetWrappedMarketsPageQuery,
   SubgraphGetWrappedMarketsPageQueryVariables
+>;
+export const GetKycPolicyCatalogDocument = gql`
+  query getKycPolicyCatalog(
+    $factory: String!
+    $first: Int = 100
+    $skip: Int = 0
+    $afterId: ID! = ""
+    $block: Block_height
+  ) {
+    ...KycSnapshot
+    roleProviderInstances(
+      where: { deploymentFactory: $factory, kind: KYC_POLICY, id_gt: $afterId }
+      first: $first
+      skip: $skip
+      orderBy: id
+      orderDirection: asc
+      block: $block
+    ) {
+      id
+      address
+      policyName
+      policyHash
+      attachmentEnabled
+      deploymentFactory {
+        id
+      }
+    }
+  }
+  ${KycSnapshotFragmentDoc}
+  ${AnalyticsQueryMetadataFragmentDoc}
+`;
+export type GetKycPolicyCatalogQueryResult = Apollo.QueryResult<
+  SubgraphGetKycPolicyCatalogQuery,
+  SubgraphGetKycPolicyCatalogQueryVariables
+>;
+export const GetKycPolicyBanksDocument = gql`
+  query getKycPolicyBanks(
+    $provider: String!
+    $first: Int = 100
+    $skip: Int = 0
+    $block: Block_height
+  ) {
+    ...KycSnapshot
+    kycbankPolicies(
+      where: { provider: $provider }
+      first: $first
+      skip: $skip
+      orderBy: bank
+      orderDirection: asc
+      block: $block
+    ) {
+      bank
+      requiredMask
+      forbiddenMask
+      provider {
+        id
+        policyHash
+        deploymentFactory {
+          id
+        }
+      }
+    }
+  }
+  ${KycSnapshotFragmentDoc}
+  ${AnalyticsQueryMetadataFragmentDoc}
+`;
+export type GetKycPolicyBanksQueryResult = Apollo.QueryResult<
+  SubgraphGetKycPolicyBanksQuery,
+  SubgraphGetKycPolicyBanksQueryVariables
+>;
+export const GetKycAccountBankDocument = gql`
+  query getKycAccountBank($account: ID!, $bank: ID!, $block: Block_height) {
+    ...KycSnapshot
+    kycaccount(id: $account, block: $block) {
+      id
+      account
+      registered
+      lastChangedBlock
+      lastChangedTimestamp
+    }
+    kycflagBank(id: $bank, block: $block) {
+      id
+      bank
+      flags
+      expiringMask
+      lastKeeper
+      lastSourceId
+      lastWrittenBlock
+      lastWrittenTimestamp
+      lastChangedBlock
+      lastChangedTimestamp
+      expiries(first: 256, orderBy: bit) {
+        bit
+        expiresAt
+      }
+    }
+  }
+  ${KycSnapshotFragmentDoc}
+  ${AnalyticsQueryMetadataFragmentDoc}
+`;
+export type GetKycAccountBankQueryResult = Apollo.QueryResult<
+  SubgraphGetKycAccountBankQuery,
+  SubgraphGetKycAccountBankQueryVariables
+>;
+export const GetKycHooksEntitlementDocument = gql`
+  query getKycHooksEntitlement($borrower: ID!, $hooks: ID!, $block: Block_height) {
+    ...KycSnapshot
+    kycborrowerAllowance(id: $borrower, block: $block) {
+      id
+      borrower
+      allowance
+      usedSlots
+    }
+    kychooksAuthorization(id: $hooks, block: $block) {
+      id
+      hooksInstance
+      hooksFactory
+      borrower {
+        borrower
+      }
+      approvedMarketCount
+      reclaimedMarketCount
+      authorized
+    }
+  }
+  ${KycSnapshotFragmentDoc}
+  ${AnalyticsQueryMetadataFragmentDoc}
+`;
+export type GetKycHooksEntitlementQueryResult = Apollo.QueryResult<
+  SubgraphGetKycHooksEntitlementQuery,
+  SubgraphGetKycHooksEntitlementQueryVariables
 >;
