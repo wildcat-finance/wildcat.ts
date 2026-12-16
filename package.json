@@ -1,6 +1,6 @@
 {
   "name": "@wildcatfi/wildcat-sdk",
-  "version": "3.2.20-beta",
+  "version": "3.2.21-beta",
   "license": "MIT",
   "files": [
     "dist",
@@ -57,6 +57,7 @@
     "codegen": "yarn codegen:gql && yarn codegen:artifacts && yarn codegen:abi",
     "codegen:abi": "node scripts/generate-viem-abis.js",
     "codegen:artifacts": "hardhat compile",
+    "codegen:kyc": "node scripts/generate-kyc-queries.js",
     "codegen:gql": "graphql-codegen --config codegen.js",
     "codegen:schema": "graphql-codegen --config codegen.schema.js && prettier --write gql/v2.5-schema.graphql",
     "lint": "eslint src/ test/ --ext=ts",
@@ -67,6 +68,7 @@
     "test:access-preview": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/access/**/*.spec.ts\"",
     "test:abi": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/abi/**/*.spec.ts\"",
     "test:client": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/client/**/*.spec.ts\"",
+    "test:kyc": "yarn build && node --test test/kyc-index.integration.js",
     "test:market-model": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/market/**/*.spec.ts\"",
     "test:read-routing": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/read/**/*.spec.ts\"",
     "test:smoke": "NODE_OPTIONS='--max-old-space-size=2048' mocha --no-config --timeout 0 --require ts-node/register \"./test/smoke/**/*.spec.ts\"",

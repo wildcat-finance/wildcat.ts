@@ -121,9 +121,16 @@ export const getSubgraphFeatureAvailability = (
 
 export const SubgraphUrls: Record<SupportedChainId, string> = {
   [SupportedChainId.Sepolia]: `${GatewaySubgraphBaseUrl}/sepolia/v2.5.17`,
-  [SupportedChainId.Mainnet]: `${GatewaySubgraphBaseUrl}/mainnet/v2.0.31`,
-  [SupportedChainId.PlasmaTestnet]: `${GatewaySubgraphBaseUrl}/plasma-testnet/v2.0.31`,
-  [SupportedChainId.PlasmaMainnet]: `${GatewaySubgraphBaseUrl}/plasma-mainnet/v2.0.31`
+  [SupportedChainId.Mainnet]: `${GatewaySubgraphBaseUrl}/mainnet/v2.0.32`,
+  [SupportedChainId.PlasmaTestnet]: `${GatewaySubgraphBaseUrl}/plasma-testnet/v2.0.32`,
+  [SupportedChainId.PlasmaMainnet]: `${GatewaySubgraphBaseUrl}/plasma-mainnet/v2.0.32`
+};
+
+// The Sepolia market index still follows the previous KYC factory.
+// The dedicated KYC index on v2.1 tracks both generations.
+export const KycSubgraphUrls: Record<SupportedChainId, string> = {
+  ...SubgraphUrls,
+  [SupportedChainId.Sepolia]: `${GatewaySubgraphBaseUrl}/sepolia/v2.1.10`
 };
 
 export type SubgraphClientOptions = GatewayConnectionOptions & {
@@ -549,24 +556,29 @@ const getLegacySubgraphDeploymentMetadata = (
   }
 });
 
+const createLegacySubgraphClient = (
+  chainId: SupportedChainId,
+  connection: SubgraphConnection
+): ApolloClient<NormalizedCacheObject> => {
+  const client = new ApolloClient({
+    cache: new InMemoryCache(),
+    link: createSubgraphHttpLink(connection)
+  });
+  subgraphClientSchemaFamilies.set(client, "legacy-v2");
+  subgraphClientChainIds.set(client, chainId);
+  subgraphClientMetadataResolvers.set(client, async () =>
+    getLegacySubgraphDeploymentMetadata(chainId)
+  );
+  return client;
+};
+
 /** Construct a client for the chain's configured schema family. */
 export const createSubgraphClient = (
   chainId: SupportedChainId,
   options: string | SubgraphClientOptions = {}
 ): ApolloClient<NormalizedCacheObject> => {
   const connection = resolveSubgraphConnection(SubgraphUrls[chainId], options);
-  if (usesLegacySubgraphSchema(chainId)) {
-    const client = new ApolloClient({
-      cache: new InMemoryCache(),
-      link: createSubgraphHttpLink(connection)
-    });
-    subgraphClientSchemaFamilies.set(client, "legacy-v2");
-    subgraphClientChainIds.set(client, chainId);
-    subgraphClientMetadataResolvers.set(client, async () =>
-      getLegacySubgraphDeploymentMetadata(chainId)
-    );
-    return client;
-  }
+  if (usesLegacySubgraphSchema(chainId)) return createLegacySubgraphClient(chainId, connection);
 
   const validationLink = new ApolloLink(
     (operation, forward) =>
@@ -614,6 +626,22 @@ export const getSubgraphClient = (
   if (cachedClient) return cachedClient;
 
   const client = createSubgraphClient(chainId, connection);
+  subgraphClients.set(cacheKey, client);
+  return client;
+};
+
+/** KYC index for the active registry. Custom endpoints must serve the KYC schema. */
+export const getKycSubgraphClient = (
+  chainId: SupportedChainId,
+  options: string | SubgraphClientOptions = {}
+): ApolloClient<NormalizedCacheObject> => {
+  if (usesLegacySubgraphSchema(chainId)) return getSubgraphClient(chainId, options);
+  const connection = resolveSubgraphConnection(KycSubgraphUrls[chainId], options);
+  // A proxy can expose the same URL for both schema families. Keep the clients separate.
+  const cacheKey = "kyc:" + validationCacheKey(chainId, connection);
+  const cached = subgraphClients.get(cacheKey);
+  if (cached) return cached;
+  const client = createLegacySubgraphClient(chainId, connection);
   subgraphClients.set(cacheKey, client);
   return client;
 };

@@ -1,8 +1,18 @@
 import { expect } from "chai";
 import { utils, type providers } from "ethers";
-import { decodeFunctionData, encodeFunctionResult, getAddress, type Hex } from "viem";
+import {
+  decodeFunctionData,
+  encodeFunctionData,
+  encodeFunctionResult,
+  getAddress,
+  type Hex
+} from "viem";
 import {
   getKycPolicyHash,
+  isKycHooksFactoryApproved,
+  type KycBankReplacement,
+  type KycBankUpdate,
+  type KycBitExpiry,
   prepareAttachKycPolicy,
   prepareAuthorizeKycHooks,
   prepareRegisterKycLender,
@@ -109,10 +119,10 @@ describe("KYC v2 policy and registry transactions", () => {
         data: prepareRegisterKycLender(factory).data as Hex
       }).functionName
     ).to.equal("register");
-    const replacements = [
+    const replacements: KycBankReplacement[] = [
       { account: lender, bank: 0, flags: KycMasks.verified, sourceId: KycSources.wildcat }
     ];
-    const updates = [
+    const updates: KycBankUpdate[] = [
       {
         account: lender,
         bank: 0,
@@ -121,16 +131,45 @@ describe("KYC v2 policy and registry transactions", () => {
         sourceId: KycSources.wildcat
       }
     ];
-    const expiries = [{ account: lender, bank: 0, bit: 129, expiresAt: 4294967295 }];
-    expect(
-      decodeFunctionData({
+    const expiries: KycBitExpiry[] = [
+      { account: lender, bank: 0, bit: 129, expiresAt: 4294967295 }
+    ];
+    const data = prepareSyncKycFlags(factory, { replacements, updates, expiries }).data as Hex;
+    expect(data).to.equal(
+      encodeFunctionData({
         abi: kycRegistryAbi,
-        data: prepareSyncKycFlags(factory, { replacements, updates, expiries }).data as Hex
+        functionName: "syncFlags",
+        args: [replacements, updates, expiries]
       })
-    ).to.deep.equal({ functionName: "syncFlags", args: [replacements, updates, expiries] });
+    );
+    expect(decodeFunctionData({ abi: kycRegistryAbi, data })).to.deep.equal({
+      functionName: "syncFlags",
+      args: [replacements, updates, expiries]
+    });
   });
 
-  it("identifies canonical policies once per address in a batch and preserves other providers", async () => {
+  it("checks the selected hooks factory against the policy factory before attachment", async () => {
+    const rpc = {
+      send: async (method: string, [call]: [{ to: string; data: Hex }]) => {
+        expect(method).to.equal("eth_call");
+        expect(call.to).to.equal(factory);
+        const { functionName, args } = decodeFunctionData({
+          abi: kycRoleProviderFactoryAbi,
+          data: call.data
+        });
+        expect(functionName).to.equal("isApprovedHooksFactory");
+        return encodeFunctionResult({
+          abi: kycRoleProviderFactoryAbi,
+          functionName: "isApprovedHooksFactory",
+          result: args![0] === marketFactory
+        });
+      }
+    } as unknown as providers.Provider;
+    expect(await isKycHooksFactoryApproved(rpc, factory, marketFactory)).to.equal(true);
+    expect(await isKycHooksFactoryApproved(rpc, factory, hooks)).to.equal(false);
+  });
+
+  it("recognizes both Sepolia generations without probing the pilot or repeating lookups", async () => {
     const chain = SupportedChainId.Sepolia;
     const pilot = getDeploymentAddress(chain, "KYCRoleProvider");
     const attached = (addresses: string[]) =>
@@ -143,21 +182,24 @@ describe("KYC v2 policy and registry transactions", () => {
         })),
         pushProviders: []
       } as unknown as AnyHooksInstanceDataStructOutput);
-    const instances = [attached([provider, lender, pilot]), attached([provider])];
+    const previousFactory = "0xa658f9c41a93be2b2e75c0c759c6ee42777515e8";
+    const currentFactory = getDeploymentAddress(chain, "KYCRoleProviderFactory").toLowerCase();
+    const previousProvider = addr(6);
+    const instances = [attached([provider, lender, pilot]), attached([provider, previousProvider])];
     const queried: string[] = [];
     const rpc = {
       send: async (method: string, [call]: [{ to: string; data: Hex }]) => {
         expect(method).to.equal("eth_call");
-        expect(call.to.toLowerCase()).to.equal(
-          getDeploymentAddress(chain, "KYCRoleProviderFactory").toLowerCase()
-        );
+        const target = call.to.toLowerCase();
         const { args } = decodeFunctionData({ abi: kycRoleProviderFactoryAbi, data: call.data });
         const address = String(args![0]);
-        queried.push(address);
+        queried.push(target + ":" + address);
         return encodeFunctionResult({
           abi: kycRoleProviderFactoryAbi,
           functionName: "isRoleProvider",
-          result: address === provider
+          result:
+            (target === currentFactory && address === provider) ||
+            (target === previousFactory && address === previousProvider)
         });
       }
     } as unknown as providers.Provider;
@@ -169,12 +211,21 @@ describe("KYC v2 policy and registry transactions", () => {
       [historic]
     );
     expect(roleProvidersFromLensData(chain, historic)[0].kind).to.equal("unknown");
-    expect(queried).to.have.members([provider, lender]);
+    expect(queried).to.have.members([
+      currentFactory + ":" + provider,
+      currentFactory + ":" + lender,
+      currentFactory + ":" + previousProvider,
+      previousFactory + ":" + lender,
+      previousFactory + ":" + previousProvider
+    ]);
     expect(roleProvidersFromLensData(chain, instances[0]).map((x) => x.kind)).to.deep.equal([
       "kyc-policy",
       "unknown",
       "kyc"
     ]);
-    expect(roleProvidersFromLensData(chain, instances[1])[0].kind).to.equal("kyc-policy");
+    expect(roleProvidersFromLensData(chain, instances[1]).map((x) => x.kind)).to.deep.equal([
+      "kyc-policy",
+      "kyc-policy"
+    ]);
   });
 });

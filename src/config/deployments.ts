@@ -68,6 +68,8 @@ const HooksFactoryDeploymentNamesByMarketKind: Record<
 
 export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
   [SupportedChainId.Mainnet]: {
+    KYCRegistry: "0x7f8C54c7eF1c549582Fd5f616777cE528c30eB34",
+    KYCRoleProviderFactory: "0x2C985cD00C07caFc9Ba47DF872933e89c73E5c5f",
     HooksFactoryStandard: "0xdd7dd3b5076cf89440d05585ff56d246386207be",
     MarketLens: "0xf1D516954f96c1363f8b0aE48D79c8ddE6237847",
     MarketLensV2: "0xfDA5C5B96bb198D2fca1A01d759620B64Ae5afE7",
@@ -92,8 +94,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
     MockERC20Factory: "0x54A3103904977DCb3C2fB782059F5431db90C96e",
     AccessListRoleProviderFactory: "0xE6D5bDd5011568C46fAf257cf426Ea822bC4255F",
     KYCRoleProvider: "0x231ee08A700DdAe6FeD989D797BCa1e18f198aA8",
-    KYCRegistry: "0x14CF89a3AB6D624236fc10B6c8148e5a845861D2",
-    KYCRoleProviderFactory: "0xA658f9c41a93BE2B2e75C0C759c6ee42777515E8",
+    KYCRegistry: "0xE17f4C193818aE129D09d0e8Cb939B0d83C0E38A",
+    KYCRoleProviderFactory: "0x47499004DB143bE8f18028446828d3A3526031C6",
     WildcatBorrowerIdentityRegistry: "0xc2cF90781595203D1e75c28246b306C95d4b8b21",
     WildcatArchController: "0xC003f20F2642c76B81e5e1620c6D8cdEE826408f",
     WildcatMarketControllerFactory: "0xEb97C8E52d7Fdf978a64a538F28271Fd8499b864",
@@ -106,6 +108,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
     Wildcat4626WrapperFactory: "0x21017078c8f135b897D952d332FA4F29884dCccA"
   },
   [SupportedChainId.PlasmaTestnet]: {
+    KYCRegistry: "0x5F82bfF12Dff736055A0E1841996e31A7a6b5Fc3",
+    KYCRoleProviderFactory: "0x95A68702fE2e413a2E007B7CD79BE0680eCC2fc8",
     HooksFactoryStandard: "0x5Ad00b665eA71E27628D75102B1497CC75E531FB",
     MarketLensV2: "0xBA370992D7041b5C3B9AEBc61E0CC52C57138918",
     MockArchControllerOwner: "0x2BF8b4eA29259C01eB2Cc6BF6bd21A6F4D23fD8f",
@@ -117,6 +121,8 @@ export const Deployments: Record<SupportedChainId, NetworkDeployments> = {
     OpenAccessRoleProvider: "0xC9490f78A131c51829cda5C4455E88CAAc6246f0"
   },
   [SupportedChainId.PlasmaMainnet]: {
+    KYCRegistry: "0x5F82bfF12Dff736055A0E1841996e31A7a6b5Fc3",
+    KYCRoleProviderFactory: "0x95A68702fE2e413a2E007B7CD79BE0680eCC2fc8",
     HooksFactoryStandard: "0xB46bae25AC6D23148531ed1853a8881FD842E517",
     MarketLensV2: "0x7e5d6d9f9a2091dD781118514F5397A8107c81c5",
     WildcatArchController: "0xdb2e0DE97d6d96aa56754635704a4273E0F348ae",

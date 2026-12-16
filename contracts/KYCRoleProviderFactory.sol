@@ -147,6 +147,8 @@ interface KYCRoleProviderFactory {
 
   error MarketAlreadyReclaimed();
 
+  error MarketHasOutstandingSupply();
+
   error MarketIndexOutOfBounds();
 
   error MarketNotClosed();

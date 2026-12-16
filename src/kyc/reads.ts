@@ -1,4 +1,4 @@
-import { getAddress, zeroAddress } from "viem";
+import { getAddress, zeroAddress, type Address } from "viem";
 import { kycRegistryAbi, kycRoleProviderV2Abi, kycRoleProviderFactoryAbi } from "../abi";
 import { getViemPublicClientFromEthers } from "../internal/ethers-viem";
 import type { SignerOrProvider } from "../types";
@@ -9,7 +9,7 @@ export const findKycPolicyProvider = async (
   provider: SignerOrProvider,
   factory: string,
   policies: readonly KycBankPolicy[]
-) => {
+): Promise<Address | undefined> => {
   const address = await getViemPublicClientFromEthers(provider).readContract({
     address: getAddress(factory),
     abi: kycRoleProviderFactoryAbi,
@@ -19,14 +19,21 @@ export const findKycPolicyProvider = async (
   return address === zeroAddress ? undefined : address;
 };
 
-export const getKycPolicyBanks = (provider: SignerOrProvider, policy: string) =>
+export const getKycPolicyBanks = (
+  provider: SignerOrProvider,
+  policy: string
+): Promise<readonly KycBankPolicy[]> =>
   getViemPublicClientFromEthers(provider).readContract({
     address: getAddress(policy),
     abi: kycRoleProviderV2Abi,
     functionName: "policies"
   });
 
-export const meetsKycPolicy = (provider: SignerOrProvider, policy: string, account: string) =>
+export const meetsKycPolicy = (
+  provider: SignerOrProvider,
+  policy: string,
+  account: string
+): Promise<boolean> =>
   getViemPublicClientFromEthers(provider).readContract({
     address: getAddress(policy),
     abi: kycRoleProviderV2Abi,
@@ -40,7 +47,7 @@ export const getKycPolicyCredential = (
   policy: string,
   hooks: string,
   account: string
-) =>
+): Promise<number> =>
   getViemPublicClientFromEthers(provider).readContract({
     account: getAddress(hooks),
     address: getAddress(policy),
@@ -54,7 +61,13 @@ export const getKycLenderBank = async (
   registry: string,
   account: string,
   bank: number
-) => {
+): Promise<{
+  blockNumber: bigint;
+  registered: boolean;
+  flags: bigint;
+  expiringMask: bigint;
+  expiries: Array<{ bit: number; expiresAt: number }>;
+}> => {
   const client = getViemPublicClientFromEthers(provider);
   const blockNumber = await client.getBlockNumber({ cacheTime: 0 });
   const contract = { address: getAddress(registry), abi: kycRegistryAbi, blockNumber } as const;
@@ -81,11 +94,24 @@ export const getKycLenderBank = async (
   return { blockNumber, registered, flags, expiringMask, expiries };
 };
 
+/** Check the actual hooks factory before preparing an attachment or authorization. */
+export const isKycHooksFactoryApproved = (
+  provider: SignerOrProvider,
+  policyFactory: string,
+  hooksFactory: string
+): Promise<boolean> =>
+  getViemPublicClientFromEthers(provider).readContract({
+    address: getAddress(policyFactory),
+    abi: kycRoleProviderFactoryAbi,
+    functionName: "isApprovedHooksFactory",
+    args: [getAddress(hooksFactory)]
+  });
+
 export const getKycBorrowerAllowance = async (
   provider: SignerOrProvider,
   factory: string,
   borrower: string
-) => {
+): Promise<{ blockNumber: bigint; allowance: number; usedSlots: number }> => {
   const client = getViemPublicClientFromEthers(provider);
   const blockNumber = await client.getBlockNumber({ cacheTime: 0 });
   const contract = {
@@ -105,7 +131,15 @@ export const getKycHooksAuthorization = async (
   provider: SignerOrProvider,
   factory: string,
   hooks: string
-) => {
+): Promise<{
+  blockNumber: bigint;
+  overage: bigint;
+  authorized: boolean;
+  hooksFactory: Address;
+  borrower: Address;
+  approvedMarketCount: number;
+  reclaimedMarketCount: number;
+}> => {
   const client = getViemPublicClientFromEthers(provider);
   const blockNumber = await client.getBlockNumber({ cacheTime: 0 });
   const contract = {

@@ -1,4 +1,5 @@
 import { iOpenTermHooksAbi, kycRegistryAbi, kycRoleProviderFactoryAbi } from "../abi";
+import type { PreparedTransaction } from "../types";
 import { prepareTransaction } from "../utils/viem-encoding";
 import {
   encodeKycPolicyAttachment,
@@ -10,10 +11,14 @@ import {
   type KycPolicyAttachment
 } from "./policy";
 
-export const prepareRegisterKycLender = (registry: string) =>
+export const prepareRegisterKycLender = (registry: string): PreparedTransaction =>
   prepareTransaction({ to: registry, abi: kycRegistryAbi, functionName: "register" });
 
-export const prepareSetKycKeeper = (registry: string, keeper: string, allowed: boolean) =>
+export const prepareSetKycKeeper = (
+  registry: string,
+  keeper: string,
+  allowed: boolean
+): PreparedTransaction =>
   prepareTransaction({
     to: registry,
     abi: kycRegistryAbi,
@@ -33,7 +38,7 @@ export const prepareSyncKycFlags = (
     updates?: readonly KycBankUpdate[];
     expiries?: readonly KycBitExpiry[];
   }
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: registry,
     abi: kycRegistryAbi,
@@ -45,7 +50,7 @@ export const prepareDeployKycPolicy = (
   factory: string,
   name: string,
   policies: readonly KycBankPolicy[]
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -57,7 +62,7 @@ export const prepareSetKycBorrowerAllowance = (
   factory: string,
   borrower: string,
   allowance: number
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -69,7 +74,7 @@ export const prepareSetKycHooksFactory = (
   factory: string,
   hooksFactory: string,
   allowed: boolean
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -81,7 +86,7 @@ export const prepareSetKycProviderAttachmentEnabled = (
   factory: string,
   policy: string,
   enabled: boolean
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -89,7 +94,10 @@ export const prepareSetKycProviderAttachmentEnabled = (
     args: [policy, enabled]
   });
 
-export const prepareSetKycSlotReclamationEnabled = (factory: string, enabled: boolean) =>
+export const prepareSetKycSlotReclamationEnabled = (
+  factory: string,
+  enabled: boolean
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -103,7 +111,7 @@ export const prepareAttachKycPolicy = (
   policyFactory: string,
   inputs: KycPolicyAttachment,
   timeToLive = 0
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: hooks,
     abi: iOpenTermHooksAbi,
@@ -117,7 +125,7 @@ export const prepareAuthorizeKycHooks = (
   hooks: string,
   targetApprovedMarketCount: number,
   closedMarketsToReclaim: readonly KycClosedMarketClaim[] = []
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -129,7 +137,7 @@ export const prepareReduceKycUnusedSlots = (
   factory: string,
   hooks: string,
   newApprovedMarketCount: number
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -137,7 +145,10 @@ export const prepareReduceKycUnusedSlots = (
     args: [hooks, newApprovedMarketCount]
   });
 
-export const prepareMigrateKycHooksBorrower = (factory: string, hooks: string) =>
+export const prepareMigrateKycHooksBorrower = (
+  factory: string,
+  hooks: string
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,
@@ -148,7 +159,7 @@ export const prepareMigrateKycHooksBorrower = (factory: string, hooks: string) =
 export const prepareReclaimKycClosedMarkets = (
   factory: string,
   claims: readonly KycClosedMarketClaim[]
-) =>
+): PreparedTransaction =>
   prepareTransaction({
     to: factory,
     abi: kycRoleProviderFactoryAbi,

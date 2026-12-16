@@ -1,0 +1,123 @@
+# These operations use the KYC release schema. The v2.5 market schema and its
+# existing getKyc* documents remain available for the previous deployment.
+# Keep the deployment check in the same indexed snapshot as the requested data.
+fragment KycSnapshot on Query {
+  _meta(block: $block) {
+    deployment
+    hasIndexingErrors
+    block {
+      number
+      timestamp
+      hash
+    }
+  }
+  roleProviderFactories(
+    first: 2
+    where: { kind: KYC_POLICY, deploymentTarget: true }
+    block: $block
+  ) {
+    id
+    deployedAtBlock
+    registry {
+      id
+      deploymentTarget
+    }
+  }
+}
+
+query getIndexedKycPolicyCatalog(
+  $factory: String!
+  $first: Int = 100
+  $skip: Int = 0
+  $afterId: ID! = ""
+  $block: Block_height
+) {
+  ...KycSnapshot
+  roleProviderInstances(
+    where: { deploymentFactory: $factory, kind: KYC_POLICY, id_gt: $afterId }
+    first: $first
+    skip: $skip
+    orderBy: id
+    orderDirection: asc
+    block: $block
+  ) {
+    id
+    address
+    policyName
+    policyHash
+    attachmentEnabled
+    deploymentFactory { id }
+  }
+}
+
+query getIndexedKycPolicyBanks(
+  $provider: String!
+  $first: Int = 100
+  $skip: Int = 0
+  $block: Block_height
+) {
+  ...KycSnapshot
+  kycbankPolicies(
+    where: { provider: $provider }
+    first: $first
+    skip: $skip
+    orderBy: bank
+    orderDirection: asc
+    block: $block
+  ) {
+    bank
+    requiredMask
+    forbiddenMask
+    provider {
+      id
+      policyHash
+      deploymentFactory { id }
+    }
+  }
+}
+
+query getIndexedKycAccountBank($account: ID!, $bank: ID!, $block: Block_height) {
+  ...KycSnapshot
+  kycaccount(id: $account, block: $block) {
+    id
+    account
+    registered
+    lastChangedBlock
+    lastChangedTimestamp
+  }
+  kycflagBank(id: $bank, block: $block) {
+    id
+    bank
+    flags
+    expiringMask
+    lastKeeper
+    lastSourceId
+    lastWrittenBlock
+    lastWrittenTimestamp
+    lastChangedBlock
+    lastChangedTimestamp
+    expiries(first: 256, orderBy: bit) {
+      bit
+      expiresAt
+    }
+  }
+}
+
+query getIndexedKycHooksEntitlement($borrower: ID!, $hooks: ID!, $block: Block_height) {
+  ...KycSnapshot
+  kycborrowerAllowance(id: $borrower, block: $block) {
+    id
+    borrower
+    allowance
+    usedSlots
+  }
+  kychooksAuthorization(id: $hooks, block: $block) {
+    id
+    hooksInstance
+    hooksFactory
+    borrower { borrower }
+    approvedMarketCount
+    reclaimedMarketCount
+    authorized
+  }
+}

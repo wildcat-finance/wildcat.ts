@@ -1,7 +1,16 @@
-import { encodeAbiParameters, getAddress, keccak256, parseAbiParameters, type Hex } from "viem";
+import {
+  encodeAbiParameters,
+  getAddress,
+  keccak256,
+  parseAbiParameters,
+  type Address,
+  type Hex
+} from "viem";
 
 export const KycBanks = { core: 0, countries: 1 } as const;
-export const KycSources = { wildcat: 1, soma: 2 } as const;
+
+/** BankUpdated event source IDs, independent of the flags stored in each bank. */
+export const KycSources = { wildcat: 1, soma: 2, redstone: 3 } as const;
 
 export const KycMasks = {
   blacklisted: 1n << 0n,
@@ -16,23 +25,29 @@ export const KycMasks = {
   countryUS: 1n << 64n,
   countryNonUS: 1n << 65n,
   sourceSoma: 1n << 128n,
-  sourceWildcat: 1n << 129n
+  sourceWildcat: 1n << 129n,
+  sanctioned: 1n << 160n
 } as const;
 
 export type KycBankPolicy = { bank: number; requiredMask: bigint; forbiddenMask: bigint };
-export type KycBankReplacement = { account: string; bank: number; flags: bigint; sourceId: number };
+export type KycBankReplacement = {
+  account: Address;
+  bank: number;
+  flags: bigint;
+  sourceId: number;
+};
 export type KycBankUpdate = {
-  account: string;
+  account: Address;
   bank: number;
   setMask: bigint;
   clearMask: bigint;
   sourceId: number;
 };
-export type KycBitExpiry = { account: string; bank: number; bit: number; expiresAt: number };
-export type KycClosedMarketClaim = { hooksInstance: string; marketIndex: bigint };
+export type KycBitExpiry = { account: Address; bank: number; bit: number; expiresAt: number };
+export type KycClosedMarketClaim = { hooksInstance: Address; marketIndex: bigint };
 export type KycPolicyAttachment = {
-  hooksFactory: string;
-  provider: string;
+  hooksFactory: Address;
+  provider: Address;
   targetApprovedMarketCount: number;
   closedMarketsToReclaim?: readonly KycClosedMarketClaim[];
 };

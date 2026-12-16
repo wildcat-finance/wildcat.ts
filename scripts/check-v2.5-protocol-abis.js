@@ -3,8 +3,12 @@ const path = require("path");
 const { ethers } = require("ethers");
 
 const artifacts = process.argv[2];
+// The registry and policy contracts can ship independently of the market release.
+const kycArtifacts = process.argv[3] ?? artifacts;
 if (!artifacts)
-  throw new Error("Usage: node scripts/check-v2.5-protocol-abis.js <protocol deploy-out>");
+  throw new Error(
+    "Usage: node scripts/check-v2.5-protocol-abis.js <protocol deploy-out> [kyc ir-out]"
+  );
 const targets = {
   MarketLens: "MarketLensV2_5",
   HooksFactory: "HooksFactoryV2_5",
@@ -33,7 +37,13 @@ const shape = (entry) =>
 let checked = 0;
 for (const [source, target] of Object.entries(targets)) {
   const sourceAbi = JSON.parse(
-    fs.readFileSync(path.join(artifacts, `${source}.sol`, `${source}.json`))
+    fs.readFileSync(
+      path.join(
+        source.startsWith("KYC") ? kycArtifacts : artifacts,
+        `${source}.sol`,
+        `${source}.json`
+      )
+    )
   ).abi;
   const localAbi = JSON.parse(
     fs.readFileSync(

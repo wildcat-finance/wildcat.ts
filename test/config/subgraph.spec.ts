@@ -21,6 +21,8 @@ import {
   fetchIndexerDeploymentMetadata,
   getSubgraphClientDeploymentMetadata,
   getSubgraphClient,
+  getKycSubgraphClient,
+  getSubgraphClientSchemaFamily,
   getSubgraphCompatibilityIssues,
   validateSubgraphEndpoint
 } from "../../src/config";
@@ -102,16 +104,28 @@ describe("V2.5 subgraph endpoint compatibility", () => {
 
   it("uses the mainnet subgraph that indexes ERC-4626 wrappers", () => {
     expect(SubgraphUrls[SupportedChainId.Mainnet]).to.equal(
-      "https://graph.wildcat.finance/mainnet/v2.0.31"
+      "https://graph.wildcat.finance/mainnet/v2.0.32"
     );
   });
 
-  it("pins both Plasma chains to v2.0.31", () => {
+  it("shares production KYC clients and isolates Sepolia by schema and bearer", () => {
+    const proxy = { endpoint: "/graph", bearerToken: "a" };
+    const { Mainnet, Sepolia } = SupportedChainId;
+    expect(getKycSubgraphClient(Mainnet, proxy)).to.equal(getSubgraphClient(Mainnet, proxy));
+    const kyc = getKycSubgraphClient(Sepolia, proxy);
+    expect(kyc).to.equal(getKycSubgraphClient(Sepolia, proxy));
+    expect(kyc).not.to.equal(getSubgraphClient(Sepolia, proxy));
+    expect(kyc).not.to.equal(getKycSubgraphClient(Sepolia, { ...proxy, bearerToken: "b" }));
+    expect(getSubgraphClientSchemaFamily(kyc)).to.equal("legacy-v2");
+    expect(getSubgraphClientSchemaFamily(getSubgraphClient(Sepolia, proxy))).to.equal("v2.5");
+  });
+
+  it("pins both Plasma chains to v2.0.32", () => {
     expect(SubgraphUrls[SupportedChainId.PlasmaTestnet]).to.equal(
-      "https://graph.wildcat.finance/plasma-testnet/v2.0.31"
+      "https://graph.wildcat.finance/plasma-testnet/v2.0.32"
     );
     expect(SubgraphUrls[SupportedChainId.PlasmaMainnet]).to.equal(
-      "https://graph.wildcat.finance/plasma-mainnet/v2.0.31"
+      "https://graph.wildcat.finance/plasma-mainnet/v2.0.32"
     );
   });
 

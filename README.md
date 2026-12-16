@@ -22,12 +22,13 @@
 
 The most likely scenario for working in this repo is while also working on app side. Theres a section below specifically on _how_ to manage this as a local dependency.
 
-SDK 3.2.20-beta uses the v2.0.31 subgraphs on Ethereum mainnet, Plasma mainnet,
-and Plasma testnet.
-[Release notes](docs/releases/3.2.20-beta.md)
+[SDK 3.2.21-beta](docs/releases/3.2.21-beta.md) includes the current KYC registry and
+policy factory on all four networks. Ethereum and both Plasma networks use v2.0.32.
+On Sepolia, use `getSubgraphClient` for v2.5.17 markets and `getKycSubgraphClient`
+for v2.1.10 KYC records. The two indexes track different factory generations.
 
-On Sepolia, 3.2.19-beta uses the v2.5.10 markets, KYC registry and policy
-factory, and v2.5.17 subgraph. [Release notes](docs/releases/3.2.19-beta.md)
+[3.2.20-beta](docs/releases/3.2.20-beta.md) covers wrapper discovery.
+[3.2.19-beta](docs/releases/3.2.19-beta.md) covers the v2.5.10 market deployment.
 The [3.2.18-beta notes](docs/releases/3.2.18-beta.md) describe the earlier shared KYC provider.
 The [3.2.16-beta release notes](docs/releases/3.2.16-beta.md) cover zero-penalty-APR
 legacy default validation. The [3.2.15-beta release notes](docs/releases/3.2.15-beta.md) cover the shared
@@ -273,12 +274,10 @@ For local development inside this repo run `yarn build` (or `npm run build`) to 
 
 ## Development Workflow
 
-- **Code generation**: run `yarn codegen` whenever contracts in `contracts/` or
-  GraphQL fragments in `gql/` change. This invokes:
-  - `yarn codegen:gql` → rebuilds typed gql from the checked-in Graph API schema
-  - `yarn codegen:artifacts` → rebuilds Hardhat artifacts
-  - `yarn codegen:abi` → regenerates viem ABI constants from artifacts
-- **Build**: `yarn build` (or `npm run build`) outputs the package defined by `tsconfig.prod.json`.
+Run `yarn codegen` to rebuild market documents, Hardhat artifacts and viem ABI constants.
+Run `yarn codegen:kyc` separately after editing `gql/kyc.graphql`. It uses the Sepolia
+v2.1.10 Graph API schema from Goldsky. `WILDCAT_KYC_SCHEMA` can point to a local
+introspection file or a compatible endpoint. Run `yarn build` to compile the package.
 
 Run `WILDCAT_SUBGRAPH_SCHEMA=<endpoint> yarn codegen:schema` to refresh the
 checked-in Graph API schema from a deployed endpoint. `WILDCAT_SUBGRAPH_SCHEMA`
@@ -286,8 +285,8 @@ may also override the checked-in schema for `yarn codegen:gql`. The subgraph
 repository's entity SDL is not enough: Graph Node adds the query roots, filters,
 ordering fields, and pagination types used by SDK operations.
 
-`src/gql/graphql.ts` is generated output and is excluded from ESLint. Validate
-its source documents through `yarn codegen:gql`; do not hand-edit the file.
+The generators write `src/gql/graphql.ts` and `src/gql/kyc.ts`. Edit their source
+documents in `gql/` and regenerate the corresponding output.
 
 ## App Integration Testing
 
