@@ -24,10 +24,12 @@ For local development inside this repo run `yarn build` (or `npm run build`) to 
 
 ## 3.1 Compatibility
 
-SDK `3.1.23` adds the KYC v2 contract ABIs, flag constants and Sepolia addresses,
-and a fix for live refreshable credentials, to the `3.1.22` consumer surface. See
-[the v3.1.23 release note](./docs/V3_1_23_KYC.md). It targets the same maintained
-V2.0/V2.1 subgraph family:
+SDK `3.1.23-beta` added the KYC v2 contract ABIs, flag constants and Ethereum
+Sepolia addresses. `3.1.24-beta` fixes previews that stayed `Ready` after a
+pull credential with a positive TTL expired. The KYC address types now work with
+viem's `encodeFunctionData`. [3.1.24-beta release notes](./docs/V3_1_24_KYC.md)
+
+The 3.1 SDK uses these V2.0/V2.1 subgraphs by default.
 
 | Chain            | Subgraph                 |
 | ---------------- | ------------------------ |
@@ -148,16 +150,12 @@ To validate SDK changes against `wildcat-app-v2`:
 
 ## Releases
 
-The maintenance `3.1.18` release uses npm's `latest` tag after its subgraph replay
-checks pass. Follow [its release note](./docs/V3_1_18_WRAPPER_DISCOVERY.md); the
-V2.5 `3.2.x` line remains separate under `beta`.
-
-For the separate V2.5 beta release line:
-
-- `npm publish --tag beta `
+Publish the tested 3.1.x prerelease tarball with the npm dist-tag `beta-3.1`.
+Use `latest` for stable 3.1.x releases and `beta` for V2.5 SDK prereleases
+(3.2.x). [3.1.24-beta publish instructions](./docs/V3_1_24_KYC.md#package-and-publish)
 
 ## Branch Strategy
 
 - `main`: latest supported release branch. Publish production npm releases (`npm publish` or `yarn npm publish`).
-- `develop`: integration branch. Publish beta releases with `npm publish --tag beta` (or the yarn equivalent).
+- `develop`: integration branch for the 3.1.x maintenance line.
 - Feature branches should merge into `develop` via pull request, then graduate to `main` for release once validated.

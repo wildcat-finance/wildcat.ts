@@ -2,7 +2,7 @@ import { expect } from "chai";
 import { BigNumber, providers } from "ethers";
 import * as constantsModule from "../src/constants";
 import { Market } from "../src/market";
-import { DepositStatus, MarketAccount } from "../src/account";
+import { DepositStatus, MarketAccount, QueueWithdrawalStatus } from "../src/account";
 import { BasicLenderData } from "../src/gql/getActiveLendersByMarket";
 import { MarketDataV2StructOutput } from "../src/typechain";
 
@@ -149,6 +149,55 @@ const makeLenderAccountData = (lender: string) => ({
 });
 
 describe("Live refreshable credentials", () => {
+  it("expires a cached 60-second pull credential without another lens read", () => {
+    const chainId = constantsModule.SupportedChainId.Sepolia;
+    const marketData = makeFactoryBackedMarketData(
+      constantsModule.getDeploymentAddress(chainId, "HooksFactory")
+    );
+    marketData.hooksConfig.flags.useOnDeposit = true;
+    marketData.hooksConfig.flags.useOnQueueWithdrawal = true;
+    marketData.hooksConfig.depositRequiresAccess = true;
+    const market = Market.fromMarketDataV2(chainId, provider, marketData);
+    const lender = makeLenderAccountData(makeAddress(44));
+    lender.lastProvider.timeToLive = 60;
+    lender.isKnownLender = false;
+
+    const originalNow = Date.now;
+    let elapsed = 59;
+    Date.now = () => (lender.lastApprovalTimestamp + elapsed) * 1000;
+    try {
+      const account = MarketAccount.fromLenderAccountData(market, lender);
+      const basicLender = new BasicLenderData({
+        market,
+        address: lender.lender,
+        scaledBalance: lender.scaledBalance,
+        addedTimestamp: lender.lastApprovalTimestamp
+      });
+      basicLender.updateWith(lender);
+      const deposit = market.underlyingToken.getAmount(1);
+      const withdrawal = market.marketToken.getAmount(1);
+
+      expect(account.previewDeposit(deposit).status).to.equal(DepositStatus.Ready);
+      expect(account.previewQueueWithdrawal(withdrawal).status).to.equal(
+        QueueWithdrawalStatus.Ready
+      );
+      expect(basicLender.canDeposit).to.equal(true);
+      expect(basicLender.canWithdraw).to.equal(true);
+
+      elapsed = 60;
+      expect(account.hasValidCredential).to.equal(true);
+      elapsed = 61;
+      expect(account.previewDeposit(deposit).status).to.equal(DepositStatus.RequiresAccess);
+      expect(account.previewQueueWithdrawal(withdrawal).status).to.equal(
+        QueueWithdrawalStatus.RequiresAccess
+      );
+      expect(basicLender.canDeposit).to.equal(false);
+      expect(basicLender.canWithdraw).to.equal(false);
+    } finally {
+      Date.now = originalNow;
+    }
+  });
+
   it("accepts live refreshable zero-TTL credentials without trusting indexed refresh flags", () => {
     const account = makeAddress(44);
     const hooksFactory = constantsModule.getDeploymentAddress(

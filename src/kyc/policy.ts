@@ -17,20 +17,27 @@ export const KycMasks = {
   sourceWildcat: 1n << 129n
 } as const;
 
+type Address = `0x${string}`;
+
 export type KycBankPolicy = { bank: number; requiredMask: bigint; forbiddenMask: bigint };
-export type KycBankReplacement = { account: string; bank: number; flags: bigint; sourceId: number };
+export type KycBankReplacement = {
+  account: Address;
+  bank: number;
+  flags: bigint;
+  sourceId: number;
+};
 export type KycBankUpdate = {
-  account: string;
+  account: Address;
   bank: number;
   setMask: bigint;
   clearMask: bigint;
   sourceId: number;
 };
-export type KycBitExpiry = { account: string; bank: number; bit: number; expiresAt: number };
-export type KycClosedMarketClaim = { hooksInstance: string; marketIndex: bigint };
+export type KycBitExpiry = { account: Address; bank: number; bit: number; expiresAt: number };
+export type KycClosedMarketClaim = { hooksInstance: Address; marketIndex: bigint };
 export type KycPolicyAttachment = {
-  hooksFactory: string;
-  provider: string;
+  hooksFactory: Address;
+  provider: Address;
   targetApprovedMarketCount: number;
   closedMarketsToReclaim?: readonly KycClosedMarketClaim[];
 };
