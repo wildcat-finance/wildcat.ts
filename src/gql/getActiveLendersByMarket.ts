@@ -6,11 +6,12 @@ import {
 } from "./graphql";
 import { Market } from "../market";
 import { LenderRole } from "../account";
-import { HooksCredential, HooksKind, MarketVersion } from "../types";
+import { HooksCredential, HooksKind, MarketVersion, ReadStateSource } from "../types";
 import { BigNumber } from "ethers";
 import { TokenAmount } from "../token";
 import { assert, parseSubgraphLenderHooksAccess, parseSubgraphLenderStatus } from "../utils";
-import { LenderAccountDataStructOutput } from "../typechain";
+import { LenderAccountDataStructOutput, LenderAccountDataV21StructOutput } from "../typechain";
+import { isCredentialValid } from "../access/utils";
 
 const NullProviderIndex = BigNumber.from(2).pow(24).sub(1).toNumber();
 
@@ -31,14 +32,17 @@ type BasicLenderArgs = {
   /** For V1 markets - whether lender has been manually approved on controller  */
   isAuthorizedOnController?: boolean;
   role?: LenderRole;
+  stateSource?: ReadStateSource;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface BasicLenderData extends BasicLenderArgs {}
+export interface BasicLenderData extends Omit<BasicLenderArgs, "stateSource"> {
+  stateSource: ReadStateSource;
+}
 
 export class BasicLenderData {
   constructor(args: BasicLenderArgs) {
     Object.assign(this, args);
+    this.stateSource = args.stateSource ?? "indexed";
   }
 
   get marketBalance(): TokenAmount {
@@ -53,8 +57,7 @@ export class BasicLenderData {
   }
 
   get hasValidCredential(): boolean {
-    const expiry = this.credentialExpiry;
-    return expiry !== undefined && expiry >= Date.now() / 1000;
+    return isCredentialValid(this.credential, this.stateSource);
   }
 
   /** Shim for functions in app that use lender role */
@@ -114,6 +117,9 @@ export class BasicLenderData {
       if (!config.flags!.useOnQueueWithdrawal) return true;
       // Can not withdraw if market in fixed term
       if (this.market.isInFixedTerm) return false;
+      if (config.kind === HooksKind.PeriodicTerm && !this.market.isPeriodicWithdrawalWindowOpen) {
+        return false;
+      }
       // Can not withdraw if market requires access and lender has no credential and is not a known lender
       if (
         config.flags.useOnQueueWithdrawal &&
@@ -126,7 +132,7 @@ export class BasicLenderData {
     }
   }
 
-  updateWith(data: LenderAccountDataStructOutput): void {
+  updateWith(data: LenderAccountDataStructOutput | LenderAccountDataV21StructOutput): void {
     this.scaledBalance = data.scaledBalance;
     this.isKnownLender = data.isKnownLender;
     this.credential = {
@@ -143,6 +149,7 @@ export class BasicLenderData {
         timeToLive: data.lastProvider.timeToLive
       }
     };
+    this.stateSource = "live";
   }
 }
 
